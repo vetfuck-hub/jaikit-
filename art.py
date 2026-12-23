@@ -115,6 +115,15 @@ def pattern_def(kind, base, alt):
         return (f'<pattern id="pat" width="200" height="200" patternUnits="userSpaceOnUse">'
                 f'<rect x="100" width="100" height="100" fill="{alt}"/>'
                 f'<rect y="100" width="100" height="100" fill="{alt}"/></pattern>')
+    if kind == "uzor":
+        return (f'<pattern id="pat" width="28" height="28" patternUnits="userSpaceOnUse">'
+                f'<rect width="28" height="28" fill="{base}"/>'
+                f'<path d="M14 3 L25 14 L14 25 L3 14 Z" fill="none" stroke="{alt}" stroke-width="2"/>'
+                f'<path d="M14 9 L19 14 L14 19 L9 14 Z" fill="{alt}"/>'
+                f'<circle cx="14" cy="14" r="1.6" fill="{base}"/>'
+                f'<circle cx="0" cy="0" r="2.2" fill="{alt}"/><circle cx="28" cy="0" r="2.2" fill="{alt}"/>'
+                f'<circle cx="0" cy="28" r="2.2" fill="{alt}"/><circle cx="28" cy="28" r="2.2" fill="{alt}"/>'
+                f'</pattern>')
     return ""
 
 
@@ -492,6 +501,70 @@ def headwear(kind, hc, spec):
                  f'<path d="M200 108 L220 122 L212 104 Z" fill="#c49a3f" stroke="{OUT}" stroke-width="2"/>')
         behind = (f'<path d="M166 96 C154 62 178 44 200 44 C222 44 246 62 234 96 '
                   f'C226 70 212 60 200 60 C188 60 174 70 166 96 Z" fill="#f7f1e2" stroke="{OUT}" stroke-width="2.2"/>')
+    elif kind == "kokoshnik":
+        veil = spec.get("veilc", "#f3ebd8")
+        behind = (f'<path d="M160 120 C150 58 250 58 240 120 C242 150 236 172 200 178 '
+                  f'C164 172 158 150 160 120 Z" fill="{veil}" stroke="{OUT}" stroke-width="2.4"/>')
+        front = (f'<path d="M166 86 C164 52 182 26 200 18 C218 26 236 52 234 86 Z" {fillsw(c, None)}/>'
+                 f'<path d="M176 84 C176 58 188 40 200 33 C212 40 224 58 224 84 Z" '
+                 f'fill="{lighten(c, .3)}" stroke="{OUT}" stroke-width="2"/>'
+                 f'<path d="M200 33 L200 84 M187 52 L213 52 M182 68 L218 68" stroke="{OUT}" '
+                 f'stroke-width="1.6" opacity=".45" fill="none"/>'
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="2.8" fill="#f6efe0" stroke="{OUT}" stroke-width="1.1"/>'
+                           for x, y in ((174, 80), (181, 60), (190, 40), (200, 24), (210, 40), (219, 60), (226, 80)))
+                 + "".join(f'<circle cx="{x}" cy="90" r="2.6" fill="#f6efe0" stroke="{OUT}" stroke-width="1"/>'
+                           for x in (180, 187, 194, 200, 206, 213, 220))
+                 + f'<path d="M168 86 Q200 98 232 86" stroke="{OUT}" stroke-width="2.2" fill="none"/>')
+    elif kind == "kika":
+        veil = spec.get("veilc", "#f3ebd8")
+        behind = (f'<path d="M158 122 C148 60 252 60 242 122 C244 152 236 174 200 180 '
+                  f'C164 174 156 152 158 122 Z" fill="{veil}" stroke="{OUT}" stroke-width="2.4"/>')
+        front = (f'<path d="M166 88 C166 62 178 46 190 42 C194 56 197 64 200 68 '
+                 f'C203 64 206 56 210 42 C222 46 234 62 234 88 C224 78 212 72 200 72 '
+                 f'C188 72 176 78 166 88 Z" {fillsw(c, None)}/>'
+                 f'<path d="M177 86 C177 66 186 52 193 46 C195 58 197 66 200 70 '
+                 f'C203 66 205 58 207 46 C214 52 223 66 223 86 C214 79 186 79 177 86 Z" '
+                 f'fill="{lighten(c, .28)}" stroke="{OUT}" stroke-width="1.8"/>'
+                 + "".join(f'<circle cx="{x}" cy="90" r="2.6" fill="#f6efe0" stroke="{OUT}" stroke-width="1"/>'
+                           for x in (178, 186, 194, 200, 206, 214, 222))
+                 + f'<path d="M168 88 Q200 100 232 88" stroke="{OUT}" stroke-width="2.2" fill="none"/>')
+    elif kind == "soroka":
+        behind = (f'<path d="M158 120 C150 60 250 60 242 120 C242 150 236 172 200 178 '
+                  f'C164 172 158 150 158 120 Z" {fillsw(c, None)}/>')
+        front = (f'<path d="M170 86 C184 70 216 70 230 86 L232 98 C216 84 184 84 168 98 Z" {fillsw(c, None)}/>'
+                 f'<circle cx="238" cy="94" r="7" {fillsw(c, None)}/>'
+                 f'<path d="M242 100 C252 112 254 132 246 148 M236 100 C240 116 238 130 230 142" '
+                 f'stroke="{c}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+                 f'<path d="M242 100 C252 112 254 132 246 148 M236 100 C240 116 238 130 230 142" '
+                 f'stroke="{OUT}" stroke-width="1.6" fill="none" opacity=".4"/>')
+    elif kind == "kolpak":
+        front = (f'<path d="M178 80 L200 16 L222 80 Z" {fillsw(c, None)}/>'
+                 f'<circle cx="200" cy="14" r="5" {fillsw(c, None)}/>'
+                 f'<path d="M172 80 Q200 92 228 80 Q228 96 200 100 Q172 96 172 80 Z" {fillsw(FUR, None)}/>'
+                 f'<path d="M200 20 L200 78" stroke="{OUT}" stroke-width="1.6" opacity=".35" fill="none"/>')
+    elif kind == "murmolka":
+        front = (f'<path d="M172 82 L176 42 Q200 32 224 42 L228 82 Z" {fillsw(c, None)}/>'
+                 f'<path d="M168 82 Q200 94 232 82 Q232 98 200 102 Q168 98 168 82 Z" {fillsw(FUR, None)}/>'
+                 f'<path d="M200 34 L200 84" stroke="{OUT}" stroke-width="1.6" opacity=".35" fill="none"/>'
+                 f'<path d="M188 38 L188 84 M212 38 L212 84" stroke="{OUT}" stroke-width="1.2" '
+                 f'opacity=".25" fill="none"/>')
+    elif kind == "sholom":
+        behind = (f'<path d="M166 96 C156 116 160 144 176 162 L224 162 C240 144 244 116 234 96 Z" '
+                  f'fill="url(#mail)" stroke="{OUT}" stroke-width="2.4"/>')
+        front = (f'<path d="M172 94 C172 68 184 50 200 26 C216 50 228 68 228 94 C214 84 186 84 172 94 Z" '
+                 f'{fillsw(STEEL, None)}/>'
+                 f'<path d="M200 26 L200 92" stroke="{OUT}" stroke-width="1.8" opacity=".45" fill="none"/>'
+                 f'<path d="M196 86 L204 86 L204 116 L196 116 Z" {fillsw(STEEL_D, None)}/>'
+                 f'<path d="M200 26 L200 12" stroke="{OUT}" stroke-width="3"/>'
+                 f'<circle cx="200" cy="11" r="5" {fillsw(GOLD, None)}/>'
+                 f'<path d="M176 92 Q200 104 224 92" stroke="{GOLD}" stroke-width="4" fill="none"/>')
+    elif kind == "klobuk":
+        behind = (f'<path d="M164 92 C150 104 146 140 156 176 C176 182 200 182 200 182 '
+                  f'C200 182 224 182 244 176 C254 140 250 104 236 92 Z" {fillsw(c, None)}/>')
+        front = (f'<path d="M170 88 L170 54 Q200 42 230 54 L230 88 Z" {fillsw(c, None)}/>'
+                 f'<ellipse cx="200" cy="52" rx="30" ry="9" {fillsw(c, None)}/>'
+                 f'<path d="M170 88 Q200 100 230 88" stroke="{OUT}" stroke-width="2.2" fill="none"/>'
+                 f'<path d="M200 58 L200 82 M193 66 L207 66" stroke="{GOLD}" stroke-width="3" fill="none"/>')
     return behind, front
 
 
@@ -750,6 +823,16 @@ def mask_hint():
     return ""
 
 
+def balalaika(x=258, y=272, rot=24):
+    return (f'<g transform="translate({x} {y}) rotate({rot})">'
+            f'<path d="M0 -18 L30 60 L-30 60 Z" {fillsw("#c9924a", None)}/>'
+            f'<path d="M-16 34 L0 -6 L16 34 Z" fill="#5a3a1c" stroke="{OUT}" stroke-width="1.6"/>'
+            f'<rect x="-4" y="-70" width="8" height="56" rx="2" {fillsw("#6d4a2c", None)}/>'
+            f'<path d="M-2 -68 L-2 -18 M2 -68 L2 -18" stroke="#f1e2c0" stroke-width="1.2"/>'
+            f'<circle cx="0" cy="-74" r="6" {fillsw("#8a5f36", None)}/>'
+            f'<path d="M-20 52 L20 52" stroke="{OUT}" stroke-width="2" opacity=".4"/></g>')
+
+
 EXTRAS = {
     "pouch": lambda a: pouch(),
     "sword": lambda a: sword(),
@@ -781,6 +864,7 @@ EXTRAS = {
     "sceptre": lambda a: sceptre(),
     "pail": lambda a: pail(),
     "glove": lambda a: glove(),
+    "balalaika": lambda a: balalaika(),
 }
 
 # props drawn behind the figure (so the body overlaps them naturally)
@@ -899,7 +983,8 @@ def build_svg(spec):
     hair = spec.get("hair", "long")
     if hk not in ("hood", "cowl", "mailcoif", "veil", "wimple", "hennin", "horned", "chaperon",
                   "turban", "frenchhood", "boxhat", "coif", "caul", "greathelm", "bascinet", "sallet",
-                  "kettle", "mask", "furhat", "flatcap", "feathercap"):
+                  "kettle", "mask", "furhat", "flatcap", "feathercap",
+                  "kokoshnik", "kika", "soroka", "klobuk", "sholom"):
         if hair == "long":
             body += (f'<path d="M200 60 C160 60 150 96 152 142 C154 170 160 184 172 190 L228 190 '
                      f'C240 184 246 170 248 142 C250 96 240 60 200 60 Z" fill="{HAIR}" stroke="{OUT}" stroke-width="2.4"/>')
@@ -925,6 +1010,17 @@ def build_svg(spec):
             body += f'<path d="{td}" {fillsw(s, pat)}/>'
             if pat:
                 body += f'<path d="{td}" fill="url(#pat)"/>'
+    elif tpl == "mailshirt":
+        body += legs(PAL[spec.get("hose", spec["s"])], boots=spec.get("boots", True))
+        sd = skirt_path(spec.get("skirt", "aline"))
+        body += f'<path d="{sd}" fill="{STEEL}" stroke="{OUT}" stroke-width="2.6" stroke-linejoin="round"/>'
+        body += f'<path d="{sd}" fill="url(#mail)" stroke="none"/>'
+        td = torso_path("gown")
+        body += f'<path d="{td}" fill="{STEEL}" stroke="{OUT}" stroke-width="2.6" stroke-linejoin="round"/>'
+        body += f'<path d="{td}" fill="url(#mail)" stroke="none"/>'
+        body += arms(dict(spec, sleeve="mail"), STEEL_D, s, a, None)
+        body += neckline(spec, m, s)
+        body += bodice_detail(spec, m, a)
     elif tpl == "doublet":
         body += trunk_hose(s, pat if spec.get("legs_pat", False) else None)
         body += torso(spec, m, pat)
@@ -974,7 +1070,7 @@ def build_svg(spec):
     head += face()
     if hk not in ("hood", "cowl", "mailcoif", "greathelm", "bascinet", "sallet", "kettle",
                   "mask", "veil", "wimple", "hennin", "horned", "coif", "caul", "chaperon",
-                  "turban", "frenchhood", "boxhat", "furhat"):
+                  "turban", "frenchhood", "boxhat", "furhat", "klobuk", "sholom"):
         if hair == "long":
             head += (f'<path d="M172 92 C176 66 224 66 228 92 C216 78 184 78 172 92 Z" fill="{HAIR}" '
                      f'stroke="{OUT}" stroke-width="2.2"/>')
@@ -1008,7 +1104,7 @@ def build_svg(spec):
             if x == "apron":
                 body += EXTRAS[x](a)
             elif x == "fur":
-                body += EXTRAS[x](a)
+                body += fur_collar(PAL[spec["furc"]]) if spec.get("furc") else fur_collar()
             else:
                 body += EXTRAS[x](a)
 

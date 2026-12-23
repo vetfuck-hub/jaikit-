@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""60 medieval looks for After Vespers."""
+"""68 medieval looks for After Vespers."""
 
 C1 = "The High Court"
 C2 = "Village Green"
@@ -9,6 +9,7 @@ C5 = "Hedge & Hollow"
 C6 = "Tournament Day"
 C7 = "Market Fair"
 C8 = "Midwinter Feast"
+C9 = "The Rus' Road"
 
 LOOKS = [
     # ---------------------------------------------------------- The High Court
@@ -430,6 +431,63 @@ LOOKS = [
          Style=["Royal", "Ranger"], Season=["Winter"], Color=["Forest", "Crimson", "Gold"], Collection=[C8],
          art=dict(tpl="robe", m="Green", s="Crimson", a="Gold", p="none", h="hollycrown",
                   x=["fur", "belt", "staff", "lantern"], sleeve="trumpet", neck="high")),
+
+    # ---------------------------------------------------------- The Rus' Road
+    dict(id="61", title="The Boyar's Daughter",
+         desc="A crimson letnik with hanging sleeves and a pearl kokoshnik.",
+         prompt="A floor-length letnik of crimson silk with long hanging sleeves lined in pale gold, worn over a white linen rubakha with a high embroidered collar. A tall kokoshnik of gold brocade edged with pearls over a thin white veil. A woven gold kushak with tasselled ends and a small embroidered pouch at the hip.",
+         Style=["Court", "Noble"], Season=["Summer", "Autumn"], Color=["Crimson", "Gold", "Ivory"], Collection=[C9],
+         art=dict(tpl="gown", m="Crimson", s="Ivory", a="Gold", p="uzor", h="kokoshnik",
+                  hc="Gold", x=["belt", "pouch"], sleeve="hanging", skirt="wide",
+                  neck="high", hair="braids")),
+    dict(id="62", title="The Tsaritsa's Shuba",
+         desc="A sable-trimmed shuba of gold brocade and a jewelled kika.",
+         prompt="A heavy shuba of gold brocade collared and lined with dark sable, worn over a white linen gown with a high embroidered neck. A tall crimson kika with a white veil and a fringe of pearls over the brow. A wide silver kushak, a jewelled ring on each hand and a sable muff.",
+         Style=["Royal", "Court"], Season=["Winter"], Color=["Gold", "Sable", "Crimson"], Collection=[C9],
+         art=dict(tpl="robe", m="Gold", s="Crimson", a="Silver", p="uzor", h="kika",
+                  hc="Crimson", x=["fur", "belt"], furc="Sable", sleeve="trumpet",
+                  neck="high", hair="braids")),
+    dict(id="63", title="The Poneva Weaver",
+         desc="A white rubakha, a blue-checked poneva and a red woven sash.",
+         prompt="A white linen rubakha embroidered in red at the collar and cuffs, tucked into a blue-checked wool poneva with a striped woven hem. A red sash tied high under the bust, a string of glass beads at the throat and a white soroka kerchief knotted at the back. Bast shoes and a wicker basket of flax on one arm.",
+         Style=["Peasant"], Season=["Spring", "Summer"], Color=["White", "Blue", "Red"], Collection=[C9],
+         art=dict(tpl="gown", m="Blue", s="White", a="Red", p="check", h="soroka",
+                  hc="White", x=["belt", "basket"], sleeve="fitted", skirt="wide",
+                  neck="high", hair="braids")),
+    dict(id="64", title="The Strelets on Watch",
+         desc="A long red kaftan, a fur-trimmed murmolka and a berdysh.",
+         prompt="A long red cloth kaftan with a high collar and a row of pewter buttons, belted with a yellow kushak and worn over a green zipun. A tall fur-trimmed murmolka cap, soft leather boots, a sabre at the hip and a long berdysh axe resting on the shoulder.",
+         Style=["Knight"], Season=["Autumn", "Winter"], Color=["Red", "Green", "Gold"], Collection=[C9],
+         art=dict(tpl="tunic", m="Red", s="Green", a="Gold", p="none", h="murmolka",
+                  hc="Red", x=["belt", "halberd", "sword"], sleeve="fitted", neck="high",
+                  hose="Green", buttons=True, cuffs=True, hair="short")),
+    dict(id="65", title="The Bogatyr at the Ford",
+         desc="A mail shirt, a pointed sholom helmet and a painted shield.",
+         prompt="A knee-length chainmail shirt with a split hem over a padded quilted coat, a pointed steel sholom helmet with a mail aventail and a gilt finial. A round shield painted red and gold, a bow in a leather case and a quiver of arrows at the hip. A woven belt and soft leather boots.",
+         Style=["Knight"], Season=["Spring", "Summer"], Color=["Silver", "Red", "Gold"], Collection=[C9],
+         art=dict(tpl="mailshirt", m="Silver", s="Red", a="Gold", p="none", h="sholom",
+                  x=["belt", "shield", "quiver", "bow"], sleeve="mail", skirt="aline",
+                  neck="high", hose="Brown")),
+    dict(id="66", title="The Abbot of the Lavra",
+         desc="A black monastic ryasa, a klobuk with a veil and a wooden staff.",
+         prompt="A long black monastic ryasa of coarse wool with wide sleeves, a narrow leather belt and a klobuk, a black cylindrical cap with a veil falling to the shoulders and a small gold cross. A wooden staff in one hand and a rope of prayer beads wound about the wrist.",
+         Style=["Cleric"], Season=["Autumn", "Winter"], Color=["Sable", "Brown", "Gold"], Collection=[C9],
+         art=dict(tpl="robe", m="Sable", s="Brown", a="Gold", p="none", h="klobuk",
+                  hc="Sable", x=["belt", "staff", "rosary"], sleeve="trumpet", neck="high")),
+    dict(id="67", title="The Skomorokh",
+         desc="A motley kaftan, a tall kolpak with a tassel and a balalaika.",
+         prompt="A motley kaftan of red and green cloth with a row of brass bells along the hem, belted with a bright sash and worn over yellow hose. A tall pointed kolpak hat with a fur brim and a tassel, and a balalaika held in one hand.",
+         Style=["Minstrel"], Season=["Winter"], Color=["Red", "Green", "Gold"], Collection=[C9],
+         art=dict(tpl="tunic", m="Red", s="Green", a="Gold", p="check", h="kolpak",
+                  hc="Green", x=["belt", "balalaika"], sleeve="puffed", neck="v",
+                  hose="Gold", hair="short")),
+    dict(id="68", title="The Merchant of the Gostiny Dvor",
+         desc="A long brown kaftan, a tall murmolka hat and a purse of coins.",
+         prompt="A long brown woollen kaftan with a fur collar and a row of gold buttons, worn over a crimson zipun and belted with a green kushak. A tall fur-trimmed murmolka hat, leather boots, a heavy purse of coins at the hip and a folded scroll of accounts in one hand.",
+         Style=["Merchant"], Season=["Autumn"], Color=["Brown", "Crimson", "Gold"], Collection=[C9],
+         art=dict(tpl="tunic", m="Brown", s="Crimson", a="Gold", p="none", h="murmolka",
+                  hc="Brown", x=["fur", "belt", "pouch", "scroll"], sleeve="fitted",
+                  neck="high", hose="Crimson", buttons=True, cuffs=True, hair="short")),
 ]
 
-assert len(LOOKS) == 60, len(LOOKS)
+assert len(LOOKS) == 68, len(LOOKS)
