@@ -1,0 +1,38 @@
+<svg class="art" viewBox="0 0 540 295" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a0d16"/><stop offset=".4" stop-color="#a52d33"/><stop offset=".75" stop-color="#6b1219"/><stop offset="1" stop-color="#42090f"/></linearGradient>
+ <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe2ae"/><stop offset="1" stop-color="#c9922f"/></linearGradient>
+ <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M1 0V3" stroke="#ffb3a0" stroke-width=".55" opacity=".5"/></pattern>
+ <path id="spark" d="M0 -14 Q1 -1 9 0 Q1 1 0 14 Q-1 1 -9 0 Q-1 -1 0 -14" fill="#ffe1bb"/>
+ <g id="fleur">
+  <path d="M0 -70 C-10 -46 -12 -22 0 -6 C12 -22 10 -46 0 -70 Z"/>
+  <path d="M-4 -34 C-16 -58 -42 -62 -50 -38 C-40 -46 -24 -40 -10 -18 Z"/>
+  <path d="M4 -34 C16 -58 42 -62 50 -38 C40 -46 24 -40 10 -18 Z"/>
+  <rect x="-34" y="-12" width="68" height="11" rx="5"/>
+  <path d="M-6 -2 C-20 16 -36 22 -34 44 C-16 40 -4 22 0 10 C4 22 16 40 34 44 C36 22 20 16 6 -2 Z"/>
+ </g>
+</defs>
+<g stroke="#f0c98f" stroke-linecap="round" opacity=".7">
+ <path d="M-30 168 Q90 268 210 150 T560 104" stroke-dasharray=".4 6" stroke-width="3"/>
+ <path d="M-40 196 Q88 282 212 156 T556 76" stroke-width=".7"/>
+ <path d="M40 320 C120 250 190 282 176 318 C166 346 128 330 148 300" stroke-width="1.4"/>
+ <path d="M500 320 C420 250 350 282 364 318 C374 346 412 330 392 300" stroke-width="1.4"/>
+</g>
+<g stroke="#f0c98f" stroke-width="3.4" stroke-linecap="round">
+ <path d="M150 296 L366 26"/><path d="M390 296 L174 26"/>
+</g>
+<path d="M366 26 L402 58 L360 70 Z" fill="#8a2228" stroke="#f0c98f" stroke-width="2"/>
+<path d="M174 26 L138 58 L180 70 Z" fill="#8a2228" stroke="#f0c98f" stroke-width="2"/>
+<path d="M208 96 H332 V196 C332 248 292 278 270 290 C248 278 208 248 208 196 Z" fill="url(#silk)" stroke="#f0c98f" stroke-width="2.6"/>
+<path d="M208 96 H332 V196 C332 248 292 278 270 290 C248 278 208 248 208 196 Z" fill="url(#hatch)"/>
+<path d="M221 110 H319 V194 C319 238 286 265 270 275 C254 265 221 238 221 194 Z" fill="none" stroke="#f0c98f" stroke-width="1.2" opacity=".7"/>
+<use href="#fleur" transform="translate(270 186) scale(.86)" fill="url(#goldg)" stroke="#4a1410" stroke-width="2"/>
+<g stroke="#4a1410" stroke-width="2" stroke-linejoin="round">
+ <path d="M236 86 L236 58 L251 73 L262 42 L270 68 L278 42 L289 73 L304 58 L304 86 Z" fill="url(#goldg)"/>
+ <circle cx="270" cy="72" r="4.6" fill="#8a2228"/><circle cx="253" cy="76" r="3.2" fill="#ffe2ae"/><circle cx="287" cy="76" r="3.2" fill="#ffe2ae"/>
+</g>
+<use href="#spark" transform="translate(92 116) scale(1.4)"/><use href="#spark" transform="translate(110 96) scale(.55)"/>
+<use href="#spark" transform="translate(452 176) scale(1.7)"/><use href="#spark" transform="translate(474 150) scale(.7)"/>
+<use href="#spark" transform="translate(238 36) scale(.7)"/><use href="#spark" transform="translate(40 208) scale(.65)"/>
+<use href="#spark" transform="translate(496 54)"/><use href="#spark" transform="translate(160 250) scale(.9)"/>
+</svg>
