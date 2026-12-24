@@ -1,42 +1,1207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Генератор персонажа — Картотека</title>
-<meta name="theme-color" content="#0b0820">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff9ae0' d='M12 0c.6 7 3.4 9.8 12 12-8.6 2.2-11.4 5-12 12-.6-7-3.4-9.8-12-12C8.6 9.8 11.4 7 12 0Z'/%3E%3C/svg%3E">
-<style>
-:root{--pink:#ff9ae0;--pink-2:#ffc4ef;--ink:#fbf1ff;--dim:#b9a4d8}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--ink);
-  font:16px/1.55 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  background:
-    radial-gradient(60% 50% at 15% 8%, #3a1360 0%, rgba(58,19,96,0) 65%),
-    radial-gradient(50% 45% at 88% 18%, #2a1150 0%, rgba(42,17,80,0) 70%),
-    linear-gradient(180deg,#0c0922 0%, #100a28 50%, #0a0618 100%);
-  background-attachment:fixed}
-.box{max-width:34rem;padding:34px 30px 36px;text-align:center;border-radius:30px;
-  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
-  border:1px solid rgba(255,190,240,.26);
-  box-shadow:0 18px 44px rgba(4,2,14,.45),0 0 30px rgba(255,110,205,.18),inset 0 1px 0 rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
-h1{margin:0 0 12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  font-size:clamp(26px,5vw,44px);line-height:1.05;color:#fff;
-  text-shadow:0 0 6px rgba(255,255,255,.5),0 0 24px rgba(255,140,225,.5),0 0 52px rgba(190,90,230,.4)}
-p{margin:0 0 24px;color:var(--dim);letter-spacing:.04em}
-a{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;
-  letter-spacing:.06em;font-size:14px;color:var(--pink-2);
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,190,240,.32);
-  box-shadow:0 0 22px rgba(255,110,205,.22),inset 0 1px 0 rgba(255,255,255,.24);transition:.25s}
-a:hover{color:#fff;border-color:rgba(255,205,245,.55);box-shadow:0 0 34px rgba(255,120,215,.4),inset 0 1px 0 rgba(255,255,255,.3)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор персонажа — Картотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(34, 18, 62, 0.54);
+      --border-glow: rgba(255, 168, 226, 0.42);
+      --border-bright: rgba(255, 198, 238, 0.9);
+      --pink-accent: #ff9ee2;
+      --violet-accent: #b88cff;
+      --text-main: #f9effc;
+      --text-muted: #cbb8dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(164, 68, 178, 0.32), transparent 42%),
+        radial-gradient(circle at 82% 25%, rgba(92, 64, 196, 0.35), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(214, 88, 170, 0.25), transparent 50%),
+        linear-gradient(160deg, #090514 0%, #170b30 50%, #0d071f 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding: 26px 18px 60px;
+      position: relative;
+    }
+
+    .sparkles-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sparkle-dot {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #ffd6f4; box-shadow: 0 0 10px 2px rgba(255, 165, 230, 0.8);
+      animation: floatTwinkle var(--dur, 6s) ease-in-out infinite; opacity: 0.4;
+    }
+    @keyframes floatTwinkle {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.3); opacity: 0.9; }
+    }
+
+    .container { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+    }
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      color: var(--text-muted); text-decoration: none; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 230, 0.25);
+      transition: all 0.2s ease; font-family: 'Montserrat', sans-serif;
+    }
+    .nav-link:hover { color: #fff; border-color: var(--pink-accent); background: rgba(255, 165, 225, 0.16); }
+
+    header { text-align: center; margin-bottom: 22px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink-accent); margin-bottom: 6px; }
+    h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff5fd;
+      text-shadow: 0 0 18px rgba(255, 145, 220, 0.65), 0 0 42px rgba(168, 92, 255, 0.45);
+    }
+
+    /* Прогресс-бар шагов */
+    .steps-bar {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      margin-bottom: 18px;
+    }
+    .step-tab {
+      padding: 10px 8px; border-radius: 14px; text-align: center; cursor: pointer;
+      background: rgba(24, 12, 46, 0.6); border: 1px solid rgba(255, 175, 230, 0.24);
+      color: var(--text-muted); font-size: 12px; font-weight: 500;
+      transition: all 0.22s ease; font-family: 'Montserrat', sans-serif;
+    }
+    .step-tab span { display: block; font-size: 10px; color: var(--pink-accent); margin-bottom: 2px; opacity: 0.85; }
+    .step-tab:hover { border-color: rgba(255, 185, 235, 0.65); color: #fff; }
+    .step-tab.active {
+      background: linear-gradient(135deg, rgba(226, 108, 198, 0.45), rgba(124, 77, 214, 0.5));
+      border-color: #ffd6f4; color: #fff; font-weight: 600;
+      box-shadow: 0 0 18px rgba(255, 155, 228, 0.4);
+    }
+
+    /* Стеклянная панель шага */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow); border-radius: 22px; padding: 24px;
+      box-shadow: 0 12px 34px rgba(6, 2, 18, 0.55), inset 0 0 22px rgba(235, 130, 215, 0.15);
+      margin-bottom: 18px;
+    }
+
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700;
+      color: #fff; margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 175, 230, 0.22);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label.field-label, .field-label {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--pink-accent); margin-bottom: 8px; font-weight: 600;
+    }
+    .hint-inline { font-size: 11px; text-transform: none; letter-spacing: 0; color: var(--text-muted); font-weight: 400; }
+
+    input[type="text"], textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      background: rgba(14, 7, 30, 0.65); border: 1px solid rgba(255, 175, 230, 0.3);
+      color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13.5px;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: rgba(203, 184, 220, 0.48);
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 14px rgba(255, 158, 226, 0.3);
+    }
+    textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+
+    .input-with-btn { display: flex; gap: 8px; align-items: stretch; }
+    .input-with-btn input { flex: 1; }
+
+    /* Плашки выбора */
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 12px; border-radius: 10px; font-size: 12.5px; cursor: pointer;
+      background: rgba(16, 8, 34, 0.58); border: 1px solid rgba(255, 175, 230, 0.25);
+      color: var(--text-muted); transition: all 0.18s ease; user-select: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .chip:hover { border-color: rgba(255, 185, 235, 0.65); color: #fff; }
+    .chip.selected {
+      background: linear-gradient(135deg, rgba(235, 115, 205, 0.45), rgba(130, 82, 224, 0.5));
+      border-color: #ffd6f4; color: #fff; font-weight: 600;
+      box-shadow: 0 0 12px rgba(255, 158, 226, 0.4);
+    }
+
+    .custom-tag-row { display: flex; gap: 8px; margin-top: 8px; max-width: 360px; }
+    .custom-tag-row input { padding: 7px 11px; font-size: 12.5px; }
+
+    /* Подсказка описания выбранной плашки (лицо, тело, одежда, MBTI) */
+    .chip-desc-box {
+      margin-top: 8px; padding: 9px 12px; border-radius: 10px;
+      background: rgba(255, 158, 226, 0.09); border: 1px dashed rgba(255, 175, 230, 0.3);
+      font-size: 12px; color: #f3dcf7; line-height: 1.45; display: none;
+    }
+    .chip-desc-box.visible { display: block; }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 12px; font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid rgba(255, 185, 235, 0.55);
+      background: linear-gradient(135deg, rgba(226, 108, 198, 0.45), rgba(124, 77, 214, 0.5));
+      color: #fff; box-shadow: 0 0 16px rgba(219, 112, 198, 0.25);
+      transition: all 0.22s ease; white-space: nowrap;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, rgba(242, 126, 214, 0.65), rgba(146, 94, 238, 0.68));
+      border-color: #ffd6f4; box-shadow: 0 0 22px rgba(255, 155, 228, 0.55);
+    }
+    .btn-ghost {
+      padding: 9px 14px; border-radius: 12px; font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px; background: rgba(255, 255, 255, 0.06); text-decoration: none;
+      border: 1px solid rgba(255, 175, 230, 0.32); color: #f5d9f7; cursor: pointer;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: rgba(255, 165, 225, 0.2); border-color: var(--pink-accent); color: #fff; }
+
+    .step-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 175, 230, 0.2);
+    }
+    .step-indicator {
+      font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.08em;
+    }
+
+    /* Блок экспорта */
+    .export-block { margin-bottom: 20px; }
+    .export-block:last-child { margin-bottom: 0; }
+    .export-box {
+      background: rgba(12, 6, 26, 0.72); border: 1px solid rgba(255, 175, 230, 0.35);
+      border-radius: 14px; padding: 14px; font-family: 'Montserrat', sans-serif;
+      font-size: 13px; line-height: 1.6; color: #f7e9fc; white-space: pre-wrap;
+      max-height: 320px; overflow-y: auto; margin-top: 10px;
+    }
+    .export-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .export-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: #fff; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: rgba(42, 20, 74, 0.95); border: 1px solid var(--pink-accent);
+      color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 12.5px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 158, 226, 0.4);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 780px) {
+      .steps-bar { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-  <h1>Генератор персонажа</h1>
-  <p>Раздел в работе.</p>
-  <a href="../">← на главную</a>
-</div>
+  <div class="sparkles-bg" id="sparkles" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Верхняя навигация -->
+    <nav class="top-nav">
+      <div class="nav-group">
+        <a class="nav-link" href="../index.html">← На главную</a>
+        <a class="nav-link" href="../names/index.html">База имён</a>
+        <a class="nav-link" href="../characters/index.html">Мои персонажи</a>
+      </div>
+      <div class="nav-group">
+        <button class="nav-link" type="button" onclick="randomizeAll()">🎲 Случайный персонаж</button>
+        <button class="nav-link" type="button" onclick="resetForm()">Очистить всё</button>
+      </div>
+    </nav>
+
+    <header>
+      <div class="eyebrow">✦ пошаговая мастерская ✦</div>
+      <h1>Конструктор персонажа</h1>
+    </header>
+
+    <!-- Вкладки шагов -->
+    <div class="steps-bar" id="stepsBar">
+      <button class="step-tab active" type="button" data-step="0"><span>Шаг 1</span>Основа</button>
+      <button class="step-tab" type="button" data-step="1"><span>Шаг 2</span>Внешность</button>
+      <button class="step-tab" type="button" data-step="2"><span>Шаг 3</span>Характер</button>
+      <button class="step-tab" type="button" data-step="3"><span>Шаг 4</span>Речь и взгляды</button>
+      <button class="step-tab" type="button" data-step="4"><span>Шаг 5</span>Отношения</button>
+      <button class="step-tab" type="button" data-step="5"><span>Шаг 6</span>Экспорт</button>
+    </div>
+
+    <!-- Основная стеклянная панель -->
+    <main class="glass-panel">
+      <!-- ШАГ 1: Основная информация -->
+      <section class="step-section active" data-step-panel="0">
+        <h2 class="step-title">1. Основная информация</h2>
+
+        <div class="field">
+          <label class="field-label" for="inpName">Имя персонажа</label>
+          <div class="input-with-btn">
+            <input id="inpName" type="text" data-bind="name" placeholder="Например: Кассиан Вернер" />
+            <a class="btn-ghost" href="../names/index.html" onclick="saveDraft()">✒ База</a>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Пол</span>
+          <div class="chip-pool" data-single="gender"></div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpAge">Возраст</label>
+            <input id="inpAge" type="text" data-bind="age" placeholder="Например: 28 лет" />
+          </div>
+          <div>
+            <label class="field-label" for="inpRace">Раса</label>
+            <input id="inpRace" type="text" data-bind="race" placeholder="Человек, Эльф, Тифлинг..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Национальность / Культура
+            <span class="hint-inline">можно выбрать плашку или вписать своё</span>
+          </span>
+          <div class="chip-pool" data-single="culture"></div>
+          <div style="margin-top: 8px;">
+            <input type="text" data-bind="cultureText" placeholder="Уточнение или своя культура / народ..." />
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpOrigin">Родной город / Происхождение</label>
+            <input id="inpOrigin" type="text" data-bind="origin" placeholder="Откуда родом, сословие..." />
+          </div>
+          <div>
+            <label class="field-label" for="inpResidence">Текущее место жительства</label>
+            <input id="inpResidence" type="text" data-bind="residence" placeholder="Где живёт сейчас..." />
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpJob">Род занятий / Профессия</label>
+            <input id="inpJob" type="text" data-bind="occupation" placeholder="Детектив, алхимик, капитан..." />
+          </div>
+          <div>
+            <label class="field-label" for="inpIncome">Доход и зарплата / Достаток</label>
+            <input id="inpIncome" type="text" data-bind="income" placeholder="Скромный, состоятельный, в долгах..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Таланты и навыки
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="talents"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить свой навык..." onkeydown="addCustomTag(event, 'talents')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'talents')">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ШАГ 2: Физические характеристики -->
+      <section class="step-section" data-step-panel="1">
+        <h2 class="step-title">2. Физические характеристики</h2>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpHeight">Рост</label>
+            <input id="inpHeight" type="text" data-bind="height" placeholder="Например: 184 см" />
+          </div>
+          <div>
+            <label class="field-label" for="inpWeight">Вес</label>
+            <input id="inpWeight" type="text" data-bind="weight" placeholder="Например: 78 кг" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Тип лица
+            <span class="hint-inline">нажмите, чтобы увидеть описание</span>
+          </span>
+          <div class="chip-pool" data-single="faceType" data-desc-target="faceDesc"></div>
+          <div class="chip-desc-box" id="faceDesc"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Тип телосложения
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="bodyType" data-desc-target="bodyDesc"></div>
+          <div class="chip-desc-box" id="bodyDesc"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Своя деталь фигуры..." onkeydown="addCustomTag(event, 'bodyType')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'bodyType')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Цвет и тип волос</span>
+          <div class="chip-pool" data-multi="hair"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить оттенок или стрижку..." onkeydown="addCustomTag(event, 'hair')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'hair')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Цвет глаз</span>
+          <div class="chip-pool" data-multi="eyes"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить свой вариант..." onkeydown="addCustomTag(event, 'eyes')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'eyes')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Очки или контактные линзы</span>
+          <div class="chip-pool" data-multi="eyewear"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Свой аксессуар..." onkeydown="addCustomTag(event, 'eyewear')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'eyewear')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Цвет кожи</span>
+          <div class="chip-pool" data-multi="skin"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить оттенок кожи..." onkeydown="addCustomTag(event, 'skin')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'skin')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Особые приметы</span>
+          <div class="chip-pool" data-multi="marks"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Шрам, татуировка, деталь..." onkeydown="addCustomTag(event, 'marks')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'marks')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Инвалидность / Физические ограничения</span>
+          <div class="chip-pool" data-multi="disability"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить особенность..." onkeydown="addCustomTag(event, 'disability')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'disability')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Стиль одежды
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="clothingStyle" data-desc-target="clothDesc"></div>
+          <div class="chip-desc-box" id="clothDesc"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить элемент гардероба..." onkeydown="addCustomTag(event, 'clothingStyle')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'clothingStyle')">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ШАГ 3: Характер и психика -->
+      <section class="step-section" data-step-panel="2">
+        <h2 class="step-title">3. Характер и психика</h2>
+
+        <div class="field">
+          <span class="field-label">
+            Тип личности (MBTI)
+            <span class="hint-inline">опционально</span>
+          </span>
+          <div class="chip-pool" data-single="mbti" data-desc-target="mbtiDesc"></div>
+          <div class="chip-desc-box" id="mbtiDesc"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Положительные черты
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="posTraits"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить черту..." onkeydown="addCustomTag(event, 'posTraits')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'posTraits')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Отрицательные черты
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="negTraits"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить черту..." onkeydown="addCustomTag(event, 'negTraits')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'negTraits')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Психическое здоровье / Состояние</span>
+          <div class="chip-pool" data-multi="mentalHealth"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить состояние..." onkeydown="addCustomTag(event, 'mentalHealth')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'mentalHealth')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpShortGoals">Краткосрочные цели</label>
+          <textarea id="inpShortGoals" data-bind="shortGoals" placeholder="Чего персонаж добивается прямо сейчас?"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field-label">
+            Долгосрочные цели
+            <span class="hint-inline">множественный выбор</span>
+          </span>
+          <div class="chip-pool" data-multi="longGoals"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Своя глобальная цель..." onkeydown="addCustomTag(event, 'longGoals')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'longGoals')">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ШАГ 4: Привычки, речь и внутренний мир -->
+      <section class="step-section" data-step-panel="3">
+        <h2 class="step-title">4. Привычки, речь и внутренний мир</h2>
+
+        <div class="field">
+          <span class="field-label">Вредные привычки</span>
+          <div class="chip-pool" data-multi="badHabits"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить привычку..." onkeydown="addCustomTag(event, 'badHabits')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'badHabits')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Хобби и увлечения</span>
+          <div class="chip-pool" data-multi="hobbies"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить хобби..." onkeydown="addCustomTag(event, 'hobbies')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'hobbies')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Стиль поведения и общения</span>
+          <div class="chip-pool" data-multi="commStyle"></div>
+          <div class="custom-tag-row">
+            <input type="text" placeholder="Добавить манеру..." onkeydown="addCustomTag(event, 'commStyle')" />
+            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'commStyle')">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpSpeech">Особенности речи</label>
+          <textarea id="inpSpeech" data-bind="speech" placeholder="Тембр голоса, темп, любимые словечки, акцент, паузы..."></textarea>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpSelfView">Каким ваш персонаж видит себя?</label>
+            <textarea id="inpSelfView" data-bind="selfView" placeholder="Внутренняя самооценка..."></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="inpOthersView">Как его воспринимают окружающие?</label>
+            <textarea id="inpOthersView" data-bind="othersView" placeholder="Первое впечатление со стороны..."></textarea>
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpEmbarrass">Что больше всего смутило бы вашего персонажа?</label>
+            <textarea id="inpEmbarrass" data-bind="embarrassment" placeholder="Слабое место, уязвимость, неловкость..."></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="inpConflicts">Как персонаж справляется с конфликтами?</label>
+            <textarea id="inpConflicts" data-bind="conflicts" placeholder="Давит авторитетом, уходит в холод, ищет компромисс..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpReligion">Верит ли персонаж в Бога / высшие силы?</label>
+          <input id="inpReligion" type="text" data-bind="religion" placeholder="Скептик, тайно религиозен, чтит древних духов..." />
+        </div>
+      </section>
+
+      <!-- ШАГ 5: Отношения и окружение -->
+      <section class="step-section" data-step-panel="4">
+        <h2 class="step-title">5. Отношения и окружение</h2>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpSiblings">Братья и сестры</label>
+            <input id="inpSiblings" type="text" data-bind="siblings" placeholder="Имена и характер отношений..." />
+          </div>
+          <div>
+            <label class="field-label" for="inpPartner">Муж или жена / Партнёр</label>
+            <input id="inpPartner" type="text" data-bind="partner" placeholder="Статус отношений..." />
+          </div>
+        </div>
+
+        <div class="grid-2 field">
+          <div>
+            <label class="field-label" for="inpChildren">Дети</label>
+            <input id="inpChildren" type="text" data-bind="children" placeholder="Есть ли дети..." />
+          </div>
+          <div>
+            <label class="field-label" for="inpGrandparents">Бабушка и дедушка</label>
+            <input id="inpGrandparents" type="text" data-bind="grandparents" placeholder="Старшие родственники..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpGrandchildren">Внуки</label>
+          <input id="inpGrandchildren" type="text" data-bind="grandchildren" placeholder="Если применимо..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpClosePeople">Близкие люди (друзья, наставники, соперники)</label>
+          <textarea id="inpClosePeople" data-bind="closePeople" placeholder="Кто важен для персонажа, кому он доверяет или с кем враждует..."></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 6: Готовая карточка и образ -->
+      <section class="step-section" data-step-panel="5">
+        <h2 class="step-title">6. Готовая карточка и образ</h2>
+
+        <div class="export-block">
+          <div class="export-header">
+            <div class="export-title">✦ Чистая анкета персонажа</div>
+            <div class="export-actions">
+              <button class="btn-ghost" type="button" onclick="copyBox('fullSheetOut')">⧉ Скопировать анкету</button>
+              <button class="btn" type="button" onclick="saveCharacter()">💾 Сохранить в Мои персонажи</button>
+            </div>
+          </div>
+          <div class="export-box" id="fullSheetOut"></div>
+        </div>
+
+        <div class="export-block">
+          <div class="export-header">
+            <div class="export-title">🎨 Промпт внешности (для Niji / Midjourney / GPT / Nano Banana)</div>
+            <div class="export-actions">
+              <button class="btn-ghost" type="button" onclick="copyBox('visualPromptOut')">⧉ Скопировать образ</button>
+            </div>
+          </div>
+          <div class="export-box" id="visualPromptOut"></div>
+        </div>
+      </section>
+
+      <!-- Нижняя панель переключения шагов -->
+      <div class="step-footer">
+        <button class="btn-ghost" id="prevBtn" type="button" onclick="changeStep(-1)" style="visibility: hidden;">← Назад</button>
+        <span class="step-indicator" id="stepIndicator">Шаг 1 из 6</span>
+        <button class="btn" id="nextBtn" type="button" onclick="changeStep(1)">Далее →</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Готово ✦</div>
+
+  <script>
+    // Искорки на фоне
+    const sparklesContainer = document.getElementById('sparkles');
+    if (sparklesContainer) {
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = Math.random() * 100 + '%';
+        dot.style.setProperty('--dur', (4 + Math.random() * 6) + 's');
+        dot.style.animationDelay = (Math.random() * 5) + 's';
+        sparklesContainer.appendChild(dot);
+      }
+    }
+
+    // Справочники для плашек
+    const OPTIONS = {
+      gender: ["Мужской", "Женский", "Небинарный"],
+      culture: [
+        "Романская", "Германская", "Славянская", "Балтийская",
+        "Арабская / Ближневосточная", "Африканская", "Азиатская",
+        "Греческая", "Еврейская", "Американская"
+      ],
+      talents: [
+        "Фехтование", "Стрельба", "Магия", "Алхимия", "Медицина", "Хакерство",
+        "Игра на инструментах", "Пение", "Рисование", "Кулинария", "Харизма и убеждение",
+        "Скрытность", "Взлом замков", "Верховая езда", "Вождение", "Знание языков",
+        "Тактика и стратегия", "Актёрское мастерство", "Ремонт техники", "Выживание"
+      ],
+      faceType: [
+        { label: "Угловатое", desc: "Выступающие скулы и ярко выраженная линия подбородка." },
+        { label: "Пухлое", desc: "Более полные и округлые щёки, мягкое выражение лица." },
+        { label: "Осунувшееся", desc: "Угловатые и впалые черты, следы усталости." },
+        { label: "В форме сердца", desc: "Широкий лоб и сужающийся к низу аккуратный подбородок." },
+        { label: "Узкое", desc: "Ширина лица меньше средней, визуально более вытянутое и худое." },
+        { label: "Круглое", desc: "Мягкий контур подбородка и полные щёки, юный вид." },
+        { label: "Суровое", desc: "Резкие, угловатые черты, обветренный или грубый вид." },
+        { label: "Истощённое", desc: "Подчёркивает структуру черепа, скулы, линию челюсти и глазницы." },
+        { label: "Квадратное", desc: "Широкий лоб, выступающие скулы и сильный, волевой подбородок." }
+      ],
+      bodyType: [
+        { label: "Спортивное", desc: "Пропорциональная мускулатура и низкое содержание жира." },
+        { label: "Стройное", desc: "Изящные пропорции, тонкие кости, минимум лишнего веса." },
+        { label: "Мускулистое", desc: "Хорошо развитая мускулатура с чётким рельефом." },
+        { label: "Широкоплечее", desc: "Широкое и крепкое телосложение верхней части тела." },
+        { label: "Худощавое", desc: "Выраженная худоба, выступающие ключицы и тонкие запястья." },
+        { label: "Жилистое", desc: "Сухощавый вид, низкий процент жира, заметные сухожилия." },
+        { label: "Статное", desc: "Гармоничные формы, величественная и уверенная осанка." },
+        { label: "Коренастое", desc: "Невысокий рост, крепкая конституция, широкая грудная клетка." },
+        { label: "Пышное", desc: "Полнота форм, округлые линии тела, мягкость фигуры." },
+        { label: "Песочные часы", desc: "Чётко выраженные бёдра, узкая талия и пышный бюст." },
+        { label: "Гибкое", desc: "Отличается упругостью, пластикой и грациозными движениями." },
+        { label: "Высокое", desc: "Значительный рост, вытянутое телосложение, длинные конечности." },
+        { label: "Компактное", desc: "Невысокий рост и плотное, сбитое тело." },
+        { label: "Кибернетическое", desc: "Дополнено или заменено механическими и электронными имплантами." },
+        { label: "Нечеловеческое / Демоническое", desc: "Сверхъестественные черты: рога, крылья, хвост или когти." }
+      ],
+      hair: [
+        "Чёрные", "Тёмно-каштановые", "Русые", "Блонд", "Платиновые", "Рыжие", "Медные",
+        "Серебристые / Седые", "Белоснежные", "Окрашенные (яркие)", "Длинные", "Короткие",
+        "Кудрявые", "Волнистые", "Прямые", "Небрежные", "Собранные в хвост/пучок", "Выбритые виски"
+      ],
+      eyes: [
+        "Карие", "Тёмно-карие (почти чёрные)", "Голубые", "Ледяные синие", "Зелёные",
+        "Изумрудные", "Серые", "Ореховые", "Янтарные / Золотистые", "Фиалковые",
+        "Красные / Алые", "Гетерохромия (разного цвета)", "Светящиеся"
+      ],
+      eyewear: [
+        "Не носит", "Очки в тонкой металлической оправе", "Очки в массивной роговой оправе",
+        "Круглые очки", "Монокль", "Контактные линзы", "Тёмные солнцезащитные очки"
+      ],
+      skin: [
+        "Фарфорово-бледная", "Светлая с холодным подтоном", "Светлая с тёплым подтоном",
+        "Оливковая", "Смуглая", "Бронзовая / Загорелая", "Тёмно-коричневая",
+        "Пепельная / Сероватая", "Нечеловеческий оттенок (синий, красный и т.д.)"
+      ],
+      marks: [
+        "Шрам на лице", "Множество мелких шрамов на теле", "Веснушки", "Родинка под глазом/губой",
+        "Татуировки", "Пирсинг", "Тёмные круги под глазами", "Ожоги", "Протез",
+        "Острые клыки", "Заострённые уши", "Рога / Хвост"
+      ],
+      disability: [
+        "Отсутствует", "Хромота / Травма ноги", "Потеря зрения на один глаз", "Слабое зрение",
+        "Нарушение слуха", "Хронические боли", "Протез конечности", "Астма / Одышка", "Немота"
+      ],
+      clothingStyle: [
+        { label: "Классический", desc: "Чистые линии, костюмы, рубашки, лаконичный дизайн." },
+        { label: "Smart Casual", desc: "Уравновешенность деловой строгости и повседневной расслабленности." },
+        { label: "Streetwear", desc: "Оверсайз, худи, кроссовки, урбанистический уличный стиль." },
+        { label: "Гранж", desc: "Кожа, металл, потёртый деним, тёмная палитра, контролируемый хаос." },
+        { label: "Готический / Мрачный", desc: "Чёрный цвет, кружево, бархат, серебро, высокие воротники." },
+        { label: "Минимализм", desc: "Идеальный крой, монохромная палитра, фокус на качестве без лишних деталей." },
+        { label: "Оверсайз", desc: "Намеренно объёмный крой свитеров, пальто и брюк." },
+        { label: "Милитари", desc: "Функциональные карманы, ремни, строгий крой, цвета хаки и графит." },
+        { label: "Винтажный", desc: "Ретро-детали, твид, жилеты, приглушённые благородные тона." },
+        { label: "Романтический", desc: "Мягкие струящиеся ткани, акценты на талии, нежные детали." },
+        { label: "Преппи", desc: "Стиль элитного колледжа: блейзеры, жилеты, рубашки, вязаные кардиганы." },
+        { label: "Панк / Байкерский", desc: "Косухи, заклёпки, грубые ботинки, нашивки, цепи." },
+        { label: "Фэнтези / Исторический", desc: "Плащи, камзолы, корсеты, кожаные перевязи, доспехи или мантии." },
+        { label: "Индастриал / Киберпанк", desc: "Техно-ткани, ремни, сетка, неон и утилитарные элементы." }
+      ],
+      mbti: [
+        { label: "INTJ (Стратег)", desc: "Логичный, дальновидный и независимый." },
+        { label: "INTP (Учёный)", desc: "Аналитичный, гибкий ум, ценит уединение." },
+        { label: "ENTJ (Командир)", desc: "Решительный лидер, привыкший брать контроль." },
+        { label: "ENTP (Полемист)", desc: "Остроумный новатор, обожающий споры и вызовы." },
+        { label: "INFJ (Активист)", desc: "Проницательный идеалист с глубокой интуицией." },
+        { label: "INFP (Посредник)", desc: "Мечтательный, чуткий, живёт по внутренним принципам." },
+        { label: "ENFJ (Наставник)", desc: "Харизматичный, умеющий вдохновлять и вести людей." },
+        { label: "ENFP (Борец)", desc: "Энергичный энтузиаст с яркой эмпатией." },
+        { label: "ISTJ (Инспектор)", desc: "Надёжный, ценит порядок, долг и стабильность." },
+        { label: "ISFJ (Защитник)", desc: "Заботливый, верный и внимательный к деталям." },
+        { label: "ESTJ (Администратор)", desc: "Организованный прагматик, любящий чёткие правила." },
+        { label: "ESFJ (Консул)", desc: "Общительный, гостеприимный и чуткий к атмосфере." },
+        { label: "ISTP (Мастер)", desc: "Хладнокровный практик, мастер на все руки." },
+        { label: "ISFP (Творец)", desc: "Свободолюбивый эстет, живущий моментом." },
+        { label: "ESTP (Делец)", desc: "Дерзкий, импульсивный, любит риск и адреналин." },
+        { label: "ESFP (Артист)", desc: "Жизнерадостный, спонтанный, душа компании." }
+      ],
+      posTraits: [
+        "Верный", "Смелый", "Заботливый", "Остроумный", "Хладнокровный", "Честный",
+        "Проницательный", "Щедрый", "Трудолюбивый", "Терпеливый", "Харизматичный",
+        "Защитник", "Спокойный", "Изобретательный", "Благородный", "Чувственный"
+      ],
+      negTraits: [
+        "Циничный", "Упрямый", "Вспыльчивый", "Закрытый", "Саркастичный", "Высокомерный",
+        "Ревнивый", "Мстительный", "Тревожный", "Импульсивный", "Манипулятивный",
+        "Эгоистичный", "Подозрительный", "Жестокий", "Безответственный", "Склонный к саморазрушению"
+      ],
+      mentalHealth: [
+        "Стабильное", "Хроническая усталость / Выгорание", "Тревожность", "Бессонница",
+        "ПТСР / Травмы прошлого", "Депрессивные эпизоды", "Паранойя", "Эмоциональное онемение",
+        "Перепады настроения", "Трудоголизм как бегство от мыслей"
+      ],
+      longGoals: [
+        "Найти своё место и покой", "Отомстить обидчикам", "Добиться власти и влияния",
+        "Защитить близких любой ценой", "Разбогатеть и обрести независимость",
+        "Раскрыть тайну прошлого", "Искупить старую вину", "Стать лучшим в своём деле",
+        "Освободиться от долга или клятвы", "Найти того, кому можно доверять"
+      ],
+      badHabits: [
+        "Нет вредных привычек", "Курение", "Алкоголь", "Трудоголизм", "Кофеиновая зависимость",
+        "Азартные игры", "Грызёт ногти / кусает губы", "Привычка врать по мелочам",
+        "Ночной образ жизни / недосып", "Склонность к неоправданному риску"
+      ],
+      hobbies: [
+        "Чтение", "Музыка", "Спорт / Тренировки", "Готовка", "Охота / Рыбалка",
+        "Коллекционирование", "Шахматы / Настольные игры", "Путешествия", "Садоводство",
+        "Рисование / Писательство", "Возиться с техникой / оружием", "Ночные прогулки"
+      ],
+      commStyle: [
+        "Сдержанный и вежливый", "Прямолинейный и резкий", "Ироничный / язвительный",
+        "Мягкий и тёплый", "Немногословный", "Флиртующий", "Формальный и отстранённый",
+        "Эмоциональный и живой", "Насмешливый", "Заботливый"
+      ]
+    };
+
+    // Данные персонажа (состояние)
+    let charData = {
+      name: "", gender: "", age: "", race: "", culture: "", cultureText: "",
+      origin: "", residence: "", occupation: "", income: "", talents: [],
+      height: "", weight: "", faceType: "", bodyType: [], hair: [], eyes: [],
+      eyewear: [], skin: [], marks: [], disability: [], clothingStyle: [],
+      mbti: "", posTraits: [], negTraits: [], mentalHealth: [], shortGoals: "", longGoals: [],
+      badHabits: [], hobbies: [], commStyle: [], speech: "", selfView: "", othersView: "",
+      embarrassment: "", conflicts: "", religion: "",
+      siblings: "", partner: "", children: "", grandparents: "", grandchildren: "", closePeople: ""
+    };
+
+    let currentStep = 0;
+
+    // Загрузка черновика из localStorage (включая имя из /names/)
+    function loadDraft() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('jaikit_draft') || '{}');
+        if (saved && typeof saved === 'object') {
+          charData = { ...charData, ...saved };
+        }
+      } catch (e) {}
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem('jaikit_draft', JSON.stringify(charData));
+      } catch (e) {}
+    }
+
+    // Инициализация текстовых полей
+    function syncInputsFromData() {
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.dataset.bind;
+        el.value = charData[key] || '';
+        el.oninput = () => {
+          charData[key] = el.value;
+          saveDraft();
+        };
+      });
+    }
+
+    // Отрисовка всех пулов плашек
+    function renderAllPools() {
+      // Одиночный выбор
+      document.querySelectorAll('[data-single]').forEach(pool => {
+        const key = pool.dataset.single;
+        const descId = pool.dataset.descTarget;
+        pool.innerHTML = '';
+
+        (OPTIONS[key] || []).forEach(item => {
+          const label = typeof item === 'string' ? item : item.label;
+          const desc = typeof item === 'object' ? item.desc : '';
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip' + (charData[key] === label ? ' selected' : '');
+          chip.textContent = label;
+          chip.onclick = () => {
+            charData[key] = (charData[key] === label) ? '' : label;
+            if (descId) {
+              const box = document.getElementById(descId);
+              if (box) {
+                if (charData[key] && desc) {
+                  box.textContent = desc;
+                  box.classList.add('visible');
+                } else {
+                  box.classList.remove('visible');
+                }
+              }
+            }
+            renderAllPools();
+            saveDraft();
+          };
+          pool.appendChild(chip);
+
+          if (charData[key] === label && descId && desc) {
+            const box = document.getElementById(descId);
+            if (box) {
+              box.textContent = desc;
+              box.classList.add('visible');
+            }
+          }
+        });
+      });
+
+      // Множественный выбор
+      document.querySelectorAll('[data-multi]').forEach(pool => {
+        const key = pool.dataset.multi;
+        const descId = pool.dataset.descTarget;
+        const selectedArr = Array.isArray(charData[key]) ? charData[key] : [];
+        pool.innerHTML = '';
+
+        // Объединяем базовые опции и кастомные, добавленные пользователем
+        const baseLabels = (OPTIONS[key] || []).map(i => typeof i === 'string' ? i : i.label);
+        const customOnly = selectedArr.filter(val => !baseLabels.includes(val));
+        const allItems = [...(OPTIONS[key] || []), ...customOnly];
+
+        allItems.forEach(item => {
+          const label = typeof item === 'string' ? item : item.label;
+          const desc = typeof item === 'object' ? item.desc : '';
+          const isSel = selectedArr.includes(label);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip' + (isSel ? ' selected' : '');
+          chip.textContent = label;
+          chip.onclick = () => {
+            if (isSel) {
+              charData[key] = selectedArr.filter(v => v !== label);
+            } else {
+              charData[key] = [...selectedArr, label];
+            }
+            if (descId && desc) {
+              const box = document.getElementById(descId);
+              if (box) {
+                if (!isSel) {
+                  box.textContent = `${label}: ${desc}`;
+                  box.classList.add('visible');
+                } else {
+                  box.classList.remove('visible');
+                }
+              }
+            }
+            renderAllPools();
+            saveDraft();
+          };
+          pool.appendChild(chip);
+        });
+      });
+    }
+
+    // Добавление своего тега по Enter или кнопке "+"
+    function pushCustomTag(inputEl, key) {
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) return;
+      if (!Array.isArray(charData[key])) charData[key] = [];
+      if (!charData[key].includes(val)) {
+        charData[key].push(val);
+        saveDraft();
+        renderAllPools();
+      }
+      inputEl.value = '';
+    }
+
+    function addCustomTag(event, key) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      pushCustomTag(event.target, key);
+    }
+
+    function addCustomTagBtn(btnEl, key) {
+      const inputEl = btnEl.parentElement.querySelector('input');
+      pushCustomTag(inputEl, key);
+    }
+
+    // Переключение шагов
+    function goToStep(stepIdx) {
+      currentStep = Math.max(0, Math.min(5, stepIdx));
+      document.querySelectorAll('.step-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === currentStep);
+      });
+      document.querySelectorAll('.step-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === currentStep);
+      });
+      document.getElementById('stepIndicator').textContent = `Шаг ${currentStep + 1} из 6`;
+      document.getElementById('prevBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').style.display = currentStep === 5 ? 'none' : 'inline-flex';
+
+      if (currentStep === 5) buildExports();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      goToStep(currentStep + delta);
+    }
+
+    document.getElementById('stepsBar').addEventListener('click', (e) => {
+      const tab = e.target.closest('.step-tab');
+      if (tab) goToStep(Number(tab.dataset.step));
+    });
+
+    // Сборка чистой компактной анкеты + промпта внешности
+    function buildExports() {
+      const join = arr => (Array.isArray(arr) && arr.length) ? arr.join(', ') : '';
+      const cultureCombined = [charData.culture, charData.cultureText].filter(Boolean).join(', ');
+
+      const groups = [
+        [
+          charData.name && `Имя: ${charData.name}`,
+          charData.gender && `Пол: ${charData.gender}`,
+          charData.age && `Возраст: ${charData.age}`,
+          charData.race && `Раса: ${charData.race}`,
+          cultureCombined && `Национальность / Культура: ${cultureCombined}`,
+          charData.origin && `Родной город / Происхождение: ${charData.origin}`,
+          charData.residence && `Место жительства: ${charData.residence}`,
+          charData.occupation && `Род занятий: ${charData.occupation}`,
+          charData.income && `Доход: ${charData.income}`,
+          join(charData.talents) && `Таланты и навыки: ${join(charData.talents)}`
+        ],
+        [
+          (charData.height || charData.weight) && `Рост и вес: ${[charData.height, charData.weight].filter(Boolean).join(', ')}`,
+          charData.faceType && `Тип лица: ${charData.faceType}`,
+          join(charData.bodyType) && `Телосложение: ${join(charData.bodyType)}`,
+          join(charData.hair) && `Волосы: ${join(charData.hair)}`,
+          join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
+          join(charData.eyewear) && `Очки / линзы: ${join(charData.eyewear)}`,
+          join(charData.skin) && `Кожа: ${join(charData.skin)}`,
+          join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
+          join(charData.disability) && `Физические особенности: ${join(charData.disability)}`,
+          join(charData.clothingStyle) && `Стиль одежды: ${join(charData.clothingStyle)}`
+        ],
+        [
+          charData.mbti && `Тип личности: ${charData.mbti}`,
+          join(charData.posTraits) && `Положительные черты: ${join(charData.posTraits)}`,
+          join(charData.negTraits) && `Отрицательные черты: ${join(charData.negTraits)}`,
+          join(charData.mentalHealth) && `Психическое состояние: ${join(charData.mentalHealth)}`,
+          charData.shortGoals && `Краткосрочные цели: ${charData.shortGoals}`,
+          join(charData.longGoals) && `Долгосрочные цели: ${join(charData.longGoals)}`
+        ],
+        [
+          join(charData.badHabits) && `Вредные привычки: ${join(charData.badHabits)}`,
+          join(charData.hobbies) && `Хобби: ${join(charData.hobbies)}`,
+          join(charData.commStyle) && `Стиль общения: ${join(charData.commStyle)}`,
+          charData.speech && `Особенности речи: ${charData.speech}`,
+          charData.selfView && `Каким видит себя: ${charData.selfView}`,
+          charData.othersView && `Как воспринимают окружающие: ${charData.othersView}`,
+          charData.embarrassment && `Что больше всего смущает: ${charData.embarrassment}`,
+          charData.conflicts && `Реакция на конфликты: ${charData.conflicts}`,
+          charData.religion && `Отношение к религии: ${charData.religion}`
+        ],
+        [
+          charData.siblings && `Братья и сестры: ${charData.siblings}`,
+          charData.partner && `Партнёр / супруг(а): ${charData.partner}`,
+          charData.children && `Дети: ${charData.children}`,
+          charData.grandparents && `Бабушка и дедушка: ${charData.grandparents}`,
+          charData.grandchildren && `Внуки: ${charData.grandchildren}`,
+          charData.closePeople && `Близкие люди: ${charData.closePeople}`
+        ]
+      ];
+
+      const cleanedSheet = groups
+        .map(g => g.filter(Boolean).join('\n'))
+        .filter(Boolean)
+        .join('\n\n') || 'Заполните хотя бы несколько полей на предыдущих шагах ✦';
+
+      document.getElementById('fullSheetOut').textContent = cleanedSheet;
+
+      // Отдельный промпт внешности (ТОЛЬКО образ)
+      const visualParts = [
+        charData.gender && `Пол: ${charData.gender}`,
+        charData.age && `Возраст: ${charData.age}`,
+        charData.race && `Раса: ${charData.race}`,
+        charData.height && `Рост: ${charData.height}`,
+        charData.faceType && `Лицо: ${charData.faceType}`,
+        join(charData.bodyType) && `Телосложение: ${join(charData.bodyType)}`,
+        join(charData.hair) && `Волосы: ${join(charData.hair)}`,
+        join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
+        join(charData.skin) && `Кожа: ${join(charData.skin)}`,
+        join(charData.eyewear) && `Очки/линзы: ${join(charData.eyewear)}`,
+        join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
+        join(charData.clothingStyle) && `Одежда и стиль: ${join(charData.clothingStyle)}`
+      ].filter(Boolean);
+
+      document.getElementById('visualPromptOut').textContent = visualParts.length
+        ? visualParts.join(', ')
+        : 'Укажите параметры внешности на Шаге 2, чтобы собрать описание образа ✦';
+    }
+
+    // Генератор случайного персонажа
+    function randomizeAll() {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const pickLabel = arr => {
+        const item = pick(arr);
+        return typeof item === 'string' ? item : item.label;
+      };
+      const pickMany = (arr, n) => {
+        const copy = [...arr].sort(() => 0.5 - Math.random());
+        return copy.slice(0, n).map(i => typeof i === 'string' ? i : i.label);
+      };
+
+      const sampleNames = ["Кассиан Вернер", "Аурелия Блэквуд", "Люциан Кроу", "Селеста Моретти", "Дамиан Рейвен", "Изольда Винтер", "Сорен Эйгер", "Мирабель Лоран"];
+      const sampleAges = ["22 года", "26 лет", "29 лет", "34 года", "41 год"];
+      const sampleRaces = ["Человек", "Полуэльф", "Тифлинг", "Эльф"];
+      const sampleJobs = ["Частный детектив", "Реставратор редких книг", "Наёмник", "Хирург", "Владелец ночного клуба", "Алхимик"];
+
+      charData.name = pick(sampleNames);
+      charData.gender = pick(OPTIONS.gender.slice(0, 2));
+      charData.age = pick(sampleAges);
+      charData.race = pick(sampleRaces);
+      charData.culture = pick(OPTIONS.culture);
+      charData.occupation = pick(sampleJobs);
+      charData.talents = pickMany(OPTIONS.talents, 3);
+      charData.height = (165 + Math.floor(Math.random() * 28)) + " см";
+      charData.weight = (54 + Math.floor(Math.random() * 32)) + " кг";
+      charData.faceType = pickLabel(OPTIONS.faceType);
+      charData.bodyType = pickMany(OPTIONS.bodyType.slice(0, 12), 2);
+      charData.hair = pickMany(OPTIONS.hair, 2);
+      charData.eyes = [pickLabel(OPTIONS.eyes)];
+      charData.eyewear = [pickLabel(OPTIONS.eyewear)];
+      charData.skin = [pickLabel(OPTIONS.skin.slice(0, 7))];
+      charData.marks = pickMany(OPTIONS.marks.slice(0, 8), 2);
+      charData.clothingStyle = pickMany(OPTIONS.clothingStyle, 2);
+      charData.mbti = pickLabel(OPTIONS.mbti);
+      charData.posTraits = pickMany(OPTIONS.posTraits, 3);
+      charData.negTraits = pickMany(OPTIONS.negTraits, 3);
+      charData.mentalHealth = [pickLabel(OPTIONS.mentalHealth)];
+      charData.longGoals = pickMany(OPTIONS.longGoals, 2);
+      charData.badHabits = [pickLabel(OPTIONS.badHabits)];
+      charData.hobbies = pickMany(OPTIONS.hobbies, 2);
+      charData.commStyle = pickMany(OPTIONS.commStyle, 2);
+
+      saveDraft();
+      syncInputsFromData();
+      renderAllPools();
+      goToStep(5);
+      showToast('Случайный персонаж собран 🎲');
+    }
+
+    // Сохранение в общий список «Мои персонажи»
+    function saveCharacter() {
+      buildExports();
+      const sheetText = document.getElementById('fullSheetOut').textContent;
+      const visualText = document.getElementById('visualPromptOut').textContent;
+
+      if (!charData.name && sheetText.startsWith('Заполните')) {
+        return showToast('Сначала заполните хотя бы имя или пару полей ✦');
+      }
+
+      try {
+        const list = JSON.parse(localStorage.getItem('jaikit_characters') || '[]');
+        const entry = {
+          id: Date.now(),
+          updatedAt: new Date().toLocaleDateString('ru-RU'),
+          data: { ...charData },
+          sheetText,
+          visualText
+        };
+        list.unshift(entry);
+        localStorage.setItem('jaikit_characters', JSON.stringify(list));
+        showToast('Сохранено в «Мои персонажи» ♡');
+      } catch (e) {
+        showToast('Не удалось сохранить в память браузера');
+      }
+    }
+
+    function resetForm() {
+      if (!confirm('Очистить все поля текущего черновика?')) return;
+      try { localStorage.removeItem('jaikit_draft'); } catch (e) {}
+      Object.keys(charData).forEach(k => {
+        charData[k] = Array.isArray(charData[k]) ? [] : '';
+      });
+      document.querySelectorAll('.chip-desc-box').forEach(b => b.classList.remove('visible'));
+      syncInputsFromData();
+      renderAllPools();
+      goToStep(0);
+      showToast('Черновик очищен');
+    }
+
+    function copyBox(elId) {
+      const text = document.getElementById(elId).textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Скопировано в буфер обмена ✦'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Скопировано в буфер обмена ✦');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Старт страницы
+    loadDraft();
+    syncInputsFromData();
+    renderAllPools();
+
+    // Если пришли по ссылке ?random=1 с главной
+    if (new URLSearchParams(window.location.search).get('random') === '1') {
+      randomizeAll();
+    }
+  </script>
 </body>
 </html>
