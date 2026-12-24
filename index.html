@@ -18,26 +18,28 @@
   --line:rgba(255,190,240,.26);
 }
 *{box-sizing:border-box}
-html,body{min-height:100%}
+html{min-height:100%;background:#0a0618;overflow-x:hidden}
 body{
-  margin:0;position:relative;overflow-x:hidden;color:var(--ink);
+  margin:0;position:relative;min-height:100vh;overflow-x:hidden;color:var(--ink);
   font:16px/1.5 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
-  background:
-    radial-gradient(60% 50% at 15% 8%, #3a1360 0%, rgba(58,19,96,0) 65%),
-    radial-gradient(50% 45% at 88% 18%, #2a1150 0%, rgba(42,17,80,0) 70%),
-    radial-gradient(60% 45% at 50% 100%, #40104a 0%, rgba(64,16,74,0) 70%),
+  background-color:#0a0618;
+  background-image:
+    radial-gradient(60vw 55vh at 15% 6%, #3a1360 0%, rgba(58,19,96,0) 65%),
+    radial-gradient(55vw 50vh at 88% 14%, #2a1150 0%, rgba(42,17,80,0) 70%),
+    radial-gradient(70vw 55vh at 50% 100%, #40104a 0%, rgba(64,16,74,0) 70%),
     linear-gradient(180deg,#0c0922 0%, #100a28 50%, #0a0618 100%);
-  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
 }
 
 /* мягкие световые пятна */
-.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
 .glow.a{width:46vw;height:46vw;left:-10vw;top:-8vw;background:radial-gradient(circle,#c74bd8 0%,rgba(199,75,216,0) 70%)}
 .glow.b{width:40vw;height:40vw;right:-8vw;top:22vh;background:radial-gradient(circle,#8a5bff 0%,rgba(138,91,255,0) 70%);opacity:.4}
 .glow.c{width:52vw;height:40vw;left:30vw;bottom:-18vh;background:radial-gradient(circle,#ff5fc4 0%,rgba(255,95,196,0) 70%);opacity:.35}
 
-.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+.stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background-image:
     radial-gradient(1.4px 1.4px at 40px 60px,#fff 50%,transparent 51%),
     radial-gradient(1.1px 1.1px at 170px 24px,#f0dcff 50%,transparent 51%),
@@ -180,7 +182,7 @@ h1{
 
     <a class="card" href="create/" style="--g1:#8b3ad9;--g2:#3d1372">
       <span class="thumb">
-        <img src="assets/covers/create.jpg" alt="" onerror="this.remove()">
+        <img src="assets/covers/create.webp" alt="" onerror="this.remove()">
         <span class="glyph"><svg><use href="#spark"/></svg></span>
       </span>
       <span class="label">Генератор персонажа</span>
@@ -188,7 +190,7 @@ h1{
 
     <a class="card" href="outfits/" style="--g1:#d447c6;--g2:#5b1468">
       <span class="thumb">
-        <img src="assets/covers/outfits.jpg" alt="" onerror="this.remove()">
+        <img src="assets/covers/outfits.webp" alt="" onerror="this.remove()">
         <span class="glyph"><svg><use href="#spark"/></svg></span>
       </span>
       <span class="label">Генератор нарядов</span>
@@ -196,7 +198,7 @@ h1{
 
     <a class="card" href="names/" style="--g1:#7a4be0;--g2:#2e1460">
       <span class="thumb">
-        <img src="assets/covers/names.jpg" alt="" onerror="this.remove()">
+        <img src="assets/covers/names.webp" alt="" onerror="this.remove()">
         <span class="glyph"><svg><use href="#spark"/></svg></span>
       </span>
       <span class="label">База имён и фамилий</span>
@@ -204,7 +206,7 @@ h1{
 
     <a class="card" href="characters/" style="--g1:#5a5cf0;--g2:#1f1570">
       <span class="thumb">
-        <img src="assets/covers/characters.jpg" alt="" onerror="this.remove()">
+        <img src="assets/covers/characters.webp" alt="" onerror="this.remove()">
         <span class="glyph"><svg><use href="#spark"/></svg></span>
       </span>
       <span class="label">Мои персонажи</span>
@@ -212,7 +214,7 @@ h1{
 
     <a class="card" href="guides/" style="--g1:#a04ae6;--g2:#43107a">
       <span class="thumb">
-        <img src="assets/covers/guides.jpg" alt="" onerror="this.remove()">
+        <img src="assets/covers/guides.webp" alt="" onerror="this.remove()">
         <span class="glyph"><svg><use href="#spark"/></svg></span>
       </span>
       <span class="label">Гайды</span>
