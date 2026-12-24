@@ -1,228 +1,798 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Картотека — создание и хранение персонажей</title>
-<meta name="description" content="Картотека: генераторы персонажей и нарядов, база имён и фамилий, сохранённые герои.">
-<meta name="theme-color" content="#0b0820">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff9ae0' d='M12 0c.6 7 3.4 9.8 12 12-8.6 2.2-11.4 5-12 12-.6-7-3.4-9.8-12-12C8.6 9.8 11.4 7 12 0Z'/%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#0b0820;
-  --pink:#ff9ae0;
-  --pink-2:#ffc4ef;
-  --ink:#fbf1ff;
-  --dim:#b9a4d8;
-  --glass:rgba(255,255,255,.07);
-  --line:rgba(255,190,240,.26);
-}
-*{box-sizing:border-box}
-html{min-height:100%;background:#0a0618;overflow-x:hidden}
-body{
-  margin:0;position:relative;min-height:100vh;overflow-x:hidden;color:var(--ink);
-  font:16px/1.5 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  background-color:#0a0618;
-  background-image:
-    radial-gradient(60vw 55vh at 15% 6%, #3a1360 0%, rgba(58,19,96,0) 65%),
-    radial-gradient(55vw 50vh at 88% 14%, #2a1150 0%, rgba(42,17,80,0) 70%),
-    radial-gradient(70vw 55vh at 50% 100%, #40104a 0%, rgba(64,16,74,0) 70%),
-    linear-gradient(180deg,#0c0922 0%, #100a28 50%, #0a0618 100%);
-  background-repeat:no-repeat;
-  background-size:100% 100%;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Картотека — создание и хранение персонажей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0618;
+      --bg-mid: #1a0d36;
+      --glass-bg: rgba(34, 18, 62, 0.52);
+      --glass-hover: rgba(48, 25, 86, 0.68);
+      --border-glow: rgba(255, 168, 226, 0.42);
+      --border-bright: rgba(255, 198, 238, 0.85);
+      --pink-accent: #ff9ee2;
+      --violet-accent: #b88cff;
+      --text-main: #f9effc;
+      --text-muted: #cbb8dc;
+    }
 
-/* мягкие световые пятна */
-.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
-.glow.a{width:46vw;height:46vw;left:-10vw;top:-8vw;background:radial-gradient(circle,#c74bd8 0%,rgba(199,75,216,0) 70%)}
-.glow.b{width:40vw;height:40vw;right:-8vw;top:22vh;background:radial-gradient(circle,#8a5bff 0%,rgba(138,91,255,0) 70%);opacity:.4}
-.glow.c{width:52vw;height:40vw;left:30vw;bottom:-18vh;background:radial-gradient(circle,#ff5fc4 0%,rgba(255,95,196,0) 70%);opacity:.35}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
-  background-image:
-    radial-gradient(1.4px 1.4px at 40px 60px,#fff 50%,transparent 51%),
-    radial-gradient(1.1px 1.1px at 170px 24px,#f0dcff 50%,transparent 51%),
-    radial-gradient(1.3px 1.3px at 250px 150px,#fff 50%,transparent 51%);
-  background-size:340px 340px,210px 210px,470px 470px;
-  background-position:0 0,40px 90px,120px 30px}
+    html { scroll-behavior: smooth; }
 
-.wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:clamp(24px,3.4vw,44px) 20px clamp(28px,3.4vw,44px)}
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(164, 68, 178, 0.32), transparent 42%),
+        radial-gradient(circle at 82% 25%, rgba(92, 64, 196, 0.35), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(214, 88, 170, 0.25), transparent 50%),
+        linear-gradient(160deg, #090514 0%, #170b30 50%, #0d071f 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding: 36px 20px 48px;
+      position: relative;
+    }
 
-/* ── шапка ───────────────────────────── */
-.head{text-align:center;margin-bottom:clamp(20px,2.6vw,34px)}
-h1{
-  margin:0;font-weight:800;letter-spacing:.08em;
-  font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
-  font-size:clamp(40px,7.6vw,88px);line-height:1.02;text-transform:uppercase;
-  color:#fff;
-  text-shadow:0 0 6px rgba(255,255,255,.55),0 0 26px rgba(255,140,225,.55),0 0 60px rgba(190,90,230,.45);
-}
-.tagline{
-  margin:clamp(10px,1.6vw,18px) 0 0;text-transform:uppercase;
-  font-size:clamp(10px,1.15vw,14px);font-weight:700;letter-spacing:.34em;
-  color:var(--pink-2);text-shadow:0 0 16px rgba(255,120,215,.55);
-}
+    .sparkles-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-/* ── карточки ────────────────────────── */
-.cards{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(18px,2.4vw,32px) clamp(18px,2.8vw,42px)}
-.card{
-  position:relative;display:flex;flex-direction:column;gap:12px;
-  width:clamp(176px,19.5vw,236px);padding:13px 13px 17px;
-  text-decoration:none;color:inherit;outline:none;
-  border-radius:28px;
-  background:linear-gradient(160deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.035) 55%, rgba(255,255,255,.06) 100%);
-  border:1px solid var(--line);
-  box-shadow:0 18px 44px rgba(4,2,14,.45),0 0 26px rgba(255,110,205,.16),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,160,230,.10);
-  -webkit-backdrop-filter:blur(16px) saturate(130%);
-  backdrop-filter:blur(16px) saturate(130%);
-  transition:transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s ease, border-color .32s ease;
-}
-.card:nth-child(1){transform:translateY(16px)}
-.card:nth-child(2){transform:translateY(-10px)}
-.card:nth-child(3){transform:translateY(16px)}
-.card:nth-child(4){transform:translateY(-6px)}
-.card:nth-child(5){transform:translateY(-6px)}
-.card:hover,.card:focus-visible{
-  transform:translateY(-6px) scale(1.025);
-  border-color:rgba(255,205,245,.5);
-  box-shadow:0 22px 52px rgba(4,2,14,.5),0 0 42px rgba(255,120,215,.38),0 0 90px rgba(190,90,230,.22),inset 0 1px 0 rgba(255,255,255,.34);
-}
-.card:nth-child(1):hover,.card:nth-child(1):focus-visible,
-.card:nth-child(3):hover,.card:nth-child(3):focus-visible{transform:translateY(2px) scale(1.025)}
-.card:nth-child(2):hover,.card:nth-child(2):focus-visible,
-.card:nth-child(4):hover,.card:nth-child(4):focus-visible,
-.card:nth-child(5):hover,.card:nth-child(5):focus-visible{transform:translateY(-18px) scale(1.025)}
-.card:focus-visible{outline:2px solid rgba(255,190,240,.7);outline-offset:4px}
+    .sparkle-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #ffd6f4;
+      box-shadow: 0 0 10px 2px rgba(255, 165, 230, 0.8);
+      animation: floatTwinkle var(--dur, 6s) ease-in-out infinite;
+      opacity: 0.4;
+    }
 
-.thumb{
-  position:relative;width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;
-  display:grid;place-items:center;
-  background:
-    radial-gradient(80% 70% at 28% 16%, var(--g1,#8b3ad9) 0%, rgba(139,58,217,0) 70%),
-    linear-gradient(155deg, var(--g2,#3d1372) 0%, #1c0a38 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 16px 34px rgba(255,255,255,.10), inset 0 -18px 30px rgba(10,4,30,.45);
-  transition:box-shadow .32s ease;
-}
-.card:hover .thumb{box-shadow:inset 0 0 0 1px rgba(255,205,245,.4), inset 0 16px 34px rgba(255,255,255,.14), inset 0 -18px 30px rgba(10,4,30,.45), 0 0 26px rgba(255,120,215,.3)}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.card:hover .thumb img{transform:scale(1.05)}
-.thumb .glyph{color:#fff;opacity:.6;filter:drop-shadow(0 0 12px #ff9ae0);transition:opacity .3s ease}
-.card:hover .thumb .glyph{opacity:.9}
-.thumb .glyph svg{width:clamp(30px,4vw,44px);height:auto;display:block;fill:currentColor}
+    @keyframes floatTwinkle {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.3); opacity: 0.9; }
+    }
 
-.label{
-  text-align:center;font-weight:700;letter-spacing:.05em;line-height:1.28;
-  font-size:clamp(12px,1.1vw,14px);color:var(--pink-2);
-  text-shadow:0 0 14px rgba(255,120,215,.45);
-  transition:color .3s ease,text-shadow .3s ease;
-}
-.card:hover .label,.card:focus-visible .label{color:#fff;text-shadow:0 0 16px rgba(255,150,230,.85)}
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
 
-/* ── декор ───────────────────────────── */
-.spark{position:absolute;color:#fff;pointer-events:none;z-index:0;
-  filter:drop-shadow(0 0 8px #ff9ae0) drop-shadow(0 0 22px rgba(255,154,224,.55))}
-.spark svg{display:block;fill:currentColor;height:100%;width:100%}
-.spark.s1{top:11%;left:6%;width:22px;height:22px;animation:tw 6s ease-in-out infinite}
-.spark.s2{top:14%;right:8%;width:28px;height:28px;animation:tw 7.5s ease-in-out infinite .8s}
-.spark.s3{bottom:14%;left:13%;width:16px;height:16px;animation:tw 6.5s ease-in-out infinite 1.6s}
-.spark.s4{bottom:10%;right:11%;width:20px;height:20px;animation:tw 8s ease-in-out infinite .4s}
-@keyframes tw{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:.95;transform:scale(1.1)}}
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      position: relative;
+    }
 
-.foot{text-align:center;margin-top:clamp(22px,3vw,38px);color:var(--dim);
-  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
-.foot a{color:var(--pink-2);text-decoration:none;border-bottom:1px solid rgba(255,196,239,.4)}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink-accent);
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
 
-/* ── адаптив ─────────────────────────── */
-@media (max-width:900px){
-  .card{width:clamp(170px,40vw,250px)}
-  .card:nth-child(n){transform:none}
-  .card:nth-child(n):hover,.card:nth-child(n):focus-visible{transform:translateY(-5px) scale(1.025)}
-  .spark.s1{display:none}
-}
-@media (max-width:520px){
-  .cards{gap:22px 16px}
-  .card{width:min(62vw,236px);border-radius:24px;padding:10px 10px 14px;gap:10px}
-  .thumb{border-radius:17px}
-  .spark.s3,.spark.s4{display:none}
-  .tagline{letter-spacing:.24em}
-}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .card{background:rgba(38,20,72,.82)}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
-</style>
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff5fd;
+      text-shadow:
+        0 0 18px rgba(255, 145, 220, 0.65),
+        0 0 42px rgba(168, 92, 255, 0.45);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Бенто-сетка */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow:
+        0 12px 34px rgba(6, 2, 18, 0.55),
+        inset 0 0 22px rgba(235, 130, 215, 0.16);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .card:hover {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      box-shadow:
+        0 16px 40px rgba(145, 55, 165, 0.32),
+        inset 0 0 28px rgba(255, 155, 228, 0.28);
+      transform: translateY(-3px);
+    }
+
+    .butterfly-badge {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      font-size: 20px;
+      color: #ffb8eb;
+      text-shadow: 0 0 12px rgba(255, 140, 220, 0.95);
+      pointer-events: none;
+      transform: rotate(12deg);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    /* Карточка «Генератор персонажа» */
+    .hero-card {
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cover-wrap {
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 185, 235, 0.45);
+      box-shadow: 0 0 20px rgba(200, 95, 210, 0.3);
+      background: radial-gradient(circle at 30% 30%, #4d227a, #1d0d38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      font-size: 36px;
+      color: var(--pink-accent);
+      text-shadow: 0 0 16px rgba(255, 158, 226, 0.9);
+      position: absolute;
+    }
+
+    .hero-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-icon {
+      color: var(--pink-accent);
+      font-size: 16px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 165, 225, 0.12);
+      border: 1px solid rgba(255, 165, 225, 0.32);
+      color: #f6d8f8;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 185, 235, 0.55);
+      background: linear-gradient(135deg, rgba(226, 108, 198, 0.38), rgba(124, 77, 214, 0.42));
+      color: #fff;
+      box-shadow: 0 0 16px rgba(219, 112, 198, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, rgba(242, 126, 214, 0.58), rgba(146, 94, 238, 0.62));
+      border-color: #ffd6f4;
+      box-shadow: 0 0 22px rgba(255, 155, 228, 0.5);
+    }
+
+    .btn-ghost {
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 175, 230, 0.3);
+      color: #f5d9f7;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 165, 225, 0.2);
+      border-color: var(--pink-accent);
+      color: #fff;
+    }
+
+    /* Виджет «Искра вдохновения» */
+    .trope-box {
+      background: rgba(16, 8, 34, 0.55);
+      border: 1px dashed rgba(255, 175, 230, 0.35);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 6px 0 12px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .trope-tag {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pink-accent);
+      margin-bottom: 4px;
+    }
+
+    .trope-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.16rem;
+      font-style: italic;
+      line-height: 1.35;
+      color: #fff4fc;
+    }
+
+    /* Средний ряд с мини-обложками */
+    .mini-thumb-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mini-cover {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 185, 235, 0.45);
+      background: radial-gradient(circle, #482073, #1c0c36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-accent);
+      font-size: 22px;
+    }
+
+    .mini-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mini-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Мини-рулетка имён */
+    .name-roller {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(16, 8, 34, 0.55);
+      border: 1px solid rgba(255, 175, 230, 0.28);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .rolled-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffe6f8;
+      letter-spacing: 0.02em;
+    }
+
+    .roller-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Счётчик картотеки */
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 158, 226, 0.12);
+      border: 1px solid rgba(255, 158, 226, 0.32);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: #ffd8f4;
+      margin-bottom: 12px;
+    }
+
+    .stat-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .stat-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 158, 226, 0.22);
+    }
+
+    .stat-dots span.active {
+      background: var(--pink-accent);
+      box-shadow: 0 0 8px var(--pink-accent);
+    }
+
+    /* Нижний блок цитаты */
+    .quote-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 22px;
+      border-radius: 18px;
+    }
+
+    .quote-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #f3dcf7;
+      line-height: 1.45;
+    }
+
+    .quote-marks {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--pink-accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    footer a {
+      color: var(--pink-accent);
+      text-decoration: none;
+    }
+
+    /* Тост при копировании */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: rgba(42, 20, 74, 0.94);
+      border: 1px solid var(--pink-accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 158, 226, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+      .hero-card { flex-direction: column; text-align: center; }
+      .card-header { justify-content: center; }
+      .pill-row { justify-content: center; }
+      .quote-bar { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.6 7 3.4 9.8 12 12-8.6 2.2-11.4 5-12 12-.6-7-3.4-9.8-12-12C8.6 9.8 11.4 7 12 0Z"/></symbol>
-  </defs>
-</svg>
+  <div class="sparkles-bg" id="sparkles" aria-hidden="true"></div>
 
-<div class="glow a"></div>
-<div class="glow b"></div>
-<div class="glow c"></div>
-<div class="stars"></div>
+  <div class="container">
+    <header>
+      <div class="eyebrow">✦ мастерская промптов и образов ✦</div>
+      <h1>Картотека</h1>
+      <p class="subtitle">создание, оформление и хранение персонажей</p>
+    </header>
 
-<span class="spark s1"><svg><use href="#spark"/></svg></span>
-<span class="spark s2"><svg><use href="#spark"/></svg></span>
-<span class="spark s3"><svg><use href="#spark"/></svg></span>
-<span class="spark s4"><svg><use href="#spark"/></svg></span>
+    <main class="bento-grid">
+      <!-- Генератор персонажа -->
+      <section class="card hero-card span-7">
+        <span class="butterfly-badge">✦</span>
 
-<div class="wrap">
-  <header class="head">
-    <h1>Картотека</h1>
-    <p class="tagline">создание и хранение персонажей</p>
-  </header>
+        <div class="cover-wrap">
+          <span class="cover-fallback">❁</span>
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><defs><radialGradient id='g' cx='30%25' cy='30%25' r='80%25'><stop offset='0' stop-color='%237a3fb0'/><stop offset='1' stop-color='%231d0d38'/></radialGradient></defs><rect width='300' height='300' fill='url(%23g)'/><circle cx='150' cy='120' r='70' fill='%23ff9ee2' opacity='0.25'/><circle cx='150' cy='120' r='40' fill='%23ffd6f4' opacity='0.35'/></svg>"
+            alt="Обложка картотеки"
+            onerror="this.remove()"
+          />
+        </div>
 
-  <nav class="cards" aria-label="Разделы Картотеки">
+        <div class="hero-body">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">✧</span>
+              <h2>Генератор персонажа</h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            Конструктор внешности, характера и готовых промптов для генерации портретов и анкет под JanitorAI.
+          </p>
+          <div class="pill-row">
+            <a class="btn" href="#">Открыть мастерскую →</a>
+            <span class="pill">♡ Промпты</span>
+            <span class="pill">☆ Архетипы</span>
+          </div>
+        </div>
+      </section>
 
-    <a class="card" href="create/" style="--g1:#8b3ad9;--g2:#3d1372">
-      <span class="thumb">
-        <img src="assets/covers/create.webp" alt="" onerror="this.remove()">
-        <span class="glyph"><svg><use href="#spark"/></svg></span>
-      </span>
-      <span class="label">Генератор персонажа</span>
-    </a>
+      <!-- Искра вдохновения -->
+      <section class="card span-5">
+        <span class="butterfly-badge">❁</span>
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">☾</span>
+            <h2>Искра вдохновения</h2>
+          </div>
+          <button class="btn-ghost" id="rollTropeBtn" type="button">↻ Крутить</button>
+        </div>
 
-    <a class="card" href="outfits/" style="--g1:#d447c6;--g2:#5b1468">
-      <span class="thumb">
-        <img src="assets/covers/outfits.webp" alt="" onerror="this.remove()">
-        <span class="glyph"><svg><use href="#spark"/></svg></span>
-      </span>
-      <span class="label">Генератор нарядов</span>
-    </a>
+        <div class="trope-box">
+          <span class="trope-tag" id="tropeCategory">Фэнтези • Конфликт</span>
+          <p class="trope-text" id="tropeText">«Опальный рыцарь, поклявшийся защищать наследника дома, который лишил его имени.»</p>
+        </div>
 
-    <a class="card" href="names/" style="--g1:#7a4be0;--g2:#2e1460">
-      <span class="thumb">
-        <img src="assets/covers/names.webp" alt="" onerror="this.remove()">
-        <span class="glyph"><svg><use href="#spark"/></svg></span>
-      </span>
-      <span class="label">База имён и фамилий</span>
-    </a>
+        <div class="pill-row">
+          <span class="pill">Идея для завязки бота</span>
+          <button class="btn-ghost" id="copyTropeBtn" type="button">Копировать</button>
+        </div>
+      </section>
 
-    <a class="card" href="characters/" style="--g1:#5a5cf0;--g2:#1f1570">
-      <span class="thumb">
-        <img src="assets/covers/characters.webp" alt="" onerror="this.remove()">
-        <span class="glyph"><svg><use href="#spark"/></svg></span>
-      </span>
-      <span class="label">Мои персонажи</span>
-    </a>
+      <!-- Генератор нарядов -->
+      <section class="card span-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">❁</span>
+            <h2>Генератор нарядов</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Ткани, силуэты и детали. Подбор костюмов по эпохам и сословиям — от дворцового бархата до походных плащей.
+        </p>
+        <div class="pill-row">
+          <button class="btn" type="button">Подобрать образ</button>
+          <span class="pill">60+ тегов</span>
+        </div>
+      </section>
 
-    <a class="card" href="guides/" style="--g1:#a04ae6;--g2:#43107a">
-      <span class="thumb">
-        <img src="assets/covers/guides.webp" alt="" onerror="this.remove()">
-        <span class="glyph"><svg><use href="#spark"/></svg></span>
-      </span>
-      <span class="label">Гайды</span>
-    </a>
+      <!-- База имён -->
+      <section class="card span-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">☾</span>
+            <h2>База имён</h2>
+          </div>
+        </div>
 
-  </nav>
+        <div class="mini-thumb-row">
+          <div class="mini-cover">☾</div>
+          <div>
+            <p class="mini-subtitle">Быстрый подбор</p>
+            <p class="card-desc" style="margin-bottom:0">Имя и фамилия случайной рулеткой.</p>
+          </div>
+        </div>
 
-  <footer class="foot">Картотека · <a href="#top">наверх</a></footer>
-</div>
+        <div class="name-roller">
+          <span class="rolled-name" id="rolledName">Кассиан Вернер</span>
+          <div class="roller-actions">
+            <button class="btn-ghost" id="rollNameBtn" type="button" title="Случайное имя">↻</button>
+            <button class="btn-ghost" id="copyNameBtn" type="button" title="Скопировать имя">⧉</button>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">Вся база</span>
+        </div>
+      </section>
+
+      <!-- Мои персонажи -->
+      <section class="card span-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">♡</span>
+            <h2>Мои персонажи</h2>
+          </div>
+        </div>
+
+        <div class="stat-pill">
+          <span>Сохранено анкет: <b id="savedCount">0</b></span>
+          <div class="stat-dots" id="statDots">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button class="btn" type="button">Открыть архив</button>
+          <span class="pill">♡ В браузере</span>
+          <span class="pill">Локальный архив</span>
+        </div>
+      </section>
+
+      <!-- Гайды и оформление -->
+      <section class="card span-12">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">📖</span>
+            <h2>Гайды и оформление</h2>
+          </div>
+          <a class="btn" href="#">Читать →</a>
+        </div>
+        <p class="card-desc" style="margin-bottom:0">
+          Шпаргалки по структуре анкеты, экономии токенов и красивым HTML/CSS-блокам для био ботов на JanitorAI.
+        </p>
+      </section>
+
+      <!-- Цитата-совет -->
+      <section class="card quote-bar span-12">
+        <div class="quote-content">
+          <span class="quote-marks">“</span>
+          <p id="tipText">
+            Секрет живого бота — не в длинной биографии, а в паре ярких привычек и чёткой мотивации в первой реплике.
+          </p>
+        </div>
+        <button class="btn-ghost" id="nextTipBtn" type="button">Ещё совет ✦</button>
+      </section>
+    </main>
+
+    <footer>
+      Картотека · <a href="#top">наверх ↑</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано в буфер обмена ✦</div>
+
+  <script>
+    // Генерация фоновых искорок
+    const sparklesContainer = document.getElementById('sparkles');
+    if (sparklesContainer) {
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = Math.random() * 100 + '%';
+        dot.style.setProperty('--dur', (4 + Math.random() * 6) + 's');
+        dot.style.animationDelay = (Math.random() * 5) + 's';
+        sparklesContainer.appendChild(dot);
+      }
+    }
+
+    // База тропов для «Искры вдохновения»
+    const tropes = [
+      { cat: "Фэнтези • Конфликт", text: "«Опальный рыцарь, поклявшийся защищать наследника дома, который лишил его имени.»" },
+      { cat: "Тёмная романтика • Тайна", text: "«Хранитель архива запрещённых сделок, который впервые решил скрыть одно имя от хозяина.»" },
+      { cat: "Готика • Атмосфера", text: "«Наследник старинного особняка на утёсе, уверенный, что призраки в доме — лишь игра ветра.»" },
+      { cat: "Мистика • Сделка", text: "«Демон перекрёстка, которому вместо души предложили разделить с ним один обычный человеческий день.»" },
+      { cat: "Современность • Драма", text: "«Владелец закрытого ночного клуба, знающий все тайны города, кроме того, кто оставляет ему записки.»" },
+      { cat: "Приключения • Союз", text: "«Охотник за реликвиями и его заклятый соперник заперты в руинах, откуда можно выйти только вдвоём.»" }
+    ];
+
+    let lastTropeIdx = -1;
+
+    function rollTrope() {
+      let idx;
+      do { idx = Math.floor(Math.random() * tropes.length); } while (idx === lastTropeIdx && tropes.length > 1);
+      lastTropeIdx = idx;
+      document.getElementById('tropeCategory').textContent = tropes[idx].cat;
+      document.getElementById('tropeText').textContent = tropes[idx].text;
+    }
+
+    // Мини-рулетка имён
+    const firstNames = ["Кассиан", "Люциан", "Аластор", "Дамиан", "Себастьян", "Валериан", "Райвен", "Эдгар", "Юлиан", "Сорен", "Морган", "Теодор"];
+    const lastNames = ["Вернер", "Эйгер", "Кроу", "Морроу", "Стерлинг", "Блэквуд", "Фокс", "Винтер", "Дрейк", "Рейвен", "Локхарт", "Грей"];
+
+    function rollName() {
+      const f = firstNames[Math.floor(Math.random() * firstNames.length)];
+      const l = lastNames[Math.floor(Math.random() * lastNames.length)];
+      document.getElementById('rolledName').textContent = `${f} ${l}`;
+    }
+
+    // Советы внизу страницы
+    const tips = [
+      "Секрет живого бота — не в длинной биографии, а в паре ярких привычек и чёткой мотивации в первой реплике.",
+      "Для CSS в JanitorAI используй теги <style> и <details> — это лучший способ спрятать спойлеры без JavaScript.",
+      "В промптах для портретов всегда уточняй источник света и атмосферу фона — это сразу убирает «пластиковость».",
+      "Убирай из описания персонажа воду: 400 чётких токенов работают для памяти модели лучше, чем 1500 общих слов."
+    ];
+
+    let tipIdx = 0;
+
+    function nextTip() {
+      tipIdx = (tipIdx + 1) % tips.length;
+      document.getElementById('tipText').textContent = tips[tipIdx];
+    }
+
+    // Подсчёт сохранённых персонажей из localStorage
+    function updateSavedStats() {
+      let count = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || !(key.includes('char') || key.includes('jai') || key.includes('bot'))) continue;
+          try {
+            const val = JSON.parse(localStorage.getItem(key));
+            if (Array.isArray(val)) count += val.length;
+          } catch (e) { /* не JSON — пропускаем */ }
+        }
+      } catch (e) { /* localStorage недоступен */ }
+
+      document.getElementById('savedCount').textContent = count;
+      document.querySelectorAll('#statDots span').forEach((dot, i) => {
+        dot.classList.toggle('active', i < Math.min(count, 5));
+      });
+    }
+
+    updateSavedStats();
+
+    // Копирование в буфер + тост
+    let toastTimer = null;
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showToast, () => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (e) { /* ничего не делаем */ }
+      document.body.removeChild(ta);
+    }
+
+    // Привязка обработчиков
+    document.getElementById('rollTropeBtn').addEventListener('click', rollTrope);
+    document.getElementById('rollNameBtn').addEventListener('click', rollName);
+    document.getElementById('nextTipBtn').addEventListener('click', nextTip);
+    document.getElementById('copyTropeBtn').addEventListener('click', () => {
+      copyText(document.getElementById('tropeText').textContent);
+    });
+    document.getElementById('copyNameBtn').addEventListener('click', () => {
+      copyText(document.getElementById('rolledName').textContent);
+    });
+  </script>
 </body>
 </html>
