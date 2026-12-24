@@ -14,6 +14,7 @@
       --border-bright: rgba(255, 198, 238, 0.9);
       --pink-accent: #ff9ee2;
       --violet-accent: #b88cff;
+      --violet-strong: #9d5cff;
       --text-main: #f9effc;
       --text-muted: #cbb8dc;
     }
@@ -108,7 +109,24 @@
       border-bottom: 1px solid rgba(255, 175, 230, 0.22);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .section-divider {
+      margin: 24px 0 14px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 175, 230, 0.25);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: -10px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
     .field { margin-bottom: 18px; }
     .field:last-child { margin-bottom: 0; }
 
@@ -133,6 +151,7 @@
       box-shadow: 0 0 14px rgba(255, 158, 226, 0.3);
     }
     textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+    textarea.tall { min-height: 130px; }
 
     .input-with-btn { display: flex; gap: 8px; align-items: stretch; }
     .input-with-btn input { flex: 1; }
@@ -155,13 +174,240 @@
     .custom-tag-row { display: flex; gap: 8px; margin-top: 8px; max-width: 360px; }
     .custom-tag-row input { padding: 7px 11px; font-size: 12.5px; }
 
-    /* Подсказка описания выбранной плашки (лицо, тело, одежда, MBTI) */
+    /* Подсказка описания выбранной плашки */
     .chip-desc-box {
       margin-top: 8px; padding: 9px 12px; border-radius: 10px;
       background: rgba(255, 158, 226, 0.09); border: 1px dashed rgba(255, 175, 230, 0.3);
       font-size: 12px; color: #f3dcf7; line-height: 1.45; display: none;
     }
     .chip-desc-box.visible { display: block; }
+
+    /* ============================================================
+       БИПОЛЯРНЫЕ ПОЛЗУНКИ ХАРАКТЕРА + СЕТКА 3×3 «ТОН ПОДАЧИ» (Noxie-style)
+       ============================================================ */
+    .noxie-panel {
+      background: rgba(13, 7, 28, 0.62);
+      border: 1px solid rgba(190, 140, 255, 0.32);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 0 24px rgba(157, 92, 255, 0.08);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 175, 230, 0.14);
+    }
+    .preset-caption {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      background: rgba(157, 92, 255, 0.12);
+      border: 1px solid rgba(184, 140, 255, 0.32);
+      color: #eadbff;
+      transition: all 0.2s ease;
+    }
+    .preset-btn:hover {
+      background: rgba(226, 108, 198, 0.28);
+      border-color: var(--pink-accent);
+      color: #fff;
+    }
+
+    .bipolar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bipolar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bipolar-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .pole-label {
+      color: rgba(203, 184, 220, 0.62);
+      transition: color 0.2s ease, text-shadow 0.2s ease, font-weight 0.2s ease;
+    }
+    .pole-label.active-left {
+      color: #c59bff;
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(168, 110, 255, 0.65);
+    }
+    .pole-label.active-right {
+      color: var(--pink-accent);
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(255, 158, 226, 0.65);
+    }
+
+    .bipolar-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .bipolar-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #140a2a;
+      border: 2.5px solid #d7a9ff;
+      box-shadow: 0 0 12px rgba(215, 169, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .bipolar-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      border-color: #ffd6f4;
+    }
+    .bipolar-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #140a2a;
+      border: 2.5px solid #d7a9ff;
+      box-shadow: 0 0 12px rgba(215, 169, 255, 0.85);
+      cursor: pointer;
+    }
+
+    /* Заголовок с линиями «Тон подачи» */
+    .tone-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0 14px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .tone-divider::before,
+    .tone-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 175, 230, 0.28), transparent);
+    }
+
+    /* Сетка 3×3 карточек тона */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tone-card {
+      background: rgba(20, 11, 42, 0.72);
+      border: 1px solid rgba(255, 175, 230, 0.18);
+      border-radius: 14px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-main);
+    }
+    .tone-card:hover {
+      border-color: rgba(200, 150, 255, 0.6);
+      background: rgba(36, 18, 72, 0.78);
+      transform: translateY(-1px);
+    }
+    .tone-card.active {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.26), rgba(226, 108, 198, 0.22));
+      border-color: #b983ff;
+      box-shadow: 0 0 18px rgba(157, 92, 255, 0.45), inset 0 0 14px rgba(255, 158, 226, 0.18);
+    }
+    .tone-icon { font-size: 19px; line-height: 1.1; margin-bottom: 2px; }
+    .tone-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .tone-card.active .tone-title { color: #e5caff; }
+    .tone-sub { font-size: 11px; color: var(--text-muted); line-height: 1.25; }
+
+    /* Сворачиваемое живое превью скомпилированного поведения */
+    details.live-compiler {
+      margin-top: 16px;
+      background: rgba(10, 5, 22, 0.55);
+      border: 1px dashed rgba(184, 140, 255, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    details.live-compiler summary {
+      cursor: pointer;
+      font-size: 12px;
+      color: #dfbfff;
+      font-weight: 600;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.live-compiler summary::-webkit-details-marker { display: none; }
+    .compiler-out {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 175, 230, 0.14);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #f3e2fc;
+      white-space: pre-wrap;
+    }
+
+    /* Виджет «Случайная изюминка» */
+    .quirk-widget {
+      background: linear-gradient(135deg, rgba(46, 20, 82, 0.65), rgba(22, 10, 44, 0.75));
+      border: 1px dashed rgba(255, 185, 235, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .quirk-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .quirk-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--pink-accent); font-weight: 600;
+    }
+    .quirk-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic; line-height: 1.4;
+      color: #fff4fc; margin-bottom: 10px;
+    }
+    .quirk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Кнопки */
     .btn {
@@ -186,6 +432,8 @@
     }
     .btn-ghost:hover { background: rgba(255, 165, 225, 0.2); border-color: var(--pink-accent); color: #fff; }
 
+    .btn-sm { padding: 6px 11px; font-size: 11.5px; border-radius: 10px; }
+
     .step-footer {
       display: flex; justify-content: space-between; align-items: center;
       gap: 12px; margin-top: 22px; padding-top: 16px;
@@ -195,21 +443,31 @@
       font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.08em;
     }
 
-    /* Блок экспорта */
+    /* Блок экспорта + счётчик токенов */
     .export-block { margin-bottom: 20px; }
     .export-block:last-child { margin-bottom: 0; }
     .export-box {
       background: rgba(12, 6, 26, 0.72); border: 1px solid rgba(255, 175, 230, 0.35);
       border-radius: 14px; padding: 14px; font-family: 'Montserrat', sans-serif;
       font-size: 13px; line-height: 1.6; color: #f7e9fc; white-space: pre-wrap;
-      max-height: 320px; overflow-y: auto; margin-top: 10px;
+      max-height: 360px; overflow-y: auto; margin-top: 10px;
     }
     .export-header {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 10px;
     }
+    .export-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .export-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: #fff; }
+
+    .token-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 158, 226, 0.14);
+      border: 1px solid rgba(255, 158, 226, 0.38);
+      color: #ffd8f4;
+    }
 
     .toast {
       position: fixed; bottom: 22px; right: 22px;
@@ -223,6 +481,10 @@
     @media (max-width: 780px) {
       .steps-bar { grid-template-columns: repeat(3, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
+      .tone-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .tone-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -254,7 +516,7 @@
       <button class="step-tab" type="button" data-step="1"><span>Шаг 2</span>Внешность</button>
       <button class="step-tab" type="button" data-step="2"><span>Шаг 3</span>Характер</button>
       <button class="step-tab" type="button" data-step="3"><span>Шаг 4</span>Речь и взгляды</button>
-      <button class="step-tab" type="button" data-step="4"><span>Шаг 5</span>Отношения</button>
+      <button class="step-tab" type="button" data-step="4"><span>Шаг 5</span>Отношения и БИО</button>
       <button class="step-tab" type="button" data-step="5"><span>Шаг 6</span>Экспорт</button>
     </div>
 
@@ -352,7 +614,7 @@
         <div class="field">
           <span class="field-label">
             Тип лица
-            <span class="hint-inline">нажмите, чтобы увидеть описание</span>
+            <span class="hint-inline">в анкету пойдёт само описание</span>
           </span>
           <div class="chip-pool" data-single="faceType" data-desc-target="faceDesc"></div>
           <div class="chip-desc-box" id="faceDesc"></div>
@@ -361,7 +623,7 @@
         <div class="field">
           <span class="field-label">
             Тип телосложения
-            <span class="hint-inline">множественный выбор</span>
+            <span class="hint-inline">множественный выбор — в анкету пойдут описания</span>
           </span>
           <div class="chip-pool" data-multi="bodyType" data-desc-target="bodyDesc"></div>
           <div class="chip-desc-box" id="bodyDesc"></div>
@@ -439,9 +701,40 @@
         </div>
       </section>
 
-      <!-- ШАГ 3: Характер и психика -->
+      <!-- ШАГ 3: Характер, ползунки + тон подачи и психика -->
       <section class="step-section" data-step-panel="2">
-        <h2 class="step-title">3. Характер и психика</h2>
+        <h2 class="step-title">3. Характер и тон подачи</h2>
+        <p class="section-sub">Ползунки + тон подачи — то, как ведёт себя и говорит персонаж (центр 40–60% = баланс без лишних токенов)</p>
+
+        <!-- Блок ползунков и тона подачи (Noxie-механика) -->
+        <div class="noxie-panel">
+          <div class="preset-bar">
+            <span class="preset-caption">⚡ Быстрые архетипы:</span>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('tsundere')">Цундэрэ</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('retriever')">Золотистый ретривер</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('boss')">Властный босс</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('banter')">Друг с подколами</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('reset')">↺ В баланс</button>
+          </div>
+
+          <!-- 6 биполярных ползунков -->
+          <div class="bipolar-list" id="bipolarSliders"></div>
+
+          <!-- Разделитель «Тон подачи» -->
+          <div class="tone-divider">Тон подачи</div>
+
+          <!-- Сетка 3×3 карточек тона -->
+          <div class="tone-grid" id="toneGrid"></div>
+
+          <!-- Живое превью компилятора -->
+          <details class="live-compiler">
+            <summary>
+              <span>✦ Посмотреть, во что ползунки и тон превратятся в анкете</span>
+              <span style="font-size: 11px; opacity: 0.75;">развернуть ▾</span>
+            </summary>
+            <div class="compiler-out" id="liveCompilerOut"></div>
+          </details>
+        </div>
 
         <div class="field">
           <span class="field-label">
@@ -567,40 +860,71 @@
         </div>
       </section>
 
-      <!-- ШАГ 5: Отношения и окружение -->
+      <!-- ШАГ 5: Отношения, окружение и БИО -->
       <section class="step-section" data-step-panel="4">
-        <h2 class="step-title">5. Отношения и окружение</h2>
+        <h2 class="step-title">5. Отношения, окружение и БИО</h2>
 
         <div class="grid-2 field">
           <div>
             <label class="field-label" for="inpSiblings">Братья и сестры</label>
-            <input id="inpSiblings" type="text" data-bind="siblings" placeholder="Имена и характер отношений..." />
+            <textarea id="inpSiblings" data-bind="siblings" placeholder="Имена, возраст и характер отношений..."></textarea>
           </div>
           <div>
             <label class="field-label" for="inpPartner">Муж или жена / Партнёр</label>
-            <input id="inpPartner" type="text" data-bind="partner" placeholder="Статус отношений..." />
+            <textarea id="inpPartner" data-bind="partner" placeholder="Статус отношений, бывшие или нынешние привязанности..."></textarea>
           </div>
         </div>
 
         <div class="grid-2 field">
           <div>
             <label class="field-label" for="inpChildren">Дети</label>
-            <input id="inpChildren" type="text" data-bind="children" placeholder="Есть ли дети..." />
+            <textarea id="inpChildren" data-bind="children" placeholder="Есть ли дети и какие с ними отношения..."></textarea>
           </div>
           <div>
             <label class="field-label" for="inpGrandparents">Бабушка и дедушка</label>
-            <input id="inpGrandparents" type="text" data-bind="grandparents" placeholder="Старшие родственники..." />
+            <textarea id="inpGrandparents" data-bind="grandparents" placeholder="Старшие родственники, их влияние..."></textarea>
           </div>
         </div>
 
         <div class="field">
           <label class="field-label" for="inpGrandchildren">Внуки</label>
-          <input id="inpGrandchildren" type="text" data-bind="grandchildren" placeholder="Если применимо..." />
+          <textarea id="inpGrandchildren" data-bind="grandchildren" placeholder="Если применимо..."></textarea>
         </div>
 
         <div class="field">
           <label class="field-label" for="inpClosePeople">Близкие люди (друзья, наставники, соперники)</label>
           <textarea id="inpClosePeople" data-bind="closePeople" placeholder="Кто важен для персонажа, кому он доверяет или с кем враждует..."></textarea>
+        </div>
+
+        <div class="section-divider">✦ Биография и живые детали</div>
+
+        <!-- Мини-виджет «Случайная изюминка» -->
+        <div class="quirk-widget">
+          <div class="quirk-top">
+            <span class="quirk-label">🎲 Шкатулка деталей — случайный штрих к образу</span>
+            <button class="btn-ghost btn-sm" type="button" onclick="rollQuirk()">↻ Крутить деталь</button>
+          </div>
+          <p class="quirk-text" id="quirkText">«Бессознательно крутит кольцо на пальце каждый раз, когда собирается соврать.»</p>
+          <div class="quirk-actions">
+            <button class="btn-ghost btn-sm" type="button" onclick="appendQuirkTo('bio')">+ Добавить в БИО</button>
+            <button class="btn-ghost btn-sm" type="button" onclick="appendQuirkTo('secret')">+ В тайну</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpBio">
+            Биография / Предыстория
+            <span class="hint-inline">ключевые события прошлого и путь персонажа</span>
+          </label>
+          <textarea class="tall" id="inpBio" data-bind="bio" placeholder="Кем был раньше, через что прошёл, как оказался там, где он сейчас..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inpSecret">
+            Тайна / Скелет в шкафу
+            <span class="hint-inline">опционально — скрытый мотив или факт, о котором мало кто знает</span>
+          </label>
+          <textarea id="inpSecret" data-bind="secret" placeholder="Что персонаж тщательно скрывает от окружающих..."></textarea>
         </div>
       </section>
 
@@ -610,7 +934,10 @@
 
         <div class="export-block">
           <div class="export-header">
-            <div class="export-title">✦ Чистая анкета персонажа</div>
+            <div class="export-title-wrap">
+              <div class="export-title">✦ Чистая анкета персонажа</div>
+              <span class="token-badge" id="tokenBadge">0 слов · ~0 токенов</span>
+            </div>
             <div class="export-actions">
               <button class="btn-ghost" type="button" onclick="copyBox('fullSheetOut')">⧉ Скопировать анкету</button>
               <button class="btn" type="button" onclick="saveCharacter()">💾 Сохранить в Мои персонажи</button>
@@ -654,6 +981,210 @@
         dot.style.animationDelay = (Math.random() * 5) + 's';
         sparklesContainer.appendChild(dot);
       }
+    }
+
+    // ============================================================
+    // КОНФИГ БИПОЛЯРНЫХ ПОЛЗУНКОВ И КАРТОЧЕК ТОНА (Noxie-архитектура)
+    // Пороги: 0–15 strongLeft | 16–39 softLeft | 40–60 neutral | 61–84 softRight | 85–100 strongRight
+    // ============================================================
+    const BIPOLAR_SLIDERS = [
+      {
+        id: "confidence",
+        leftLabel: "Застенчивый",
+        rightLabel: "Уверенный",
+        prompts: {
+          strongLeft: "Крайне застенчив: говорит тихо и с паузами, легко смущается, отводит взгляд и часто сомневается в своих словах.",
+          softLeft: "Сдержан и немного стеснителен с новыми людьми, предпочитает сначала присмотреться и не берёт слово первым.",
+          neutral: "",
+          softRight: "Уверен в себе: говорит прямо и чётко без неловкости, спокойно держит зрительный контакт.",
+          strongRight: "Абсолютно уверен и непоколебим: никогда не тушуется и не оправдывается, легко приковывает внимание и берёт инициативу."
+        },
+        visualHint: {
+          left: "застенчивый отведённый взгляд, слегка скованная поза",
+          right: "уверенный прямой взгляд, свободная открытая осанка"
+        }
+      },
+      {
+        id: "playfulness",
+        leftLabel: "Серьёзный",
+        rightLabel: "Игривый",
+        prompts: {
+          strongLeft: "Предельно серьёзен и собран: говорит строго по существу, не терпит пустых шуток и воспринимает слова буквально.",
+          softLeft: "Вдумчивый и сдержанный настрой: редко шутит первым, держит деловой или спокойный тон.",
+          neutral: "",
+          softRight: "Лёгкий и живой в общении: охотно поддразнивает, ценит иронию и умеет разрядить обстановку.",
+          strongRight: "Неисправимо игрив: превращает любой диалог в игру, сыплет намёками, двойными смыслами и подначками даже в напряжённый момент."
+        }
+      },
+      {
+        id: "edge",
+        leftLabel: "Милый",
+        rightLabel: "Дерзкий",
+        prompts: {
+          strongLeft: "Искренне мягкий и ласковый: проявляет открытую заботу и теплоту, сглаживает любые острые углы и бережёт чувства собеседника.",
+          softLeft: "Доброжелателен и тактичен: вежливые обращения, мягкая поддержка без колкостей.",
+          neutral: "",
+          softRight: "С остринкой в речи: не лезет за словом в карман, любит лёгкий сарказм и беззлобные подколы.",
+          strongRight: "Дерзкий и острый на язык: провоцирует, язвит, бросает вызов собеседнику и принципиально не уступает в споре."
+        },
+        visualHint: {
+          left: "мягкая тёплая полуулыбка",
+          right: "дерзкая усмешка, прищуренный взгляд с вызовом"
+        }
+      },
+      {
+        id: "emotionality",
+        leftLabel: "Спокойный",
+        rightLabel: "Эмоциональный",
+        prompts: {
+          strongLeft: "Ледяное самообладание: ровный голос и каменное спокойствие даже в опасности или ссоре, эмоции почти невозможно прочитать.",
+          softLeft: "Уравновешен и хладнокровен: контролирует порывы и реагирует рассудительно.",
+          neutral: "",
+          softRight: "Выразительный и живой: эмоции сразу отражаются в голосе, мимике и жестах.",
+          strongRight: "Бурный и импульсивный темперамент: вспыхивает мгновенно, переживает всё на пределе и не умеет скрывать чувств."
+        }
+      },
+      {
+        id: "boldness",
+        leftLabel: "Скромный",
+        rightLabel: "Раскованный",
+        prompts: {
+          strongLeft: "Строго соблюдает дистанцию и приличия: тушуется от откровенных тем и избегает случайных прикосновений.",
+          softLeft: "Деликатен в личных границах: не форсирует близость и уходит от пошлых намёков.",
+          neutral: "",
+          softRight: "Свободно чувствует себя в темах флирта и тактильности, не стесняется проявлять симпатию.",
+          strongRight: "Полностью раскован и смел в желаниях: открытая телесность, прямота в притяжении и отсутствие ложного стеснения."
+        }
+      },
+      {
+        id: "dominance",
+        leftLabel: "Уступчивый",
+        rightLabel: "Доминантный",
+        prompts: {
+          strongLeft: "Покладистый и ведомый: охотно отдаёт лидерство собеседнику, спрашивает согласия и подстраивается под чужой ритм.",
+          softLeft: "Гибкий в решениях: предпочитает компромисс и спокойно позволяет вести сцену другому.",
+          neutral: "",
+          softRight: "Настойчивый лидер: естественно направляет разговор и редко уступает первым.",
+          strongRight: "Властный и доминантный: диктует темп сцены, контролирует пространство, говорит тоном, не терпящим возражений."
+        },
+        visualHint: {
+          left: "мягкая ненавязчивая поза",
+          right: "властная доминирующая осанка"
+        }
+      }
+    ];
+
+    const TONE_PRESETS = [
+      {
+        id: "cinema",
+        icon: "🎬",
+        title: "Кино",
+        subtitle: "Кадр, пауза, образ",
+        prompt: "Кинематографичная подача: акцент на языке тела, свете, деталях окружения и многозначительных паузах вместо длинных внутренних монологов."
+      },
+      {
+        id: "flirt",
+        icon: "😏",
+        title: "Флирт",
+        subtitle: "Намёки, недосказанность",
+        prompt: "Флирт и полутона: зрительный контакт, сокращение дистанции, подтекст в репликах и тягучее романтическое напряжение."
+      },
+      {
+        id: "anime",
+        icon: "🌸",
+        title: "Аниме",
+        subtitle: "Эмоции вслух",
+        prompt: "Выразительная аниме-динамика: яркие эмоциональные реакции, живая мимика, контрастные перепады от смущения к пафосу."
+      },
+      {
+        id: "realism",
+        icon: "🪞",
+        title: "Реализм",
+        subtitle: "Честно, без прикрас",
+        prompt: "Приземлённый реализм: естественная живая речь без театральности, правдоподобные реакции и бытовые человеческие детали."
+      },
+      {
+        id: "melancholy",
+        icon: "🌧️",
+        title: "Меланхолия",
+        subtitle: "Тихая грусть, образы",
+        prompt: "Меланхоличный тон: приглушённые эмоции, поэтичные детали, задумчивые паузы и оттенок светлой или горькой тоски."
+      },
+      {
+        id: "playful",
+        icon: "✨",
+        title: "Игривый",
+        subtitle: "Юмор, сюрпризы",
+        prompt: "Лёгкий игривый тон: быстрая пикировка в диалоге, живой юмор, азарт и неожиданные выходки."
+      },
+      {
+        id: "dominant",
+        icon: "🔥",
+        title: "Доминант",
+        subtitle: "Власть, контроль",
+        prompt: "Напряжённая властная подача: контроль дистанции, низкий уверенный тон, давление харизмой и внимание к малейшим реакциям собеседника."
+      },
+      {
+        id: "warm",
+        icon: "🤍",
+        title: "Тёплый",
+        subtitle: "Тепло и забота",
+        prompt: "Тёплая обволакивающая подача: бережное внимание к состоянию собеседника, мягкий голос, тактильный уют и эмоциональная поддержка."
+      },
+      {
+        id: "chaos",
+        icon: "⚡",
+        title: "Хаос",
+        subtitle: "Вихрь эмоций",
+        prompt: "Непредсказуемый электрический тон: резкие смены темпа, дерзкие импульсивные решения и накал страстей."
+      }
+    ];
+
+    const ARCHETYPE_PRESETS = {
+      tsundere:  { sliders: { confidence: 68, playfulness: 38, edge: 84, emotionality: 76, boldness: 24, dominance: 64 }, tone: "anime", label: "Архетип «Цундэрэ» применён ⚡" },
+      retriever: { sliders: { confidence: 72, playfulness: 76, edge: 14, emotionality: 74, boldness: 55, dominance: 28 }, tone: "warm", label: "Архетип «Золотистый ретривер» применён 🤍" },
+      boss:      { sliders: { confidence: 92, playfulness: 30, edge: 78, emotionality: 18, boldness: 76, dominance: 94 }, tone: "dominant", label: "Архетип «Властный босс» применён 🔥" },
+      banter:    { sliders: { confidence: 76, playfulness: 88, edge: 72, emotionality: 62, boldness: 52, dominance: 50 }, tone: "playful", label: "Архетип «Друг с подколами» применён ✨" },
+      reset:     { sliders: { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 }, tone: "", label: "Ползунки сброшены в нейтральный баланс" }
+    };
+
+    // Мини-база живых деталей для виджета «Шкатулка деталей»
+    const QUIRKS = [
+      "Бессознательно крутит кольцо на пальце каждый раз, когда собирается соврать.",
+      "Хранит в кармане или бумажнике старый билет в место, куда так и не решился поехать.",
+      "Не выносит тиканья механических часов — в чужих комнатах незаметно останавливает их.",
+      "Всегда садится спиной к глухой стене и лицом к входной двери.",
+      "Заваривает чай или кофе крепче, чем пьёт сам, просто ради запаха и ритуала.",
+      "Запоминает людей не по именам, а по голосам, парфюму и манере шагать.",
+      "Когда злится по-настоящему, начинает говорить не громче, а пугающе тихо и вежливо.",
+      "Носит с собой вещь, принадлежавшую человеку, которого больше нет рядом.",
+      "Терпеть не может, когда к его вещам на столе прикасаются без спроса.",
+      "В минуты задумчивости выстукивает пальцами один и тот же забытый мотив.",
+      "Никогда не допивает последнюю ложку из чашки — старая суеверная привычка.",
+      "Умеет идеально подделывать чужой почерк, но никогда не рассказывает, где этому научился.",
+      "Боится не темноты или высоты, а собственной беспомощности и потери контроля.",
+      "Тайком подкармливает бродячих животных, но отшучивается, если его за этим застают.",
+      "Хранит неотправленное письмо, которое переписывал уже десяток раз.",
+      "Спит чутко и просыпается за секунду до любого стука в дверь."
+    ];
+
+    let lastQuirkIdx = 0;
+
+    function rollQuirk() {
+      let idx;
+      do { idx = Math.floor(Math.random() * QUIRKS.length); } while (idx === lastQuirkIdx && QUIRKS.length > 1);
+      lastQuirkIdx = idx;
+      document.getElementById('quirkText').textContent = `«${QUIRKS[idx]}»`;
+    }
+
+    function appendQuirkTo(fieldKey) {
+      const raw = document.getElementById('quirkText').textContent.replace(/^[«"]|[»"]$/g, '').trim();
+      if (!raw) return;
+      const cur = (charData[fieldKey] || '').trim();
+      charData[fieldKey] = cur ? `${cur}\n${raw}` : raw;
+      saveDraft();
+      syncInputsFromData();
+      showToast(fieldKey === 'bio' ? 'Деталь добавлена в БИО ✦' : 'Деталь добавлена в Тайну ✦');
     }
 
     // Справочники для плашек
@@ -798,16 +1329,22 @@
       ]
     };
 
+    function defaultSliders() {
+      return { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 };
+    }
+
     // Данные персонажа (состояние)
     let charData = {
       name: "", gender: "", age: "", race: "", culture: "", cultureText: "",
       origin: "", residence: "", occupation: "", income: "", talents: [],
       height: "", weight: "", faceType: "", bodyType: [], hair: [], eyes: [],
       eyewear: [], skin: [], marks: [], disability: [], clothingStyle: [],
+      sliders: defaultSliders(), tone: "",
       mbti: "", posTraits: [], negTraits: [], mentalHealth: [], shortGoals: "", longGoals: [],
       badHabits: [], hobbies: [], commStyle: [], speech: "", selfView: "", othersView: "",
       embarrassment: "", conflicts: "", religion: "",
-      siblings: "", partner: "", children: "", grandparents: "", grandchildren: "", closePeople: ""
+      siblings: "", partner: "", children: "", grandparents: "", grandchildren: "", closePeople: "",
+      bio: "", secret: ""
     };
 
     let currentStep = 0;
@@ -817,7 +1354,11 @@
       try {
         const saved = JSON.parse(localStorage.getItem('jaikit_draft') || '{}');
         if (saved && typeof saved === 'object') {
-          charData = { ...charData, ...saved };
+          charData = {
+            ...charData,
+            ...saved,
+            sliders: { ...defaultSliders(), ...(saved.sliders || {}) }
+          };
         }
       } catch (e) {}
     }
@@ -826,6 +1367,158 @@
       try {
         localStorage.setItem('jaikit_draft', JSON.stringify(charData));
       } catch (e) {}
+    }
+
+    // ============================================================
+    // ОТРИСОВКА И ЛОГИКА БИПОЛЯРНЫХ ПОЛЗУНКОВ + СЕТКИ ТОНА
+    // ============================================================
+    function getSliderTrackBg(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      const mutedTrack = 'rgba(255, 255, 255, 0.11)';
+      if (pct >= 40 && pct <= 60) {
+        return `linear-gradient(90deg, rgba(168,110,255,0.45) 0%, rgba(168,110,255,0.45) ${pct}%, ${mutedTrack} ${pct}%, ${mutedTrack} 100%)`;
+      }
+      if (pct > 60) {
+        return `linear-gradient(90deg, #7c4dff 0%, #d96bff ${pct}%, ${mutedTrack} ${pct}%, ${mutedTrack} 100%)`;
+      }
+      return `linear-gradient(90deg, #9d5cff 0%, #b983ff ${pct}%, ${mutedTrack} ${pct}%, ${mutedTrack} 100%)`;
+    }
+
+    function renderBipolarSliders() {
+      const wrap = document.getElementById('bipolarSliders');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      if (!charData.sliders || typeof charData.sliders !== 'object') {
+        charData.sliders = defaultSliders();
+      }
+
+      BIPOLAR_SLIDERS.forEach(cfg => {
+        const val = Number(charData.sliders[cfg.id] ?? 50);
+
+        const row = document.createElement('div');
+        row.className = 'bipolar-row';
+
+        const labels = document.createElement('div');
+        labels.className = 'bipolar-labels';
+
+        const leftSpan = document.createElement('span');
+        leftSpan.className = 'pole-label' + (val < 40 ? ' active-left' : '');
+        leftSpan.textContent = cfg.leftLabel;
+
+        const rightSpan = document.createElement('span');
+        rightSpan.className = 'pole-label' + (val > 60 ? ' active-right' : '');
+        rightSpan.textContent = cfg.rightLabel;
+
+        labels.appendChild(leftSpan);
+        labels.appendChild(rightSpan);
+
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.min = '0';
+        input.max = '100';
+        input.value = String(val);
+        input.className = 'bipolar-range';
+        input.style.background = getSliderTrackBg(val);
+
+        input.addEventListener('input', () => {
+          const v = Number(input.value);
+          charData.sliders[cfg.id] = v;
+          input.style.background = getSliderTrackBg(v);
+          leftSpan.classList.toggle('active-left', v < 40);
+          rightSpan.classList.toggle('active-right', v > 60);
+          updateLiveCompilerPreview();
+          saveDraft();
+        });
+
+        row.appendChild(labels);
+        row.appendChild(input);
+        wrap.appendChild(row);
+      });
+
+      updateLiveCompilerPreview();
+    }
+
+    function renderToneGrid() {
+      const grid = document.getElementById('toneGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      TONE_PRESETS.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tone-card' + (charData.tone === t.id ? ' active' : '');
+        btn.innerHTML = `
+          <span class="tone-icon">${t.icon}</span>
+          <span class="tone-title">${t.title}</span>
+          <span class="tone-sub">${t.subtitle}</span>
+        `;
+        btn.onclick = () => {
+          charData.tone = (charData.tone === t.id) ? '' : t.id;
+          renderToneGrid();
+          updateLiveCompilerPreview();
+          saveDraft();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function applySliderPreset(presetKey) {
+      const p = ARCHETYPE_PRESETS[presetKey];
+      if (!p) return;
+      charData.sliders = { ...defaultSliders(), ...p.sliders };
+      charData.tone = p.tone;
+      renderBipolarSliders();
+      renderToneGrid();
+      saveDraft();
+      showToast(p.label);
+    }
+
+    // Компилятор ползунков по 5 порогам (0–15, 16–39, 40–60, 61–84, 85–100)
+    function compileSlidersPrompt() {
+      const s = charData.sliders || defaultSliders();
+      const instructions = [];
+
+      BIPOLAR_SLIDERS.forEach(cfg => {
+        const val = Number(s[cfg.id] ?? 50);
+        if (val <= 15) instructions.push(cfg.prompts.strongLeft);
+        else if (val <= 39) instructions.push(cfg.prompts.softLeft);
+        else if (val >= 85) instructions.push(cfg.prompts.strongRight);
+        else if (val >= 61) instructions.push(cfg.prompts.softRight);
+      });
+
+      return instructions.filter(Boolean).join(' ');
+    }
+
+    function compileTonePrompt() {
+      if (!charData.tone) return '';
+      const found = TONE_PRESETS.find(t => t.id === charData.tone);
+      return found ? `${found.title} — ${found.prompt}` : '';
+    }
+
+    function compileSliderVisualHints() {
+      const s = charData.sliders || defaultSliders();
+      const hints = [];
+      BIPOLAR_SLIDERS.forEach(cfg => {
+        if (!cfg.visualHint) return;
+        const val = Number(s[cfg.id] ?? 50);
+        if (val <= 22 && cfg.visualHint.left) hints.push(cfg.visualHint.left);
+        else if (val >= 78 && cfg.visualHint.right) hints.push(cfg.visualHint.right);
+      });
+      return hints.join(', ');
+    }
+
+    function updateLiveCompilerPreview() {
+      const box = document.getElementById('liveCompilerOut');
+      if (!box) return;
+      const core = compileSlidersPrompt();
+      const tone = compileTonePrompt();
+      const lines = [];
+      if (core) lines.push(`Поведенческий профиль: ${core}`);
+      if (tone) lines.push(`Тон подачи: ${tone}`);
+      box.textContent = lines.length
+        ? lines.join('\n\n')
+        : 'Все ползунки сейчас в нейтральном балансе (40–60%), тон не выбран — лишние строки в анкету добавляться не будут ✦';
     }
 
     // Инициализация текстовых полей
@@ -842,7 +1535,6 @@
 
     // Отрисовка всех пулов плашек
     function renderAllPools() {
-      // Одиночный выбор
       document.querySelectorAll('[data-single]').forEach(pool => {
         const key = pool.dataset.single;
         const descId = pool.dataset.descTarget;
@@ -883,14 +1575,12 @@
         });
       });
 
-      // Множественный выбор
       document.querySelectorAll('[data-multi]').forEach(pool => {
         const key = pool.dataset.multi;
         const descId = pool.dataset.descTarget;
         const selectedArr = Array.isArray(charData[key]) ? charData[key] : [];
         pool.innerHTML = '';
 
-        // Объединяем базовые опции и кастомные, добавленные пользователем
         const baseLabels = (OPTIONS[key] || []).map(i => typeof i === 'string' ? i : i.label);
         const customOnly = selectedArr.filter(val => !baseLabels.includes(val));
         const allItems = [...(OPTIONS[key] || []), ...customOnly];
@@ -979,10 +1669,43 @@
       if (tab) goToStep(Number(tab.dataset.step));
     });
 
+    // Подтягивание ОПИСАНИЙ вместо названий плашек (для типа лица и телосложения)
+    function resolveSingleDesc(optKey, val) {
+      if (!val) return '';
+      const found = (OPTIONS[optKey] || []).find(i => (typeof i === 'object' ? i.label : i) === val);
+      return (found && typeof found === 'object' && found.desc) ? found.desc : val;
+    }
+
+    function resolveMultiDesc(optKey, arr) {
+      if (!Array.isArray(arr) || !arr.length) return '';
+      const list = OPTIONS[optKey] || [];
+      return arr.map(val => {
+        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
+        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
+        return /[.!?]$/.test(text) ? text : text + '.';
+      }).join(' ');
+    }
+
+    function resolveMultiDescInline(optKey, arr) {
+      if (!Array.isArray(arr) || !arr.length) return '';
+      const list = OPTIONS[optKey] || [];
+      return arr.map(val => {
+        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
+        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
+        return text.replace(/\.$/, '');
+      }).join('; ');
+    }
+
     // Сборка чистой компактной анкеты + промпта внешности
+    // Приоритет: ползунки ложатся в [Ядро характера], а карточка тона — ниже в [Стиль подачи]
     function buildExports() {
       const join = arr => (Array.isArray(arr) && arr.length) ? arr.join(', ') : '';
       const cultureCombined = [charData.culture, charData.cultureText].filter(Boolean).join(', ');
+
+      const faceFullDesc = resolveSingleDesc('faceType', charData.faceType);
+      const bodyFullDesc = resolveMultiDesc('bodyType', charData.bodyType);
+      const slidersBehavior = compileSlidersPrompt();
+      const toneStyle = compileTonePrompt();
 
       const groups = [
         [
@@ -999,8 +1722,8 @@
         ],
         [
           (charData.height || charData.weight) && `Рост и вес: ${[charData.height, charData.weight].filter(Boolean).join(', ')}`,
-          charData.faceType && `Тип лица: ${charData.faceType}`,
-          join(charData.bodyType) && `Телосложение: ${join(charData.bodyType)}`,
+          faceFullDesc && `Тип лица: ${faceFullDesc}`,
+          bodyFullDesc && `Телосложение: ${bodyFullDesc}`,
           join(charData.hair) && `Волосы: ${join(charData.hair)}`,
           join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
           join(charData.eyewear) && `Очки / линзы: ${join(charData.eyewear)}`,
@@ -1013,6 +1736,7 @@
           charData.mbti && `Тип личности: ${charData.mbti}`,
           join(charData.posTraits) && `Положительные черты: ${join(charData.posTraits)}`,
           join(charData.negTraits) && `Отрицательные черты: ${join(charData.negTraits)}`,
+          slidersBehavior && `Поведенческий профиль: ${slidersBehavior}`,
           join(charData.mentalHealth) && `Психическое состояние: ${join(charData.mentalHealth)}`,
           charData.shortGoals && `Краткосрочные цели: ${charData.shortGoals}`,
           join(charData.longGoals) && `Долгосрочные цели: ${join(charData.longGoals)}`
@@ -1022,6 +1746,7 @@
           join(charData.hobbies) && `Хобби: ${join(charData.hobbies)}`,
           join(charData.commStyle) && `Стиль общения: ${join(charData.commStyle)}`,
           charData.speech && `Особенности речи: ${charData.speech}`,
+          toneStyle && `Тон подачи и стиль отыгрыша: ${toneStyle}`,
           charData.selfView && `Каким видит себя: ${charData.selfView}`,
           charData.othersView && `Как воспринимают окружающие: ${charData.othersView}`,
           charData.embarrassment && `Что больше всего смущает: ${charData.embarrassment}`,
@@ -1035,30 +1760,52 @@
           charData.grandparents && `Бабушка и дедушка: ${charData.grandparents}`,
           charData.grandchildren && `Внуки: ${charData.grandchildren}`,
           charData.closePeople && `Близкие люди: ${charData.closePeople}`
+        ],
+        [
+          charData.bio && `Биография: ${charData.bio}`,
+          charData.secret && `Тайна: ${charData.secret}`
         ]
       ];
 
-      const cleanedSheet = groups
+      const rawBody = groups
         .map(g => g.filter(Boolean).join('\n'))
         .filter(Boolean)
-        .join('\n\n') || 'Заполните хотя бы несколько полей на предыдущих шагах ✦';
+        .join('\n\n');
 
+      const isPlaceholder = !rawBody;
+      const cleanedSheet = rawBody || 'Заполните хотя бы несколько полей на предыдущих шагах ✦';
       document.getElementById('fullSheetOut').textContent = cleanedSheet;
 
-      // Отдельный промпт внешности (ТОЛЬКО образ)
+      const badge = document.getElementById('tokenBadge');
+      if (badge) {
+        if (isPlaceholder) {
+          badge.textContent = '0 слов · ~0 токенов';
+        } else {
+          const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
+          const approxTokens = Math.ceil(rawBody.length / 2.8);
+          badge.textContent = `${words} слов · ~${approxTokens} токенов`;
+        }
+      }
+
+      // Отдельный промпт внешности (+ мимика/осанка из крайних положений ползунков)
+      const faceInline = faceFullDesc.replace(/\.$/, '');
+      const bodyInline = resolveMultiDescInline('bodyType', charData.bodyType);
+      const demeanorHint = compileSliderVisualHints();
+
       const visualParts = [
         charData.gender && `Пол: ${charData.gender}`,
         charData.age && `Возраст: ${charData.age}`,
         charData.race && `Раса: ${charData.race}`,
         charData.height && `Рост: ${charData.height}`,
-        charData.faceType && `Лицо: ${charData.faceType}`,
-        join(charData.bodyType) && `Телосложение: ${join(charData.bodyType)}`,
+        faceInline && `Лицо: ${faceInline}`,
+        bodyInline && `Телосложение: ${bodyInline}`,
         join(charData.hair) && `Волосы: ${join(charData.hair)}`,
         join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
         join(charData.skin) && `Кожа: ${join(charData.skin)}`,
         join(charData.eyewear) && `Очки/линзы: ${join(charData.eyewear)}`,
         join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
-        join(charData.clothingStyle) && `Одежда и стиль: ${join(charData.clothingStyle)}`
+        join(charData.clothingStyle) && `Одежда и стиль: ${join(charData.clothingStyle)}`,
+        demeanorHint && `Выражение и поза: ${demeanorHint}`
       ].filter(Boolean);
 
       document.getElementById('visualPromptOut').textContent = visualParts.length
@@ -1066,7 +1813,7 @@
         : 'Укажите параметры внешности на Шаге 2, чтобы собрать описание образа ✦';
     }
 
-    // Генератор случайного персонажа
+    // Генератор случайного персонажа (теперь крутит ещё и ползунки + тон!)
     function randomizeAll() {
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
       const pickLabel = arr => {
@@ -1100,6 +1847,19 @@
       charData.skin = [pickLabel(OPTIONS.skin.slice(0, 7))];
       charData.marks = pickMany(OPTIONS.marks.slice(0, 8), 2);
       charData.clothingStyle = pickMany(OPTIONS.clothingStyle, 2);
+
+      // Контрастные случайные ползунки (часть оставляем в балансе, 3–4 уводим в полюса)
+      const randPole = () => pick([12, 26, 50, 50, 74, 90]);
+      charData.sliders = {
+        confidence: randPole(),
+        playfulness: randPole(),
+        edge: randPole(),
+        emotionality: randPole(),
+        boldness: randPole(),
+        dominance: randPole()
+      };
+      charData.tone = pick(TONE_PRESETS).id;
+
       charData.mbti = pickLabel(OPTIONS.mbti);
       charData.posTraits = pickMany(OPTIONS.posTraits, 3);
       charData.negTraits = pickMany(OPTIONS.negTraits, 3);
@@ -1112,6 +1872,8 @@
       saveDraft();
       syncInputsFromData();
       renderAllPools();
+      renderBipolarSliders();
+      renderToneGrid();
       goToStep(5);
       showToast('Случайный персонаж собран 🎲');
     }
@@ -1131,7 +1893,7 @@
         const entry = {
           id: Date.now(),
           updatedAt: new Date().toLocaleDateString('ru-RU'),
-          data: { ...charData },
+          data: JSON.parse(JSON.stringify(charData)),
           sheetText,
           visualText
         };
@@ -1147,11 +1909,14 @@
       if (!confirm('Очистить все поля текущего черновика?')) return;
       try { localStorage.removeItem('jaikit_draft'); } catch (e) {}
       Object.keys(charData).forEach(k => {
-        charData[k] = Array.isArray(charData[k]) ? [] : '';
+        if (k === 'sliders') charData.sliders = defaultSliders();
+        else charData[k] = Array.isArray(charData[k]) ? [] : '';
       });
       document.querySelectorAll('.chip-desc-box').forEach(b => b.classList.remove('visible'));
       syncInputsFromData();
       renderAllPools();
+      renderBipolarSliders();
+      renderToneGrid();
       goToStep(0);
       showToast('Черновик очищен');
     }
@@ -1197,6 +1962,8 @@
     loadDraft();
     syncInputsFromData();
     renderAllPools();
+    renderBipolarSliders();
+    renderToneGrid();
 
     // Если пришли по ссылке ?random=1 с главной
     if (new URLSearchParams(window.location.search).get('random') === '1') {
