@@ -137,16 +137,22 @@
     }
     .hint-inline { font-size: 11px; text-transform: none; letter-spacing: 0; color: var(--text-muted); font-weight: 400; }
 
-    input[type="text"], textarea {
+    input[type="text"], textarea, select {
       width: 100%; padding: 11px 14px; border-radius: 12px;
-      background: rgba(14, 7, 30, 0.65); border: 1px solid rgba(255, 175, 230, 0.3);
+      background: rgba(14, 7, 30, 0.72); border: 1px solid rgba(255, 175, 230, 0.3);
       color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13.5px;
       outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    select { cursor: pointer; }
+    select:disabled { opacity: 0.55; cursor: not-allowed; }
+    select option {
+      background-color: #160b2e;
+      color: #f9effc;
     }
     input[type="text"]::placeholder, textarea::placeholder {
       color: rgba(203, 184, 220, 0.48);
     }
-    input[type="text"]:focus, textarea:focus {
+    input[type="text"]:focus, textarea:focus, select:focus {
       border-color: var(--pink-accent);
       box-shadow: 0 0 14px rgba(255, 158, 226, 0.3);
     }
@@ -155,6 +161,14 @@
 
     .input-with-btn { display: flex; gap: 8px; align-items: stretch; }
     .input-with-btn input { flex: 1; }
+
+    /* Блок выбора профессии */
+    .job-panel {
+      background: rgba(14, 7, 30, 0.48);
+      border: 1px solid rgba(255, 175, 230, 0.26);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
 
     /* Плашки выбора */
     .chip-pool { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -174,7 +188,7 @@
     .custom-tag-row { display: flex; gap: 8px; margin-top: 8px; max-width: 380px; }
     .custom-tag-row input { padding: 7px 11px; font-size: 12.5px; }
 
-    /* Подсказка описания выбранной плашки */
+    /* Подсказка описания выбранной плашки / профессии */
     .chip-desc-box {
       margin-top: 8px; padding: 9px 12px; border-radius: 10px;
       background: rgba(255, 158, 226, 0.09); border: 1px dashed rgba(255, 175, 230, 0.3);
@@ -208,7 +222,6 @@
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-muted);
-      margin-right: 4px;
       width: 100%;
       margin-bottom: 2px;
     }
@@ -229,24 +242,11 @@
       color: #fff;
     }
 
-    .bipolar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .bipolar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .bipolar-list { display: flex; flex-direction: column; gap: 16px; }
+    .bipolar-row { display: flex; flex-direction: column; gap: 7px; }
     .bipolar-labels {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 500;
     }
 
     .pole-label {
@@ -254,95 +254,56 @@
       transition: color 0.2s ease, text-shadow 0.2s ease, font-weight 0.2s ease;
     }
     .pole-label.active-left {
-      color: #c59bff;
-      font-weight: 700;
+      color: #c59bff; font-weight: 700;
       text-shadow: 0 0 12px rgba(168, 110, 255, 0.65);
     }
     .pole-label.active-right {
-      color: var(--pink-accent);
-      font-weight: 700;
+      color: var(--pink-accent); font-weight: 700;
       text-shadow: 0 0 12px rgba(255, 158, 226, 0.65);
     }
 
     .bipolar-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); outline: none; cursor: pointer;
     }
     .bipolar-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #140a2a;
-      border: 2.5px solid #d7a9ff;
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #140a2a; border: 2.5px solid #d7a9ff;
       box-shadow: 0 0 12px rgba(215, 169, 255, 0.85);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .bipolar-range::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-      border-color: #ffd6f4;
-    }
+    .bipolar-range::-webkit-slider-thumb:hover { transform: scale(1.15); border-color: #ffd6f4; }
     .bipolar-range::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #140a2a;
-      border: 2.5px solid #d7a9ff;
-      box-shadow: 0 0 12px rgba(215, 169, 255, 0.85);
-      cursor: pointer;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #140a2a; border: 2.5px solid #d7a9ff;
+      box-shadow: 0 0 12px rgba(215, 169, 255, 0.85); cursor: pointer;
     }
 
     .tone-divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 24px 0 14px;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      display: flex; align-items: center; gap: 14px;
+      margin: 24px 0 14px; color: var(--text-muted);
+      font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em;
     }
-    .tone-divider::before,
-    .tone-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
+    .tone-divider::before, .tone-divider::after {
+      content: ""; flex: 1; height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255, 175, 230, 0.28), transparent);
     }
 
-    .tone-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .tone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     .tone-card {
       background: rgba(20, 11, 42, 0.72);
       border: 1px solid rgba(255, 175, 230, 0.18);
-      border-radius: 14px;
-      padding: 13px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
+      border-radius: 14px; padding: 13px 10px; text-align: center;
+      cursor: pointer; transition: all 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-family: 'Montserrat', sans-serif; color: var(--text-main);
     }
     .tone-card:hover {
       border-color: rgba(200, 150, 255, 0.6);
-      background: rgba(36, 18, 72, 0.78);
-      transform: translateY(-1px);
+      background: rgba(36, 18, 72, 0.78); transform: translateY(-1px);
     }
     .tone-card.active {
       background: linear-gradient(145deg, rgba(139, 92, 246, 0.26), rgba(226, 108, 198, 0.22));
@@ -355,32 +316,20 @@
     .tone-sub { font-size: 11px; color: var(--text-muted); line-height: 1.25; }
 
     details.live-compiler {
-      margin-top: 16px;
-      background: rgba(10, 5, 22, 0.55);
+      margin-top: 16px; background: rgba(10, 5, 22, 0.55);
       border: 1px dashed rgba(184, 140, 255, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 12px; padding: 10px 14px;
     }
     details.live-compiler summary {
-      cursor: pointer;
-      font-size: 12px;
-      color: #dfbfff;
-      font-weight: 600;
-      user-select: none;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      cursor: pointer; font-size: 12px; color: #dfbfff; font-weight: 600;
+      user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
     }
     details.live-compiler summary::-webkit-details-marker { display: none; }
     .compiler-out {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 10px; padding-top: 10px;
       border-top: 1px solid rgba(255, 175, 230, 0.14);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #f3e2fc;
-      white-space: pre-wrap;
+      font-size: 12.5px; line-height: 1.55; color: #f3e2fc; white-space: pre-wrap;
     }
 
     /* ============================================================
@@ -389,43 +338,23 @@
     .traits-explorer {
       background: rgba(14, 7, 30, 0.55);
       border: 1px solid rgba(255, 175, 230, 0.28);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
+      border-radius: 18px; padding: 16px 18px; margin-bottom: 20px;
     }
-
     .traits-selected-bar {
       background: rgba(25, 12, 52, 0.65);
       border: 1px dashed rgba(255, 175, 230, 0.3);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      border-radius: 13px; padding: 10px 12px; margin-bottom: 14px;
     }
     .traits-selected-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 11.5px;
-      color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+      font-size: 11.5px; color: var(--text-muted);
     }
-    .traits-selected-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .traits-selected-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .picked-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-family: 'Montserrat', sans-serif;
-      cursor: pointer;
-      color: #fff;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px;
+      font-family: 'Montserrat', sans-serif; cursor: pointer; color: #fff;
       transition: opacity 0.15s ease, transform 0.15s ease;
     }
     .picked-tag:hover { opacity: 0.85; transform: translateY(-1px); }
@@ -440,148 +369,73 @@
     .picked-tag .x { font-weight: 700; opacity: 0.8; }
 
     .traits-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between; margin-bottom: 12px;
     }
-
-    .traits-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .traits-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .trait-tab-btn {
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      background: rgba(22, 11, 44, 0.75);
-      border: 1px solid rgba(255, 175, 230, 0.26);
-      color: var(--text-muted);
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      padding: 8px 14px; border-radius: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; background: rgba(22, 11, 44, 0.75);
+      border: 1px solid rgba(255, 175, 230, 0.26); color: var(--text-muted);
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 7px;
     }
     .trait-tab-btn:hover { color: #fff; border-color: rgba(255, 185, 235, 0.65); }
     .trait-tab-btn.active-pos {
       background: linear-gradient(135deg, rgba(226, 108, 198, 0.45), rgba(124, 77, 214, 0.45));
-      border-color: #ffd6f4;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 158, 226, 0.35);
+      border-color: #ffd6f4; color: #fff; box-shadow: 0 0 14px rgba(255, 158, 226, 0.35);
     }
     .trait-tab-btn.active-neg {
       background: linear-gradient(135deg, rgba(168, 68, 160, 0.48), rgba(98, 56, 190, 0.52));
-      border-color: #d6b0ff;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(175, 115, 255, 0.35);
+      border-color: #d6b0ff; color: #fff; box-shadow: 0 0 14px rgba(175, 115, 255, 0.35);
     }
     .tab-count-pill {
-      font-size: 11px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); color: #fff;
     }
 
     .traits-search-wrap {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex: 1;
-      min-width: 230px;
-      justify-content: flex-end;
+      display: flex; gap: 8px; align-items: center;
+      flex: 1; min-width: 230px; justify-content: flex-end;
     }
-    .traits-search-wrap input {
-      max-width: 280px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-    }
+    .traits-search-wrap input { max-width: 280px; padding: 8px 12px; font-size: 12.5px; }
 
-    .trait-categories {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .trait-categories { display: flex; flex-direction: column; gap: 8px; }
 
     details.trait-cat {
       background: rgba(22, 11, 46, 0.62);
       border: 1px solid rgba(255, 175, 230, 0.2);
-      border-radius: 13px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+      border-radius: 13px; overflow: hidden; transition: border-color 0.2s ease;
     }
     details.trait-cat[open] {
       border-color: rgba(255, 185, 235, 0.52);
       background: rgba(28, 14, 58, 0.72);
     }
     details.trait-cat summary {
-      padding: 10px 14px;
-      cursor: pointer;
-      user-select: none;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #f6e9fc;
+      padding: 10px 14px; cursor: pointer; user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13px; font-weight: 600; color: #f6e9fc;
     }
     details.trait-cat summary::-webkit-details-marker { display: none; }
     details.trait-cat summary:hover { background: rgba(255, 165, 225, 0.08); }
 
-    .cat-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .cat-meta { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .cat-picked-badge {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 158, 226, 0.22);
-      border: 1px solid rgba(255, 185, 235, 0.55);
-      color: #ffe3f8;
-      font-weight: 600;
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 158, 226, 0.22); border: 1px solid rgba(255, 185, 235, 0.55);
+      color: #ffe3f8; font-weight: 600;
     }
-    .cat-total {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    .cat-chevron {
-      font-size: 12px;
-      color: var(--pink-accent);
-      transition: transform 0.2s ease;
-    }
-    details.trait-cat[open] .cat-chevron {
-      transform: rotate(180deg);
-    }
-    .trait-cat-body {
-      padding: 4px 14px 13px;
-      border-top: 1px solid rgba(255, 175, 230, 0.12);
-    }
-    .traits-empty-search {
-      text-align: center;
-      padding: 18px 12px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .cat-total { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+    .cat-chevron { font-size: 12px; color: var(--pink-accent); transition: transform 0.2s ease; }
+    details.trait-cat[open] .cat-chevron { transform: rotate(180deg); }
+    .trait-cat-body { padding: 4px 14px 13px; border-top: 1px solid rgba(255, 175, 230, 0.12); }
+    .traits-empty-search { text-align: center; padding: 18px 12px; font-size: 12.5px; color: var(--text-muted); }
 
     /* Виджет «Случайная изюминка» */
     .quirk-widget {
       background: linear-gradient(135deg, rgba(46, 20, 82, 0.65), rgba(22, 10, 44, 0.75));
       border: 1px dashed rgba(255, 185, 235, 0.45);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 18px;
     }
     .quirk-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -620,17 +474,14 @@
       white-space: nowrap;
     }
     .btn-ghost:hover { background: rgba(255, 165, 225, 0.2); border-color: var(--pink-accent); color: #fff; }
-
-    .btn-sm { padding: 6px 11px; font-size: 11.5px; border-radius: 10px; }
+    .btn-sm { padding: 5px 11px; font-size: 11.5px; border-radius: 10px; }
 
     .step-footer {
       display: flex; justify-content: space-between; align-items: center;
       gap: 12px; margin-top: 22px; padding-top: 16px;
       border-top: 1px solid rgba(255, 175, 230, 0.2);
     }
-    .step-indicator {
-      font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.08em;
-    }
+    .step-indicator { font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.08em; }
 
     /* Блок экспорта + счётчик токенов */
     .export-block { margin-bottom: 20px; }
@@ -650,12 +501,9 @@
     .export-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: #fff; }
 
     .token-badge {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 11px; padding: 4px 10px; border-radius: 999px;
       background: rgba(255, 158, 226, 0.14);
-      border: 1px solid rgba(255, 158, 226, 0.38);
-      color: #ffd8f4;
+      border: 1px solid rgba(255, 158, 226, 0.38); color: #ffd8f4;
     }
 
     .toast {
@@ -749,25 +597,54 @@
           </div>
         </div>
 
-        <div class="grid-2 field">
-          <div>
-            <label class="field-label" for="inpOrigin">Родной город / Происхождение</label>
-            <input id="inpOrigin" type="text" data-bind="origin" placeholder="Откуда родом, сословие..." />
+        <div class="field">
+          <span class="field-label">
+            Социальный класс / Статус
+            <span class="hint-inline">заменяет сухой доход и задаёт уровень жизни</span>
+          </span>
+          <div class="chip-pool" data-single="socialClass" data-desc-target="socClassDesc"></div>
+          <div class="chip-desc-box" id="socClassDesc"></div>
+        </div>
+
+        <!-- БОЛЬШОЙ СПРАВОЧНИК ПРОФЕССИЙ (11 СФЕР, ~550 СПЕЦИАЛЬНОСТЕЙ) -->
+        <div class="field">
+          <div class="field-label">
+            <span>Род занятий / Профессия <span class="hint-inline">(~550 специальностей с пояснениями)</span></span>
+            <button class="btn-ghost btn-sm" type="button" onclick="rollRandomJob()">🎲 Случайная</button>
           </div>
-          <div>
-            <label class="field-label" for="inpResidence">Текущее место жительства</label>
-            <input id="inpResidence" type="text" data-bind="residence" placeholder="Где живёт сейчас..." />
+
+          <div class="job-panel">
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="selJobCategory" style="font-size:11px;">1. Сфера деятельности</label>
+                <select id="selJobCategory" onchange="onJobCategoryChange(this.value)">
+                  <option value="">Выберите сферу...</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="selJobTitle" style="font-size:11px;">2. Специализация</label>
+                <select id="selJobTitle" onchange="onJobTitleChange(this.value)" disabled>
+                  <option value="">Сначала выберите сферу...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="chip-desc-box" id="jobExplanationBox"></div>
+
+            <div style="margin-top: 10px;">
+              <input type="text" data-bind="occupation" placeholder="Или впишите свой род занятий / титул (например, для фэнтези: Инквизитор, Алхимик)..." />
+            </div>
           </div>
         </div>
 
         <div class="grid-2 field">
           <div>
-            <label class="field-label" for="inpJob">Род занятий / Профессия</label>
-            <input id="inpJob" type="text" data-bind="occupation" placeholder="Детектив, алхимик, капитан..." />
+            <label class="field-label" for="inpOrigin">Родной город / Происхождение</label>
+            <input id="inpOrigin" type="text" data-bind="origin" placeholder="Откуда родом..." />
           </div>
           <div>
-            <label class="field-label" for="inpIncome">Доход и зарплата / Достаток</label>
-            <input id="inpIncome" type="text" data-bind="income" placeholder="Скромный, состоятельный, в долгах..." />
+            <label class="field-label" for="inpResidence">Текущее место жительства</label>
+            <input id="inpResidence" type="text" data-bind="residence" placeholder="Где живёт сейчас..." />
           </div>
         </div>
 
@@ -894,7 +771,6 @@
         <h2 class="step-title">3. Характер и тон подачи</h2>
         <p class="section-sub">Ползунки + тон подачи — то, как ведёт себя и говорит персонаж (центр 40–60% = баланс без лишних токенов)</p>
 
-        <!-- Блок ползунков и тона подачи -->
         <div class="noxie-panel">
           <div class="preset-bar">
             <span class="preset-caption">⚡ Популярные архетипы в 1 клик:</span>
@@ -946,7 +822,6 @@
           </span>
 
           <div class="traits-explorer">
-            <!-- Выбранные сейчас качества -->
             <div class="traits-selected-bar">
               <div class="traits-selected-head">
                 <span id="traitsCounterText">Выбрано: 0 (оптимально для памяти бота: 4–8 качеств)</span>
@@ -955,7 +830,6 @@
               <div class="traits-selected-tags" id="selectedTraitsBar"></div>
             </div>
 
-            <!-- Вкладки Позитивные / Негативные + Поиск -->
             <div class="traits-toolbar">
               <div class="traits-tabs">
                 <button class="trait-tab-btn active-pos" id="tabPosBtn" type="button" onclick="switchTraitTab('pos')">
@@ -972,10 +846,8 @@
               </div>
             </div>
 
-            <!-- Сворачиваемые категории -->
             <div class="trait-categories" id="traitCategoriesWrap"></div>
 
-            <!-- Добавление своего качества в активную вкладку -->
             <div class="custom-tag-row" style="margin-top: 12px;">
               <input type="text" id="customTraitInp" placeholder="Добавить своё позитивное качество..." onkeydown="addCustomTraitKey(event)" />
               <button class="btn-ghost" type="button" onclick="addCustomTraitFromInput()">+</button>
@@ -1197,6 +1069,592 @@
     }
 
     // ============================================================
+    // ПОЛНАЯ БАЗА ПРОФЕССИЙ И ПОЯСНЕНИЙ (11 СФЕР, ~550 ПРОФЕССИЙ)
+    // ============================================================
+    const JOBS_DB = {
+      "Технологии и IT": {
+        "Программист": "Пишет код для создания программного обеспечения, решает технические задачи разной сложности",
+        "Разработчик ПО": "Проектирует и создает программные приложения от концепции до релиза",
+        "Веб-разработчик": "Специализируется на создании функциональных сайтов и веб-приложений",
+        "Frontend-разработчик": "Разрабатывает визуальные компоненты и пользовательские интерфейсы",
+        "Backend-разработчик": "Обеспечивает работу серверной логики и баз данных",
+        "Fullstack-разработчик": "Комбинирует фронтенд и бэкенд разработку в полном цикле",
+        "Мобильный разработчик": "Создает приложения для iOS, Android и других мобильных платформ",
+        "DevOps-инженер": "Автоматизирует процессы разработки и развертывания ПО",
+        "Системный администратор": "Поддерживает работоспособность IT-инфраструктуры",
+        "Сетевой инженер": "Проектирует и обслуживает компьютерные сети",
+        "Инженер облачных технологий": "Работает с облачными платформами для хранения данных",
+        "Дата-инженер": "Строит инфраструктуру для обработки больших данных",
+        "Data Scientist": "Анализирует данные для извлечения инсайтов и построения моделей",
+        "Аналитик данных": "Интерпретирует данные для поддержки бизнес-решений",
+        "Machine Learning Engineer": "Разрабатывает самообучающиеся алгоритмы",
+        "AI-специалист": "Создает системы искусственного интеллекта",
+        "Инженер по кибербезопасности": "Защищает информационные системы от атак",
+        "Пентестер": "Проводит этические взломы для поиска уязвимостей",
+        "Специалист по защите данных": "Обеспечивает конфиденциальность информации",
+        "UI/UX-дизайнер": "Создает удобные и визуально привлекательные интерфейсы",
+        "Гейм-дизайнер": "Разрабатывает игровые механики и концепции",
+        "Продуктовый дизайнер": "Проектирует продукты с фокусом на пользователя",
+        "Тестировщик ПО": "Обнаруживает ошибки в программном обеспечении",
+        "QA-инженер": "Обеспечивает качество через тестирование",
+        "Автоматизатор тестирования": "Пишет скрипты для автоматической проверки ПО",
+        "Технический писатель": "Создает документацию для IT-продуктов",
+        "Системный аналитик": "Анализирует требования к IT-системам",
+        "Бизнес-аналитик": "Связывает бизнес-задачи с техническими решениями",
+        "IT-менеджер": "Руководит IT-командами и проектами",
+        "Руководитель IT-отдела": "Управляет IT-инфраструктурой",
+        "CTO (Технический директор)": "Определяет технологическую стратегию",
+        "CIO (Директор по информационным технологиям)": "Управляет IT-ресурсами",
+        "IT-консультант": "Консультирует по вопросам информационных технологий",
+        "Системный архитектор": "Проектирует архитектуру IT-систем",
+        "Архитектор облачных решений": "Проектирует облачные инфраструктуры",
+        "Администратор баз данных": "Управляет и оптимизирует БД",
+        "Биоинформатик": "Анализирует биоданные вычислительными методами",
+        "Специалист по компьютерному зрению": "Разрабатывает системы распознавания образов",
+        "VR/AR-разработчик": "Создает приложения виртуальной и дополненной реальности",
+        "Инженер по робототехнике": "Разрабатывает и программирует роботов",
+        "SRE-инженер": "Обеспечивает надежность IT-систем",
+        "Специалист по Blockchain": "Работает с технологией блокчейн",
+        "Криптограф": "Разрабатывает методы шифрования информации",
+        "Специалист по IoT": "Работает с интернетом вещей и подключенными устройствами",
+        "IT-рекрутер": "Подбирает IT-специалистов для компаний",
+        "Специалист технической поддержки": "Решает IT-проблемы пользователей",
+        "Продакт-менеджер": "Управляет жизненным циклом продукта",
+        "Менеджер IT-проектов": "Руководит реализацией IT-проектов",
+        "Специалист по автоматизации бизнес-процессов": "Оптимизирует процессы через автоматизацию",
+        "ERP-консультант": "Внедряет системы управления ресурсами предприятия",
+        "SEO-специалист": "Оптимизирует сайты для поисковых систем"
+      },
+      "Маркетинг и реклама": {
+        "Маркетолог": "Разрабатывает стратегии продвижения продуктов и услуг",
+        "Бренд-менеджер": "Управляет репутацией и восприятием бренда",
+        "Продуктовый маркетолог": "Продвигает конкретные товары через анализ ЦА и рынка",
+        "Директолог": "Настраивает рекламные кампании в поисковых и рекламных сетях",
+        "SMM-специалист": "Ведет соцсети компании и создает контент",
+        "SEO-специалист": "Повышает видимость сайтов в поисковых системах",
+        "Контекстолог": "Управляет контекстной рекламой",
+        "Таргетолог": "Настраивает таргетированную рекламу в соцсетях",
+        "Креативный директор": "Руководит творческой частью рекламных кампаний",
+        "Копирайтер": "Пишет продающие и информационные тексты",
+        "Арт-директор": "Отвечает за визуальную составляющую рекламы",
+        "PR-менеджер": "Формирует положительный имидж компании",
+        "Медиабайер": "Закупает рекламные места в СМИ",
+        "Медиапланер": "Разрабатывает медиастратегии",
+        "Аналитик маркетинга": "Оценивает эффективность кампаний",
+        "Маркетолог-стратег": "Разрабатывает долгосрочные маркетинговые планы",
+        "Специалист по контент-маркетингу": "Создает полезный контент для привлечения ЦА",
+        "Диджитал-маркетолог": "Специализируется на цифровых каналах продвижения",
+        "E-mail маркетолог": "Настраивает email-рассылки",
+        "Performance-маркетолог": "Работает с рекламой и оплатой за измеримый результат",
+        "CRM-маркетолог": "Управляет взаимоотношениями с клиентами",
+        "Ивент-менеджер": "Организует мероприятия для продвижения",
+        "Мерчендайзер": "Оформляет точки продаж для увеличения спроса",
+        "Промоутер": "Проводит промоакции в торговых точках",
+        "Трейд-маркетолог": "Разрабатывает программы для стимулирования продаж в ритейле",
+        "Агент по рекламе": "Посредник между рекламодателями и СМИ",
+        "Аккаунт-менеджер": "Ведет клиентские проекты",
+        "Проджект-менеджер в маркетинге": "Управляет реализацией маркетинговых проектов",
+        "Специалист по нейромаркетингу": "Изучает реакции потребителей на рекламу",
+        "Инфлюенс-маркетолог": "Работает с лидерами мнений для продвижения",
+        "Аффилиат-менеджер": "Управляет партнерскими программами",
+        "Специалист по партизанскому маркетингу": "Внедряет нестандартные малобюджетные методы продвижения",
+        "Специалист по сарафанному радио": "Стимулирует устные рекомендации бренда",
+        "Маркетолог мобильных приложений": "Продвигает приложения в сторах",
+        "UX/UI-дизайнер для маркетинга": "Создает интерфейсы, повышающие конверсию",
+        "Аналитик юзабилити": "Оценивает удобство сайтов и приложений",
+        "Специалист по конверсионной оптимизации": "Улучшает показатели конверсии",
+        "Комьюнити-менеджер": "Формирует и поддерживает сообщество бренда",
+        "Специалист по видеомаркетингу": "Создает и продвигает видео-контент",
+        "Подкаст-маркетолог": "Развивает подкасты как канал продвижения",
+        "Веб-аналитик": "Анализирует поведение пользователей на сайте",
+        "Специалист по автоматизации маркетинга": "Настраивает автоматические цепочки коммуникации",
+        "Маркетолог в соцсетях": "Разрабатывает стратегии присутствия бренда в соцмедиа",
+        "Специалист по маркетинговым исследованиям": "Проводит исследования рынка и потребителей",
+        "Амбассадор бренда": "Представляет бренд на мероприятиях и в медиа",
+        "Партнёрский маркетолог": "Развивает совместные кампании с партнерами",
+        "Специалист по оформлению точек продаж": "Создает визуальный дизайн мерчандайзинга",
+        "Менеджер по работе с агентствами": "Координирует сотрудничество с рекламными подрядчиками",
+        "Специалист по упаковке продукта": "Разрабатывает концепцию и дизайн упаковки",
+        "Гостевой маркетолог": "Отвечает за привлечение и лояльность гостей в индустрии гостеприимства",
+        "Маркетолог в сфере B2B": "Специализируется на продвижении услуг для корпоративных клиентов"
+      },
+      "Творчество и культура": {
+        "Художник": "Создает визуальные произведения в разных техниках и стилях",
+        "Скульптор": "Формирует объемные произведения из камня, металла или глины",
+        "Иллюстратор": "Визуализирует идеи для книг, рекламы и медиа",
+        "Графический дизайнер": "Разрабатывает визуальные коммуникации и айдентику",
+        "Промдизайнер": "Проектирует эргономичные и эстетичные промышленные изделия",
+        "Фотограф": "Фиксирует моменты через объектив, создавая художественные или документальные работы",
+        "Режиссёр": "Руководит творческим процессом в кино, театре или на телевидении",
+        "Сценарист": "Пишет сюжеты и диалоги для фильмов, сериалов и игр",
+        "Актёр": "Воплощает персонажей на сцене или экране",
+        "Драматург": "Создает пьесы и сценарии для театральных постановок",
+        "Хореограф": "Ставит танцевальные номера и пластику движений",
+        "Танцовщик": "Выражает образы и идеи через пластику тела",
+        "Музыкант": "Исполняет или сочиняет музыкальные произведения",
+        "Композитор": "Пишет музыку для разных жанров, сцен и медиа",
+        "Продюсер": "Организует и финансирует производство творческих проектов",
+        "Арт-директор": "Контролирует визуальную и художественную концепцию проектов",
+        "Куратор": "Формирует экспозиции и смысловые концепции выставок",
+        "Музейный работник": "Сохраняет, исследует и представляет культурное наследие",
+        "Реставратор": "Восстанавливает поврежденные произведения искусства и старины",
+        "Искусствовед": "Исследует и анализирует художественные произведения и эпохи",
+        "Критик": "Оценивает и интерпретирует культурные явления",
+        "Писатель": "Создает литературные произведения разных жанров",
+        "Поэт": "Пишет стихотворные тексты с образным языком",
+        "Литературный редактор": "Работает над стилем, логикой и структурой текстов",
+        "Переводчик художественной литературы": "Адаптирует книги для другой языковой среды",
+        "Дизайнер интерьеров": "Проектирует функциональные и эстетичные жилые и общественные пространства",
+        "Ландшафтный дизайнер": "Создает гармоничные природно-архитектурные композиции",
+        "Модельер": "Разрабатывает коллекции одежды и аксессуаров",
+        "Стилист": "Формирует целостный визуальный образ для людей или съемок",
+        "Гримёр": "Создает сценические и кинообразы с помощью грима",
+        "Декоратор": "Оформляет пространства для спектаклей, событий и съемок",
+        "Ремесленник": "Изготавливает авторские изделия ручной работы",
+        "Гончар": "Создает керамические изделия на гончарном круге",
+        "Ювелир": "Конструирует и изготавливает драгоценные украшения",
+        "Каллиграф": "Владеет искусством изящного рукописного письма",
+        "Аниматор": "Оживляет персонажей в мультипликации и играх",
+        "Сторибордист": "Визуализирует сценарии в виде покадровых раскадровок",
+        "Арт-менеджер": "Организует и продвигает проекты в сфере искусства",
+        "Галерист": "Управляет галереей, продвигает художников и проводит выставки",
+        "Костюмер": "Подбирает и создает исторические и сценические костюмы",
+        "Звукорежиссёр": "Отвечает за запись, сведение и звуковую атмосферу проектов",
+        "Светодизайнер": "Создает световые партитуры для спектаклей и шоу",
+        "Театральный педагог": "Обучает актерскому мастерству и сценической речи",
+        "Концертмейстер": "Аккомпанирует солистам на репетициях и концертах",
+        "Фестивальный менеджер": "Организует масштабные культурные события",
+        "Агент художников": "Представляет коммерческие интересы творческих людей",
+        "Бук-артист": "Создает арт-объекты и скульптуры из книг и бумаги",
+        "Комиксист": "Придумывает, рисует и публикует комиксы и графические романы",
+        "Уличный художник": "Создает муралы, граффити и паблик-арт",
+        "Арт-терапевт": "Использует художественное творчество в психологической практике",
+        "Дизайнер витрин": "Создает притягательные инсталляции для витрин",
+        "Видеохудожник": "Создает видеоинсталляции и экспериментальные арт-фильмы",
+        "Digital-художник": "Рисует иллюстрации и концепт-арты в цифровой среде",
+        "NFT-художник": "Создает и коллекционирует цифровое криптоискусство",
+        "Керамист": "Изготавливает авторскую посуду и скульптуру из обожженной глины"
+      },
+      "Аналитика и работа с данными": {
+        "Бизнес-аналитик": "Анализирует бизнес-процессы для улучшения эффективности",
+        "Аналитик данных": "Обрабатывает массивы информации для извлечения инсайтов",
+        "Финансовый аналитик": "Оценивает финансовые показатели компаний и рынков",
+        "Системный аналитик": "Проектирует логику IT-систем под нужды бизнеса",
+        "BI-разработчик": "Создает интерактивные дашборды и системы бизнес-отчетности",
+        "Data Engineer": "Строит конвейеры и инфраструктуру для обработки данных",
+        "Data Scientist": "Строит прогнозные модели на основе машинного обучения",
+        "Аналитик больших данных": "Работает со сверхбольшими потоками информации (Big Data)",
+        "Маркетинговый аналитик": "Оценивает окупаемость и эффективность рекламных кампаний",
+        "Веб-аналитик": "Анализирует поведение и пути пользователей на сайтах",
+        "Продуктовый аналитик": "Исследует метрики удержания и роста цифровых продуктов",
+        "CRM-аналитик": "Сегментирует и исследует клиентскую базу",
+        "ERP-аналитик": "Оптимизирует корпоративные системы учета ресурсов",
+        "Аналитик безопасности данных": "Отслеживает уязвимости и предотвращает утечки информации",
+        "HR-аналитик": "Анализирует кадровые метрики, текучесть и продуктивность команд",
+        "Операционный аналитик": "Ищет узкие места в ежедневных бизнес-операциях",
+        "Количественный аналитик (Квант)": "Строит сложные математические модели для биржи и финансов",
+        "Риск-аналитик": "Просчитывает кредитные, рыночные и операционные риски",
+        "Форекс-аналитик": "Анализирует динамику мировых валютных рынков",
+        "Аналитик инвестиций": "Оценивает перспективность инвестиционных сделок",
+        "Аналитик цепочек поставок": "Оптимизирует маршруты и складскую логистику",
+        "Медиааналитик": "Исследует охваты, упоминания и резонанс в медиаполе",
+        "Аналитик юнит-экономики": "Рассчитывает прибыльность на единицу товара или клиента",
+        "Аналитик производительности": "Оценивает нагрузочную эффективность систем",
+        "Geo-аналитик": "Анализирует пространственные данные с привязкой к картам и локациям",
+        "Аналитик киберугроз": "Расследует и прогнозирует векторы хакерских атак",
+        "Аналитик клиентского опыта": "Изучает удовлетворенность и боли клиентов",
+        "Аналитик социальных сетей": "Мониторит тренды и тональность обсуждений в соцсетях",
+        "Аналитик цифровых активов": "Исследует ончейн-метрики криптовалют и токенов",
+        "Аналитик эффективности рекламы": "Считает ROI и атрибуцию рекламного трафика",
+        "Аналитик законодательства": "Анализирует правовые риски и регуляторные изменения",
+        "Аналитик научных данных": "Обрабатывает результаты лабораторных и полевых исследований",
+        "Эпидемиолог-аналитик": "Математически моделирует распространение заболеваний",
+        "Аналитик здравоохранения": "Оптимизирует клиническую статистику и медицинские процессы",
+        "Аналитик логистики": "Сокращает издержки транспортировки грузов",
+        "Аналитик запасов": "Прогнозирует спрос и балансирует складские остатки",
+        "Аналитик энергетических рынков": "Оценивает мировые цены и тренды в энергетике",
+        "Специалист по Data Mining": "Находит скрытые закономерности в сырых массивах данных",
+        "Аналитик компьютерного зрения": "Работает с аналитикой видеопотоков и распознаванием образов",
+        "Аналитик NLP (обработки естественного языка)": "Обучает системы понимать и анализировать человеческий текст и речь",
+        "Аналитик IoT-данных": "Интерпретирует телеметрию с умных датчиков и устройств",
+        "Аналитик блокчейн-транзакций": "Отслеживает движение средств в распределенных реестрах",
+        "Предиктивный аналитик": "Строит статистические модели прогнозирования будущего спроса",
+        "Аналитик качества данных": "Отвечает за чистоту, точность и непротиворечивость баз",
+        "Аналитик метрик": "Формирует систему KPI и следит за её динамикой",
+        "Аналитик A/B тестирования": "Проверяет продуктовые гипотезы через эксперименты",
+        "Аналитик юзабилити": "Исследует удобство пользовательских сценариев",
+        "Специалист по визуализации данных": "Превращает сухие таблицы в наглядную инфографику",
+        "Аналитик трендов": "Отслеживает зарождающиеся культурные и рыночные сдвиги",
+        "Страховой актуарий": "Рассчитывает вероятности страховых случаев и тарифы"
+      },
+      "Психология и коучинг": {
+        "Психолог-консультант": "Проводит индивидуальные консультации для решения жизненных трудностей",
+        "Клинический психолог": "Диагностирует и корректирует пограничные и психические расстройства",
+        "Корпоративный психолог": "Поддерживает здоровый климат и предотвращает выгорание в коллективах",
+        "Коуч личностного роста": "Помогает клиентам раскрыть потенциал и достичь личных целей",
+        "Бизнес-коуч": "Работает с предпринимателями над стратегией и мышлением руководителя",
+        "Лайф-коуч": "Сопровождает человека в поиске баланса и перемен в жизни",
+        "Психотерапевт": "Проводит глубинную терапию эмоциональных травм и расстройств",
+        "Гештальт-терапевт": "Помогает осознать подавленные чувства и закрыть незавершенные ситуации",
+        "Семейный психолог": "Разбирает кризисы в парах и детско-родительских отношениях",
+        "Детский психолог": "Бережно работает с развитием и страхами детей",
+        "Подростковый психолог": "Помогает тинейджерам пережить возрастные кризисы и поиск себя",
+        "Перинатальный психолог": "Поддерживает будущих родителей до и после рождения ребенка",
+        "Нейропсихолог": "Исследует связь работы отделов мозга с памятью, вниманием и поведением",
+        "Кризисный психолог": "Оказывает экстренную помощь пережившим катастрофы, насилие или потери",
+        "Психолог-диагност": "Составляет точный психологический портрет с помощью тестов и методик",
+        "Профориентационный консультант": "Помогает определить призвание и вектор карьеры",
+        "Экзистенциальный психолог": "Работает с темами одиночества, свободы выбора и поиска смысла",
+        "Арт-терапевт": "Исцеляет внутренние конфликты через рисунок, лепку и творчество",
+        "Сказкотерапевт": "Мягко прорабатывает сценарии жизни через архетипы и метафоры",
+        "Педагог-психолог": "Сопровождает адаптацию учеников в школах и вузах",
+        "Спортивный психолог": "Настраивает атлетов на победу и устойчивость к стрессу",
+        "Коуч по отношениям": "Помогает выстраивать здоровые границы и близость в паре",
+        "Карьерный коуч": "Помогает преодолеть стеклянный потолок и сменить профессию",
+        "Финансовый коуч": "Прорабатывает психологические блоки и привычки в обращении с деньгами",
+        "ЗОЖ-коуч": "Помогает мягко перестроить режим сна, питания и активности",
+        "Эмоционально-образный терапевт": "Трансформирует негативные состояния через работу с внутренними образами",
+        "Групповой тренер": "Ведет терапевтические и тренинговые группы",
+        "Коуч по целеполаганию": "Помогает отделить истинные желания от навязанных и выстроить план",
+        "Тренер личной эффективности": "Учит управлять вниманием, временем и энергией",
+        "Консультант по зависимостям": "Сопровождает людей на пути освобождения от аддикций",
+        "Психосоматолог": "Ищет эмоциональные причины хронических телесных недугов",
+        "Сексолог": "Деликатно решает психологические трудности интимной жизни",
+        "Тренер эмоционального интеллекта": "Учит распознавать свои и чужие эмоции и управлять ими",
+        "Когнитивно-поведенческий терапевт": "Меняет разрушительные шаблоны мыслей и реакций (КПТ)",
+        "Коуч по осознанности": "Обучает практикам присутствия и снижения тревоги (mindfulness)",
+        "Медиатор": "Выступает нейтральным переговорщиком в острых спорах и разводах",
+        "Кризисный интервенционист": "Выезжает на острые психологические кризисы для стабилизации состояния",
+        "Психодиагност": "Проводит глубинное профилирование личности",
+        "Реабилитационный психолог": "Помогает адаптироваться к жизни после тяжелых травм и операций",
+        "Организационный консультант": "Перестраивает культуру управления внутри компаний",
+        "Тренер по коммуникациям": "Ставит уверенную речь, аргументацию и навыки переговоров",
+        "Коуч для топ-менеджеров": "Личный спарринг-партнер для владельцев бизнеса и директоров",
+        "Специалист по расстройствам пищевого поведения": "Помогает восстановить здоровые отношения с едой и телом",
+        "Психолог горя": "Бережно проводит человека через проживание тяжелой утраты",
+        "Специалист по тревожным расстройствам": "Работает с паническими атаками, ОКР и фобиями",
+        "Тета-хилер": "Практикует медитативные методики работы с убеждениями",
+        "Коуч по поиску предназначения": "Помогает нащупать дело жизни в периоды переоценки ценностей",
+        "Тренер по уверенности": "Помогает преодолеть синдром самозванца и страх оценки",
+        "Коуч по балансу жизни": "Помогает выйти из гонки и выровнять работу, отдых и личную жизнь"
+      },
+      "Медицина и здравоохранение": {
+        "Терапевт": "Диагностирует и лечит внутренние болезни у взрослых",
+        "Педиатр": "Заботится о здоровье и развитии детей с первых дней жизни",
+        "Хирург": "Проводит сложные операции, спасая жизни за операционным столом",
+        "Кардиолог": "Лечит заболевания сердца и сердечно-сосудистой системы",
+        "Невролог": "Диагностирует и лечит расстройства центральной и периферической нервной системы",
+        "Онколог": "Занимается диагностикой и терапией доброкачественных и злокачественных опухолей",
+        "Гинеколог": "Отвечает за женское репродуктивное здоровье",
+        "Уролог": "Специализируется на хирургии и терапии мочеполовой системы",
+        "Эндокринолог": "Корректирует гормональный фон и нарушения обмена веществ",
+        "Дерматолог": "Диагностирует и лечит заболевания кожи, волос и ногтей",
+        "Офтальмолог": "Восстанавливает зрение и лечит патологии глаз",
+        "Отоларинголог (ЛОР)": "Лечит заболевания уха, горла и носа",
+        "Стоматолог": "Лечит и реставрирует зубы и челюстно-лицевую область",
+        "Ортопед": "Восстанавливает опорно-двигательный аппарат после травм и деформаций",
+        "Анестезиолог": "Управляет наркозом и жизнеобеспечением пациента во время операций",
+        "Реаниматолог": "Вытаскивает пациентов из критических состояний в отделении интенсивной терапии",
+        "Психиатр": "Диагностирует и медикаментозно лечит тяжелые психические расстройства",
+        "Инфекционист": "Изучает и лечит опасные вирусные и бактериальные инфекции",
+        "Гастроэнтеролог": "Лечит заболевания желудочно-кишечного тракта",
+        "Пульмонолог": "Специализируется на болезнях легких и дыхательных путей",
+        "Нефролог": "Занимается патологиями и терапией почек",
+        "Гематолог": "Исследует и лечит заболевания крови и костного мозга",
+        "Ревматолог": "Лечит сложные аутоиммунные заболевания и поражения суставов",
+        "Аллерголог-иммунолог": "Выявляет триггеры аллергии и корректирует сбои иммунитета",
+        "Диетолог": "Составляет клинически выверенные программы лечебного питания",
+        "Реабилитолог": "Возвращает людям подвижность после инсультов, ранений и операций",
+        "Физиотерапевт": "Применяет физические и аппаратные методики для ускорения восстановления",
+        "Семейный врач": "Наблюдает здоровье всех поколений одной семьи",
+        "Врач УЗИ-диагностики": "Исследует внутренние органы с помощью ультразвукового сканирования",
+        "Рентгенолог": "Расшифровывает снимки рентгена, КТ и МРТ",
+        "Патологоанатом": "Устанавливает точные причины смерти и проводит гистологический анализ тканей",
+        "Врач скорой помощи": "Принимает решения за секунды, спасая людей на выездах",
+        "Спортивный врач": "Следит за пределами выносливости и восстановлением профессиональных атлетов",
+        "Профпатолог": "Изучает болезни, вызванные вредными и опасными условиями труда",
+        "Генетик": "Исследует ДНК и выявляет редкие наследственные синдромы",
+        "Неонатолог": "Выхаживает новорожденных и недоношенных младенцев",
+        "Гериатр": "Помогает сохранять здоровье и ясность ума в преклонном возрасте",
+        "Паллиативный врач": "Снимает боль и оберегает достоинство неизлечимо больных пациентов",
+        "Фельдшер": "Самостоятельно оказывает неотложную доврачебную помощь",
+        "Медицинская сестра / Медбрат": "Проводит процедуры и выхаживает пациентов в стационаре",
+        "Акушер": "Принимает роды и сопровождает рожениц",
+        "Фармацевт": "Разбирается в формулах лекарств, их совместимости и изготовлении",
+        "Клинический лаборант": "Проводит биохимические и клеточные исследования анализов",
+        "Биомедицинский инженер": "Разрабатывает и настраивает высокотехнологичную медтехнику",
+        "Оптометрист": "Проводит точную диагностику остроты зрения и подбор оптики",
+        "Ортопед-протезист": "Конструирует бионические и механические протезы конечностей",
+        "Логопед": "Восстанавливает и ставит чистую речь у детей и взрослых",
+        "Эрготерапевт": "Помогает заново освоить бытовые движения после тяжелых травм",
+        "Мануальный терапевт": "Снимает зажимы и восстанавливает биомеханику позвоночника руками",
+        "Иглорефлексотерапевт": "Воздействует на биологически активные точки тела тонкими иглами"
+      },
+      "Экономика и финансы": {
+        "Экономист": "Анализирует экономические показатели и строит финансовые прогнозы",
+        "Финансовый аналитик": "Оценивает отчетность и стоимость бизнеса для инвестиционных решений",
+        "Бухгалтер": "Ведет строгий учет всех денежных потоков и налоговой отчетности",
+        "Аудитор": "Проводит независимые проверки и вскрывает ошибки или махинации в отчетах",
+        "Налоговый консультант": "Выстраивает легальные схемы оптимизации налоговой нагрузки",
+        "Инвестиционный аналитик": "Ищет недооцененные активы и точки роста капитала",
+        "Трейдер": "Торгует акциями, сырьем и валютой на биржевых колебаниях",
+        "Портфельный менеджер": "Управляет крупными капиталами частных и институциональных инвесторов",
+        "Риск-менеджер": "Страхует компанию или банк от финансовых потерь и обвалов",
+        "Кредитный специалист": "Проверяет надежность заемщиков перед выдачей крупных сумм",
+        "Страховой андеррайтер": "Оценивает нестандартные объекты и риски перед страхованием",
+        "Финансовый контролер": "Следит за жестким соблюдением бюджетов внутри корпорации",
+        "Казначей": "Управляет текущей ликвидностью и счетами крупного холдинга",
+        "Финансовый консультант": "Составляет стратегии накопления и защиты личного капитала",
+        "Специалист по МСФО": "Трансформирует финансовую отчетность по международным стандартам",
+        "Бизнес-аналитик": "Оцифровывает рентабельность бизнес-моделей",
+        "Аналитик фондового рынка": "Прогнозирует движение котировок ценных бумаг",
+        "Эксперт по оценке имущества": "Определяет реальную рыночную стоимость недвижимости, бизнеса и антиквариата",
+        "Специалист по слияниям и поглощениям (M&A)": "Сопровождает многомиллионные сделки по покупке и слиянию корпораций",
+        "Брокер": "Заключает биржевые и коммерческие сделки в интересах клиентов",
+        "Актуарий": "Просчитывает математику долгосрочного страхования и пенсионных фондов",
+        "Специалист по управлению активами": "Распределяет капитал между рынками для максимальной доходности",
+        "Бюджетный аналитик": "Планирует распределение казны или корпоративного бюджета",
+        "Финансовый инженер": "Конструирует сложные деривативы и структурные финансовые продукты",
+        "Кредитный менеджер": "Ведет корпоративных заемщиков и структурирует кредитные линии",
+        "Аналитик рынка недвижимости": "Оценивает инвестиционную доходность застройки и коммерческих объектов",
+        "Специалист по факторингу": "Организует финансирование поставок под уступку долга",
+        "Коллектор": "Занимается розыском должников и взысканием проблемных долгов",
+        "Лизинговый менеджер": "Оформляет долгосрочную аренду транспорта, самолетов и оборудования с выкупом",
+        "Инкассатор": "Вооруженно сопровождает перевозку крупных сумм наличности и ценностей",
+        "Специалист по финансовому моделированию": "Просчитывает сценарии развития бизнеса в сложных моделях",
+        "Кассир": "Работает с наличным оборотом и валютой",
+        "Специалист по валютным операциям": "Контролирует международные переводы и валютный контроль",
+        "Аналитик крипторынка": "Исследует токеномику и движение капиталов в криптоиндустрии",
+        "Специалист по экономической безопасности": "Выявляет корпоративный шпионаж, откаты и хищения внутри фирмы",
+        "Таможенный декларант": "Отвечает за таможенную очистку международных грузов",
+        "Специалист по ВЭД": "Ведет внешнеторговые контракты с зарубежными партнерами",
+        "Логист-экономист": "Считает экономику международных перевозок и цепочек поставок",
+        "Маркетолог-аналитик": "Связывает маркетинговые бюджеты с чистой прибылью",
+        "Форекс-аналитик": "Прогнозирует курсы мировых валютных пар",
+        "Специалист по дивидендной политике": "Рассчитывает баланс между выплатами акционерам и реинвестированием",
+        "Управляющий хедж-фондом": "Ворочает высокорисковыми инвестиционными стратегиями для элиты",
+        "Специалист по проектному финансированию": "Привлекает капитал под строительство заводов и инфраструктуры",
+        "Контролер кредитного портфеля": "Следит за уровнем просрочек в банковском портфеле",
+        "Специалист по ипотечному кредитованию": "Сопровождает сделки с залоговой недвижимостью",
+        "Эксперт по банкротству": "Ведет арбитражные процессы ликвидации или спасения разорившихся фирм",
+        "Котировщик": "Рассчитывает биржевые и валютные котировки",
+        "Специалист по казначейским операциям": "Размещает свободные средства компании на денежном рынке",
+        "Фискальный агент": "Обслуживает выпуск облигаций и расчеты с держателями бумаг",
+        "Специалист по оффшорным зонам": "Структурирует международные холдинги в юрисдикциях с низкими налогами",
+        "Специалист по финансовому оздоровлению": "Выводит кризисные предприятия из долговой ямы"
+      },
+      "Образование и воспитание": {
+        "Воспитатель дошкольных учреждений": "Занимается развитием и социализацией малышей в детском саду",
+        "Учитель начальных классов": "Закладывает фундамент знаний и учит детей учиться",
+        "Учитель средней школы": "Преподает профильный предмет школьникам и подросткам",
+        "Преподаватель колледжа": "Обучает студентов прикладным специальностям",
+        "Профессор университета": "Читает академические курсы и руководит научной школой",
+        "Адъюнкт-профессор": "Приглашенный или младший профессор, ведущий лекции и исследования",
+        "Лектор": "Выступает с публичными и университетскими лекциями",
+        "Ассистент преподавателя": "Ведет семинары, практикумы и проверяет студенческие работы",
+        "Тьютор": "Выстраивает индивидуальную траекторию обучения под конкретного ученика",
+        "Специалист по учебной программе": "Проектирует образовательные стандарты и структуру курсов",
+        "Методист": "Разрабатывает педагогические методики и учебные пособия",
+        "Директор школы": "Руководит учебным заведением, педагогическим коллективом и бюджетом",
+        "Заместитель директора (Завуч)": "Выстраивает расписание, дисциплину и учебный процесс",
+        "Руководитель учебного отдела": "Координирует образовательные программы в вузе или академии",
+        "Координатор образования": "Связывает преподавателей, студентов и администрацию",
+        "Специалист по дистанционному обучению": "Создает интерактивные онлайн-курсы и образовательные платформы",
+        "Библиотекарь образовательного учреждения": "Хранит книжные фонды и помогает в работе с источниками",
+        "Педагог-организатор": "Устраивает школьные праздники, выезды и культурную жизнь",
+        "Психолог школьный": "Помогает ученикам справляться с буллингом, стрессом и конфликтами",
+        "Логопед": "Исправляет дефекты дикции и нарушения речи",
+        "Дефектолог": "Помогает в развитии и обучении детям с особыми потребностями",
+        "Социальный педагог": "Защищает права детей из неблагополучных семей и трудных подростков",
+        "Инспектор по делам несовершеннолетних": "Ведет профилактику правонарушений среди сложных подростков",
+        "Куратор академической группы": "Наставляет студенческую группу на протяжении учебы",
+        "Мастер производственного обучения": "Передает ремесло и работу руками в мастерских и цехах",
+        "Инструктор профессионального обучения": "Готовит специалистов к работе со сложной техникой или регламентами",
+        "Тренер образовательных программ": "Проводит интенсивные практические тренинги для взрослых",
+        "Репетитор": "Готовит учеников один на один к экзаменам и олимпиадам",
+        "Консультант по профориентации": "Помогает школьникам и взрослым выбрать подходящую стезю",
+        "Координатор внеклассной деятельности": "Развивает клубы, студсоветы и факультативы",
+        "Специалист по инклюзивному образованию": "Адаптирует среду для совместного обучения всех детей",
+        "Разработчик образовательных игр": "Превращает сложную учебу в увлекательные игровые механики",
+        "Инструктор по раннему развитию": "Занимается сенсорикой и речью с самыми маленькими детьми",
+        "Монтессори-педагог": "Воспитывает самостоятельность ребенка через свободную подготовленную среду",
+        "Педагог дополнительного образования": "Ведет профильные студии, секции и лаборатории",
+        "Руководитель кружка": "Объединяет увлеченных ребят вокруг хобби или науки",
+        "Тренер спортивных секций": "Воспитывает характер и физическую форму юных спортсменов",
+        "Музыкальный руководитель": "Учит чувствовать ритм, петь и владеть инструментами",
+        "Хореограф образовательного учреждения": "Ставит осанку, пластику и танцевальные постановки",
+        "Преподаватель искусств": "Обучает академическому рисунку, живописи и истории искусств",
+        "Инструктор по плаванию": "Обучает технике плавания и спасению на воде",
+        "Сурдопедагог": "Обучает глухих и слабослышащих людей, владеет жестовым языком",
+        "Тифлопедагог": "Обучает незрячих и слабовидящих чтению по Брайлю и ориентированию",
+        "Олигофренопедагог": "Работает с обучением и адаптацией детей с интеллектуальными особенностями",
+        "Экзаменатор": "Принимает квалификационные и выпускные испытания",
+        "Асессор": "Оценивает реальные навыки специалистов на аттестациях",
+        "Научный руководитель": "Направляет аспирантов и исследователей при написании диссертаций",
+        "Руководитель магистерской программы": "Формирует программу и преподавательский состав магистратуры",
+        "Координатор международных образовательных программ": "Организует зарубежные стажировки и академический обмен",
+        "Специалист по аккредитации": "Проверяет вузы и школы на соответствие стандартам качества",
+        "Менеджер образовательных проектов": "Запускает новые школы, курсы и просветительские инициативы"
+      },
+      "Красота и эстетика": {
+        "Колорист волос": "Создает сложные оттенки окрашивания с учетом структуры волос и тона кожи",
+        "Визажист-художник": "Преображает черты лица с помощью света, тени и профессиональной косметики",
+        "Мастер перманентного макияжа": "Выполняет тонкую долговременную коррекцию контуров бровей, губ и век",
+        "Барбер": "Мастер классических мужских стрижек, опасного бритья и ухода за бородой",
+        "Косметолог-эстетист": "Проводит уходовые и омолаживающие процедуры для чистоты и сияния кожи",
+        "Аромастилист": "Подбирает редкий парфюмерный гардероб под характер и статус человека",
+        "Парфюмерный креатор": "Сочиняет авторские духи из натуральных эссенций и молекул",
+        "Флорист-аранжировщик": "Собирает живые ботанические и цветочные композиции",
+        "Специалист по архитектуре бровей": "Выстраивает гармоничную форму и волосковую графику бровей",
+        "Скульптор ногтевых форм": "Моделирует эстетичную форму и художественный дизайн ногтей",
+        "Художник по текстилю": "Расписывает ткани и разрабатывает авторские орнаменты",
+        "Керамист-глазуровщик": "Создает сложные переливы стеклянных глазурей на авторской керамике",
+        "Ювелир-дизайнер": "Проектирует и вручную воплощает кольца, колье и фамильные украшения",
+        "Светодизайнер интерьеров": "Выстраивает камерную атмосферу пространства с помощью сценариев света",
+        "Ретушер премиум-класса": "Доводит fashion- и портретные кадры до журнального совершенства",
+        "Эксперт по цветотипам": "Подбирает идеальную палитру оттенков одежды и макияжа под внешность",
+        "Создатель текстильных аксессуаров": "Шьет и расписывает шелковые платки, шали и галстуки",
+        "Мастер росписи по телу": "Украшает кожу затейливыми узорами хной (мехенди) или боди-артом",
+        "Иллюстратор модных эскизов": "Рисует утонченные fashion-скетчи для домов моды и журналов",
+        "Флоат-терапевт": "Проводит сеансы глубокой сенсорной разгрузки в камерах невесомости",
+        "Дизайнер парфюмерных композиций": "Создает индивидуальные нишевые ароматы в единственном экземпляре",
+        "Специалист по органической косметике": "Варит натуральные кремы, масла и эликсиры по ботаническим рецептам",
+        "Скульптор восковых моделей": "Вырезает ювелирные прототипы из воска перед литьем в металле",
+        "Мастер мыловарения": "Создает ароматное ремесленное мыло с травами и маслами",
+        "Резчик по камню (ювелирное дело)": "Ограняет и вырезает камеи из драгоценных и поделочных минералов",
+        "Стеклодув": "Укрощает раскаленное стекло, выдувая хрупкие вазы и скульптуры",
+        "Энкаустик-художник": "Пишет фактурные картины горячим расплавленным воском",
+        "Дизайнер ледяных скульптур": "Высекает прозрачные статуи из глыб льда для торжеств",
+        "Плетельщик макраме": "Плетет богемные панно и предметы декора в сложной узелковой технике",
+        "Художник по текстильной печати": "Переносит авторские гравюры и штампы на натуральные полотна",
+        "Дизайнер уникальной бижутерии": "Собирает акцентные украшения из необычных фактур, жемчуга и металла",
+        "Мастер точечной росписи": "Покрывает шкатулки и аксессуары ювелирным точечным орнаментом",
+        "Пирсинг-мастер": "Профессионально и анатомически точно выполняет эстетический пирсинг",
+        "Тату-мастер (колорист)": "Набивает художественные татуировки на коже как на холсте",
+        "Визажист пластических спецэффектов (SFX)": "Создает реалистичные раны, шрамы и фантастических существ для кино",
+        "Стилист по театральному гриму": "Меняет возраст и черты лица актеров до неузнаваемости",
+        "Создатель арт-инсталляций": "Оформляет пространства масштабными художественными объектами",
+        "Дизайнер брендинга для косметики": "Придумывает эстетику флаконов и визуальный мир бьюти-марок",
+        "Арт-директор фотосессий": "Режиссирует кадр, позы, свет и настроение модных съемок",
+        "Мастер аэрографии": "Расписывает авто, мотоциклы и поверхности тончайшим распылением краски",
+        "Дизайнер световых инсталляций": "Создает гипнотические арт-объекты из неона, лазеров и света",
+        "Специалист по эстетическому тейпированию": "Применяет методики кинезиотейпирования для тонуса мышц и лица",
+        "Художник по эпоксидным смолам": "Отливает глубокие глянцевые панно и столешницы, похожие на срез океана",
+        "Дизайнер тактильных поверхностей": "Подбирает сочетания дерева, камня, бархата и металла в интерьере",
+        "Флорист-скульптор": "Строит масштабные живые арки и фигуры из растений",
+        "Ювелир-эмальер": "Украшает благородные металлы горячей перегородчатой эмалью",
+        "Специалист по аромадизайну": "Наполняет бутики и отели фирменными узнаваемыми ароматами",
+        "Мастер фьюзинга стекла": "Спекает цветные витражные стекла в печах под высокой температурой",
+        "Создатель экологичной упаковки": "Разрабатывает тактильную крафтовую упаковку из природных материалов"
+      },
+      "Рабочие профессии": {
+        "Строитель-монтажник": "Возводит каркасы зданий и монтирует тяжелые конструкции",
+        "Сварщик (аргонщик)": "Выполняет ювелирно точные сварочные швы в среде защитного газа",
+        "Электромонтажник": "Прокладывает силовые сети и собирает электрощиты",
+        "Станочник ЧПУ": "Программирует и контролирует высокоточные металлообрабатывающие станки",
+        "Токарь": "Вытачивает детали сложной формы из металла на токарном станке",
+        "Фрезеровщик": "Обрабатывает металлические заготовки с точностью до долей миллиметра",
+        "Слесарь-ремонтник": "Разбирается в любой механике и возвращает в строй промышленные узлы",
+        "Слесарь КИПиА": "Настраивает датчики, автоматику и контрольно-измерительные приборы",
+        "Маляр промышленный": "Наносит антикоррозийные и защитные покрытия на суда, мосты и цеха",
+        "Каменщик": "Ведет кирпичную и каменную кладку стен и сводов",
+        "Плотник": "Рубит и собирает деревянные дома, перекрытия и стропила",
+        "Столяр": "Мастерит добротную мебель, лестницы и изделия из массива дерева",
+        "Кровельщик": "Кроет и ремонтирует крыши на любой высоте",
+        "Бетонщик": "Заливает фундаменты, мосты и монолитные этажи",
+        "Арматурщик": "Вяжет стальной силовой скелет для железобетонных зданий",
+        "Крановщик": "Управляет огромным башенным или портовым краном с высоты птичьего полета",
+        "Экскаваторщик": "Управляет тяжелой землеройной техникой",
+        "Водитель погрузчика": "Виртуозно маневрирует с тоннами груза в терминалах и складах",
+        "Водитель-дальнобойщик": "Проводит жизнь в дороге, ведя большегрузные фуры через тысячи километров",
+        "Машинист тепловоза": "Ведет многотонные железнодорожные составы по магистралям",
+        "Машинист буровой установки": "Бурит глубокие недра в поисках воды, руды или нефти",
+        "Горнорабочий": "Трудится на разработке рудных месторождений и карьеров",
+        "Шахтёр": "Спускается глубоко под землю для добычи угля и руды",
+        "Нефтяник-добытчик": "Работает вахтами на суровых нефтяных и газовых промыслах",
+        "Электромонтёр": "Восстанавливает линии электропередач в любую погоду",
+        "Газовик-монтажник": "Обслуживает газопроводы и следит за герметичностью систем",
+        "Трубопроводчик": "Стыкует магистральные и корабельные трубопроводы",
+        "Сантехник": "Монтирует и чинит системы водоснабжения и отопления",
+        "Электрик": "Находит короткие замыкания и отвечает за исправность проводки",
+        "Кондиционерщик": "Устанавливает и чинит климатические системы",
+        "Холодильщик": "Обслуживает промышленные морозильные и холодильные камеры",
+        "Литейщик": "Работает у раскаленных печей, разливая расплавленный металл в формы",
+        "Кузнец": "Кует раскаленное железо молотом у горна",
+        "Прессовщик": "Штампует детали под многотонными гидравлическими прессами",
+        "Гальваник": "Хромирует, серебрит и покрывает металлы защитным слоем",
+        "Пекарь промышленный": "Работает в ночные смены у горячих хлебопекарных печей",
+        "Сборщик мебели": "Собирает и подгоняет корпусные и встроенные гарнитуры",
+        "Оператор станков": "Следит за бесперебойной работой производственной линии",
+        "Рихтовщик кузовов": "Выправляет смятый металл разбитых автомобилей",
+        "Мастер-приёмщик СТО": "Диагностирует поломки машин и руководит автомеханиками в боксе",
+        "Фуговщик": "Выравнивает древесные плиты и доски до идеальной плоскости",
+        "Шлифовщик": "Доводит металлические и деревянные детали до зеркальной гладкости",
+        "Полировщик": "Наводит безупречный глянец на камень, металл или лак",
+        "Грануляторщик": "Управляет установками переработки сырья в гранулы",
+        "Аппаратчик химпроизводства": "Следит за давлением и реакциями в закрытых химических реакторах",
+        "Машинист котельной": "Отвечает за работу мощных паровых и водогрейных котлов",
+        "Водитель спецтехники": "Водит бронемашины, тягачи, автовышки или вездеходы",
+        "Монтажник систем вентиляции": "Прокладывает воздуховоды в небоскребах и цехах",
+        "Изолировщик": "Герметизирует теплотрассы и корпуса от холода и влаги",
+        "Кабельщик": "Тянет и сваривает высоковольтные и оптоволоконные линии под землей",
+        "Высотник-монтажник (Промальпинист)": "Работает на страховке снаружи небоскребов, мостов и вышек"
+      },
+      "Преступность": {
+        "Киллер": "Хладнокровно выполняет заказные устранения за крупное вознаграждение",
+        "Взломщик": "Бесшумно вскрывает замки, сейфы и охранные периметры",
+        "Кардер": "Похищает данные банковских карт и обналичивает цифровые счета",
+        "Мошенник (Аферист)": "Втирается в доверие и отнимает деньги тонкой психологической игрой",
+        "Грабитель": "Берет банки, инкассаторов или богатые дома дерзким налетом",
+        "Вор": "Незаметно уносит ценности, не оставляя следов и свидетелей",
+        "Сбытчик краденого": "Держит сеть сбыта, превращая горячий краденый товар в чистые деньги",
+        "Контрабандист": "Тайными маршрутами перевозит запрещенные грузы через кордоны и границы",
+        "Наркодилер": "Держит подпольную сеть распространения запрещенных веществ",
+        "Рэкетир": "Обкладывает бизнес данью в обмен на «крышу» и защиту",
+        "Фальшивомонетчик": "Печатает купюры и бумаги, которые почти невозможно отличить от подлинника",
+        "Шантажист": "Собирает грязные секреты влиятельных людей и торгует молчанием",
+        "Вымогатель": "Давит на слабые места жертвы, вынуждая платить",
+        "Киберпреступник": "Взламывает закрытые корпоративные серверы ради выкупа или саботажа",
+        "Финансовый аферист": "Строит многомиллионные финансовые пирамиды и подставные фонды",
+        "Крадущий личность": "Перехватывает чужие документы и проживает жизни других людей",
+        "Коррупционер": "Продает государственные должности, тендеры и неприкосновенность изнутри системы",
+        "Заказчик преступлений": "Остается в тени с чистыми руками, оплачивая чужую грязную работу",
+        "Угонщик авто": "За считанные секунды отключает спутниковую защиту элитных спорткаров",
+        "Бригадир преступной группы": "Держит в кулаке боевое крыло группировки и руководит делами на улицах",
+        "Гангстер": "Живет по законам криминального синдиката или уличной мафии",
+        "Авторитет преступного мира": "Вершит теневой суд и держит под контролем целые районы",
+        "Теневой банкир": "Проводит необнаружимые переводы для картелей, шпионов и элиты",
+        "Отмыватель денег": "Прогоняет грязные миллионы через сеть легальных клубов, галерей и фирм",
+        "Нелегальный оружейник": "Подпольно модифицирует и продает оружие со стертыми номерами",
+        "Браконьер": "Охотится за редкой добычей в закрытых заповедных зонах",
+        "Контрафактщик": "Штампует подпольные копии люксовых брендов и редких товаров",
+        "Пират": "Промышляет морским разбоем, захватом судов или взломом закрытых сетей",
+        "Расхититель гробниц (Чёрный археолог)": "Вскрывает древние курганы и руины ради артефактов для закрытых аукционов",
+        "Курьер теневого рынка": "Перевозит особо опасные посылки, не задавая лишних вопросов",
+        "Бандит": "Решает вопросы грубой силой и оружием в составе банды",
+        "Криминальный разведчик (Наводчик)": "Неделями изучает охрану и привычки жертвы перед крупным делом",
+        "Картограф преступных сетей": "Выстраивает тайную логистику и явочные маршруты подполья",
+        "Криминальный аналитик": "Просчитывает уязвимости полиции и планирует идеальные ограбления",
+        "Консильери (Преступный консультант)": "Правая рука и холодный советник главы мафиозного клана",
+        "Теневой бухгалтер": "Хранит черную кассу синдиката и помнит каждый цент в голове",
+        "Инженер-взрывник (нелегальный)": "Собирает направленные заряды для вскрытия хранилищ и диверсий",
+        "Подделыватель документов": "Создает безупречные паспорта, визы и новые биографии для беглецов",
+        "Фальсификатор картин": "Копирует мазок великих мастеров так, что обманывает музейных экспертов",
+        "Организатор подстав": "Инсценирует аварии и страховые случаи ради крупных выплат",
+        "Криминальный манипулятор": "Тонко играет на человеческих слабостях, страхах и азарте",
+        "Поджигатель": "Уничтожает улики и конкурентов в огне, маскируя всё под несчастный случай",
+        "Кибершпион": "Тайно скачивает государственные и военные секреты из закрытых сетей",
+        "Промышленный шпион": "Внедряется в корпорации ради кражи засекреченных разработок",
+        "Проводник через границу": "Нелегально переправляет беглецов мимо патрулей и застав",
+        "Подпольный хирург": "Зашивает огнестрельные ранения ночью без лицензии и записей в журналах",
+        "Теневой нотариус": "Оформляет липовые завещания и переписывает чужую собственность",
+        "Глава синдиката (Вор в законе)": "Стоит на вершине криминальной иерархии и решает судьбы кланов",
+        "Карманник": "Виртуоз ловкости пальцев, снимающий часы и бумажники на ходу",
+        "Скупщик краденого антиквариата": "Подпольный ценитель искусства, торгующий украденными шедеврами"
+      }
+    };
+
+    // ============================================================
     // БИПОЛЯРНЫЕ ПОЛЗУНКИ И КАРТОЧКИ ТОНА (Noxie-архитектура)
     // ============================================================
     const BIPOLAR_SLIDERS = [
@@ -1287,42 +1745,15 @@
     ];
 
     const TONE_PRESETS = [
-      {
-        id: "cinema", icon: "🎬", title: "Кино", subtitle: "Кадр, пауза, образ",
-        prompt: "Кинематографичная подача: акцент на языке тела, свете, деталях окружения и многозначительных паузах вместо длинных внутренних монологов."
-      },
-      {
-        id: "flirt", icon: "😏", title: "Флирт", subtitle: "Намёки, недосказанность",
-        prompt: "Флирт и полутона: зрительный контакт, сокращение дистанции, подтекст в репликах и тягучее романтическое напряжение."
-      },
-      {
-        id: "anime", icon: "🌸", title: "Аниме", subtitle: "Эмоции вслух",
-        prompt: "Выразительная аниме-динамика: яркие эмоциональные реакции, живая мимика, контрастные перепады от смущения к пафосу."
-      },
-      {
-        id: "realism", icon: "🪞", title: "Реализм", subtitle: "Честно, без прикрас",
-        prompt: "Приземлённый реализм: естественная живая речь без театральности, правдоподобные реакции и бытовые человеческие детали."
-      },
-      {
-        id: "melancholy", icon: "🌧️", title: "Меланхолия", subtitle: "Тихая грусть, образы",
-        prompt: "Меланхоличный тон: приглушённые эмоции, поэтичные детали, задумчивые паузы и оттенок светлой или горькой тоски."
-      },
-      {
-        id: "playful", icon: "✨", title: "Игривый", subtitle: "Юмор, сюрпризы",
-        prompt: "Лёгкий игривый тон: быстрая пикировка в диалоге, живой юмор, азарт и неожиданные выходки."
-      },
-      {
-        id: "dominant", icon: "🔥", title: "Доминант", subtitle: "Власть, контроль",
-        prompt: "Напряжённая властная подача: контроль дистанции, низкий уверенный тон, давление харизмой и внимание к малейшим реакциям собеседника."
-      },
-      {
-        id: "warm", icon: "🤍", title: "Тёплый", subtitle: "Тепло и забота",
-        prompt: "Тёплая обволакивающая подача: бережное внимание к состоянию собеседника, мягкий голос, тактильный уют и эмоциональная поддержка."
-      },
-      {
-        id: "chaos", icon: "⚡", title: "Хаос", subtitle: "Вихрь эмоций",
-        prompt: "Непредсказуемый электрический тон: резкие смены темпа, дерзкие импульсивные решения и накал страстей."
-      }
+      { id: "cinema", icon: "🎬", title: "Кино", subtitle: "Кадр, пауза, образ", prompt: "Кинематографичная подача: акцент на языке тела, свете, деталях окружения и многозначительных паузах вместо длинных внутренних монологов." },
+      { id: "flirt", icon: "😏", title: "Флирт", subtitle: "Намёки, недосказанность", prompt: "Флирт и полутона: зрительный контакт, сокращение дистанции, подтекст в репликах и тягучее романтическое напряжение." },
+      { id: "anime", icon: "🌸", title: "Аниме", subtitle: "Эмоции вслух", prompt: "Выразительная аниме-динамика: яркие эмоциональные реакции, живая мимика, контрастные перепады от смущения к пафосу." },
+      { id: "realism", icon: "🪞", title: "Реализм", subtitle: "Честно, без прикрас", prompt: "Приземлённый реализм: естественная живая речь без театральности, правдоподобные реакции и бытовые человеческие детали." },
+      { id: "melancholy", icon: "🌧️", title: "Меланхолия", subtitle: "Тихая грусть, образы", prompt: "Меланхоличный тон: приглушённые эмоции, поэтичные детали, задумчивые паузы и оттенок светлой или горькой тоски." },
+      { id: "playful", icon: "✨", title: "Игривый", subtitle: "Юмор, сюрпризы", prompt: "Лёгкий игривый тон: быстрая пикировка в диалоге, живой юмор, азарт и неожиданные выходки." },
+      { id: "dominant", icon: "🔥", title: "Доминант", subtitle: "Власть, контроль", prompt: "Напряжённая властная подача: контроль дистанции, низкий уверенный тон, давление харизмой и внимание к малейшим реакциям собеседника." },
+      { id: "warm", icon: "🤍", title: "Тёплый", subtitle: "Тепло и забота", prompt: "Тёплая обволакивающая подача: бережное внимание к состоянию собеседника, мягкий голос, тактильный уют и эмоциональная поддержка." },
+      { id: "chaos", icon: "⚡", title: "Хаос", subtitle: "Вихрь эмоций", prompt: "Непредсказуемый электрический тон: резкие смены темпа, дерзкие импульсивные решения и накал страстей." }
     ];
 
     const ARCHETYPE_PRESETS = {
@@ -1343,195 +1774,32 @@
     };
 
     // ============================================================
-    // КАТЕГОРИЗИРОВАННАЯ БАЗА КАЧЕСТВ (ВАРИАНТ А — НЕЙТРАЛЬНЫЕ СУЩЕСТВИТЕЛЬНЫЕ)
+    // КАТЕГОРИЗИРОВАННАЯ БАЗА КАЧЕСТВ (НЕЙТРАЛЬНЫЕ СУЩЕСТВИТЕЛЬНЫЕ)
     // ============================================================
     const POS_TRAIT_GROUPS = [
-      {
-        id: "pos_emo",
-        title: "💖 Эмоциональная теплота и эмпатия",
-        items: [
-          "Принятие других", "Ласковость", "Заботливость", "Сострадание", "Эмпатия",
-          "Жизнелюбие", "Любвеобильность", "Чуткость", "Добросердечие", "Искренность",
-          "Бескорыстие", "Душевная теплота"
-        ]
-      },
-      {
-        id: "pos_intel",
-        title: "🧠 Интеллект и эрудиция",
-        items: [
-          "Аналитический ум", "Красноречие", "Острота ума", "Любознательность",
-          "Образованность", "Богатое воображение", "Изобретательность", "Пытливость",
-          "Эрудиция", "Логичность", "Наблюдательность", "Склонность к рефлексии",
-          "Академичность", "Вдумчивость", "Начитанность", "Остроумие"
-        ]
-      },
-      {
-        id: "pos_social",
-        title: "🤝 Общительность и обаяние",
-        items: [
-          "Дружелюбие", "Приветливость", "Открытость в общении", "Обаяние",
-          "Коммуникабельность", "Внимательность к людям", "Умение сотрудничать",
-          "Милосердие", "Гостеприимство", "Чувство юмора", "Дипломатичность",
-          "Общительность", "Умение поддержать", "Отзывчивость"
-        ]
-      },
-      {
-        id: "pos_ethics",
-        title: "⚖️ Честь и принципы",
-        items: [
-          "Этичность", "Справедливость", "Верность", "Подлинность", "Честность",
-          "Благородство", "Принципиальность", "Уважение к другим", "Ответственность",
-          "Праведность", "Правдивость", "Беспристрастность"
-        ]
-      },
-      {
-        id: "pos_energy",
-        title: "⚡ Энергия и авантюризм",
-        items: [
-          "Активность", "Авантюризм", "Амбициозность", "Смелость", "Динамичность",
-          "Целеустремлённость", "Энергичность", "Энтузиазм", "Экспрессивность",
-          "Бесстрашие", "Жизнерадостность", "Яркость натуры", "Любовь к веселью"
-        ]
-      },
-      {
-        id: "pos_grit",
-        title: "🛡️ Стойкость и сила духа",
-        items: [
-          "Храбрость", "Мужество", "Решительность", "Твёрдость характера",
-          "Трудолюбие", "Настойчивость", "Непоколебимость", "Сила воли",
-          "Упорство", "Выдержка"
-        ]
-      },
-      {
-        id: "pos_lead",
-        title: "👑 Лидерство и мастерство",
-        items: [
-          "Уверенность в себе", "Влиятельность", "Лидерские качества", "Мотивированность",
-          "Прогрессивность", "Стратегическое мышление", "Компетентность",
-          "Методичность", "Организованность", "Продуктивность", "Профессионализм"
-        ]
-      },
-      {
-        id: "pos_creative",
-        title: "🎨 Творчество и выразительность",
-        items: [
-          "Искусность", "Креативность", "Творческое начало", "Выразительность",
-          "Образность мышления", "Игривость", "Незаурядность", "Чувство стиля"
-        ]
-      },
-      {
-        id: "pos_reliable",
-        title: "🔒 Надёжность и дисциплина",
-        items: [
-          "Надёжность", "Самодисциплина", "Преданность делу", "Пунктуальность",
-          "Стабильность", "Верность слову"
-        ]
-      },
-      {
-        id: "pos_harmony",
-        title: "🌿 Гармония, скромность и широта взглядов",
-        items: [
-          "Непринуждённость", "Добродушие", "Приземлённость", "Скромность",
-          "Идеализм", "Умение вдохновлять", "Оптимизм", "Терпеливость",
-          "Миролюбие", "Духовность", "Спокойствие", "Понимание",
-          "Адаптивность", "Широта взглядов", "Гибкость ума", "Стремление к росту",
-          "Толерантность", "Внутренний баланс"
-        ]
-      }
+      { id: "pos_emo", title: "💖 Эмоциональная теплота и эмпатия", items: ["Принятие других", "Ласковость", "Заботливость", "Сострадание", "Эмпатия", "Жизнелюбие", "Любвеобильность", "Чуткость", "Добросердечие", "Искренность", "Бескорыстие", "Душевная теплота"] },
+      { id: "pos_intel", title: "🧠 Интеллект и эрудиция", items: ["Аналитический ум", "Красноречие", "Острота ума", "Любознательность", "Образованность", "Богатое воображение", "Изобретательность", "Пытливость", "Эрудиция", "Логичность", "Наблюдательность", "Склонность к рефлексии", "Академичность", "Вдумчивость", "Начитанность", "Остроумие"] },
+      { id: "pos_social", title: "🤝 Общительность и обаяние", items: ["Дружелюбие", "Приветливость", "Открытость в общении", "Обаяние", "Коммуникабельность", "Внимательность к людям", "Умение сотрудничать", "Милосердие", "Гостеприимство", "Чувство юмора", "Дипломатичность", "Общительность", "Умение поддержать", "Отзывчивость"] },
+      { id: "pos_ethics", title: "⚖️ Честь и принципы", items: ["Этичность", "Справедливость", "Верность", "Подлинность", "Честность", "Благородство", "Принципиальность", "Уважение к другим", "Ответственность", "Праведность", "Правдивость", "Беспристрастность"] },
+      { id: "pos_energy", title: "⚡ Энергия и авантюризм", items: ["Активность", "Авантюризм", "Амбициозность", "Смелость", "Динамичность", "Целеустремлённость", "Энергичность", "Энтузиазм", "Экспрессивность", "Бесстрашие", "Жизнерадостность", "Яркость натуры", "Любовь к веселью"] },
+      { id: "pos_grit", title: "🛡️ Стойкость и сила духа", items: ["Храбрость", "Мужество", "Решительность", "Твёрдость характера", "Трудолюбие", "Настойчивость", "Непоколебимость", "Сила воли", "Упорство", "Выдержка"] },
+      { id: "pos_lead", title: "👑 Лидерство и мастерство", items: ["Уверенность в себе", "Влиятельность", "Лидерские качества", "Мотивированность", "Прогрессивность", "Стратегическое мышление", "Компетентность", "Методичность", "Организованность", "Продуктивность", "Профессионализм"] },
+      { id: "pos_creative", title: "🎨 Творчество и выразительность", items: ["Искусность", "Креативность", "Творческое начало", "Выразительность", "Образность мышления", "Игривость", "Незаурядность", "Чувство стиля"] },
+      { id: "pos_reliable", title: "🔒 Надёжность и дисциплина", items: ["Надёжность", "Самодисциплина", "Преданность делу", "Пунктуальность", "Стабильность", "Верность слову"] },
+      { id: "pos_harmony", title: "🌿 Гармония, скромность и широта взглядов", items: ["Непринуждённость", "Добродушие", "Приземлённость", "Скромность", "Идеализм", "Умение вдохновлять", "Оптимизм", "Терпеливость", "Миролюбие", "Духовность", "Спокойствие", "Понимание", "Адаптивность", "Широта взглядов", "Гибкость ума", "Стремление к росту", "Толерантность", "Внутренний баланс"] }
     ];
 
     const NEG_TRAIT_GROUPS = [
-      {
-        id: "neg_unstable",
-        title: "🌀 Тревожность и нестабильность",
-        items: [
-          "Взволнованность", "Тревожность", "Драматизм", "Повышенная возбудимость",
-          "Неистовость", "Пугливость", "Истеричность", "Нервозность",
-          "Эмоциональная неустойчивость", "Меланхоличность", "Капризность",
-          "Сверхчувствительность", "Паранойя", "Внутреннее напряжение",
-          "Ранимость", "Мнительность"
-        ]
-      },
-      {
-        id: "neg_ego",
-        title: "👑 Высокомерие и эгоцентризм",
-        items: [
-          "Высокомерие", "Хвастовство", "Тщеславие", "Надменность", "Всезнайство",
-          "Нарциссизм", "Покровительственный тон", "Претенциозность", "Самодовольство",
-          "Эгоцентризм", "Гедонизм", "Эгоизм", "Склонность к саморазрушению", "Поверхностность"
-        ]
-      },
-      {
-        id: "neg_deceit",
-        title: "🕳️ Нечестность и коварство",
-        items: [
-          "Коварство", "Лживость", "Неискренность", "Двуличие", "Изворотливость",
-          "Подлость", "Ненадёжность", "Фальшивость", "Беспринципность"
-        ]
-      },
-      {
-        id: "neg_aggro",
-        title: "👊 Жестокость, агрессия и контроль",
-        items: [
-          "Агрессивность", "Отстранённость", "Асоциальность", "Воинственность",
-          "Жестокость", "Язвительность", "Склонность к криминалу", "Разрушительность",
-          "Враждебность", "Ревность", "Злонамеренность", "Склонность к манипуляциям",
-          "Безжалостность", "Садизм", "Властность", "Деспотичность",
-          "Мстительность", "Пассивная агрессия", "Жёсткость"
-        ]
-      },
-      {
-        id: "neg_rude",
-        title: "🚫 Грубость и чёрствость",
-        items: [
-          "Резкость", "Беспощадная прямолинейность", "Чёрствость", "Пренебрежительность",
-          "Неуважение к другим", "Бесчувственность", "Грубость", "Бестактность",
-          "Равнодушие", "Недружелюбие", "Раздражительность", "Неблагодарность", "Злобность"
-        ]
-      },
-      {
-        id: "neg_dogma",
-        title: "🔨 Фанатизм и узколобость",
-        items: [
-          "Фанатизм", "Догматичность", "Нетерпимость", "Склонность осуждать",
-          "Узколобость", "Ксенофобия", "Аморальность", "Слепое рвение"
-        ]
-      },
-      {
-        id: "neg_gloom",
-        title: "☁️ Цинизм, мрачность и неуверенность",
-        items: [
-          "Озлобленность", "Цинизм", "Пессимизм", "Обидчивость", "Угрюмость",
-          "Мрачность", "Завистливость", "Склонность к жалобам",
-          "Трусость", "Неуверенность в себе", "Робость", "Слабохарактерность"
-        ]
-      },
-      {
-        id: "neg_impulse",
-        title: "⚡ Импульсивность и упрямство",
-        items: [
-          "Компульсивность", "Нетерпеливость", "Порывистость", "Импульсивность",
-          "Безрассудство", "Несдержанность", "Упрямство", "Непостоянство",
-          "Непоследовательность", "Непредсказуемость"
-        ]
-      },
-      {
-        id: "neg_sloth",
-        title: "😴 Апатия, лень и хаос",
-        items: [
-          "Апатия", "Лень", "Безответственность", "Прокрастинация",
-          "Недисциплинированность", "Дезорганизованность", "Рассеянность", "Безынициативность"
-        ]
-      },
-      {
-        id: "neg_quirk",
-        title: "🎈 Инфантильность и чудачества",
-        items: [
-          "Легкомыслие", "Незрелость", "Инфантильность", "Нелепость", "Невежество",
-          "Неуклюжесть", "Жадность", "Мелочность", "Озорство",
-          "Странность", "Эксцентричность", "Чудаковатость", "Недостаток воображения"
-        ]
-      }
+      { id: "neg_unstable", title: "🌀 Тревожность и нестабильность", items: ["Взволнованность", "Тревожность", "Драматизм", "Повышенная возбудимость", "Неистовость", "Пугливость", "Истеричность", "Нервозность", "Эмоциональная неустойчивость", "Меланхоличность", "Капризность", "Сверхчувствительность", "Паранойя", "Внутреннее напряжение", "Ранимость", "Мнительность"] },
+      { id: "neg_ego", title: "👑 Высокомерие и эгоцентризм", items: ["Высокомерие", "Хвастовство", "Тщеславие", "Надменность", "Всезнайство", "Нарциссизм", "Покровительственный тон", "Претенциозность", "Самодовольство", "Эгоцентризм", "Гедонизм", "Эгоизм", "Склонность к саморазрушению", "Поверхностность"] },
+      { id: "neg_deceit", title: "🕳️ Нечестность и коварство", items: ["Коварство", "Лживость", "Неискренность", "Двуличие", "Изворотливость", "Подлость", "Ненадёжность", "Фальшивость", "Беспринципность"] },
+      { id: "neg_aggro", title: "👊 Жестокость, агрессия и контроль", items: ["Агрессивность", "Отстранённость", "Асоциальность", "Воинственность", "Жестокость", "Язвительность", "Склонность к криминалу", "Разрушительность", "Враждебность", "Ревность", "Злонамеренность", "Склонность к манипуляциям", "Безжалостность", "Садизм", "Властность", "Деспотичность", "Мстительность", "Пассивная агрессия", "Жёсткость"] },
+      { id: "neg_rude", title: "🚫 Грубость и чёрствость", items: ["Резкость", "Беспощадная прямолинейность", "Чёрствость", "Пренебрежительность", "Неуважение к другим", "Бесчувственность", "Грубость", "Бестактность", "Равнодушие", "Недружелюбие", "Раздражительность", "Неблагодарность", "Злобность"] },
+      { id: "neg_dogma", title: "🔨 Фанатизм и узколобость", items: ["Фанатизм", "Догматичность", "Нетерпимость", "Склонность осуждать", "Узколобость", "Ксенофобия", "Аморальность", "Слепое рвение"] },
+      { id: "neg_gloom", title: "☁️ Цинизм, мрачность и неуверенность", items: ["Озлобленность", "Цинизм", "Пессимизм", "Обидчивость", "Угрюмость", "Мрачность", "Завистливость", "Склонность к жалобам", "Трусость", "Неуверенность в себе", "Робость", "Слабохарактерность"] },
+      { id: "neg_impulse", title: "⚡ Импульсивность и упрямство", items: ["Компульсивность", "Нетерпеливость", "Порывистость", "Импульсивность", "Безрассудство", "Несдержанность", "Упрямство", "Непостоянство", "Непоследовательность", "Непредсказуемость"] },
+      { id: "neg_sloth", title: "😴 Апатия, лень и хаос", items: ["Апатия", "Лень", "Безответственность", "Прокрастинация", "Недисциплинированность", "Дезорганизованность", "Рассеянность", "Безынициативность"] },
+      { id: "neg_quirk", title: "🎈 Инфантильность и чудачества", items: ["Легкомыслие", "Незрелость", "Инфантильность", "Нелепость", "Невежество", "Неуклюжесть", "Жадность", "Мелочность", "Озорство", "Странность", "Эксцентричность", "Чудаковатость", "Недостаток воображения"] }
     ];
 
     // Мини-база живых деталей для виджета «Шкатулка деталей»
@@ -1580,6 +1848,11 @@
         "Романская", "Германская", "Славянская", "Балтийская",
         "Арабская / Ближневосточная", "Африканская", "Азиатская",
         "Греческая", "Еврейская", "Американская"
+      ],
+      socialClass: [
+        { label: "Низший класс", desc: "Рабочий класс, люди физического труда, выходцы с окраин или живущие в стеснённых средствах." },
+        { label: "Средний класс", desc: "Квалифицированные специалисты, менеджеры, предприниматели со стабильным достатком." },
+        { label: "Высший класс", desc: "Богатые и влиятельные люди, аристократия, элита или владельцы крупного капитала." }
       ],
       talents: [
         "Фехтование", "Стрельба", "Магия", "Алхимия", "Медицина", "Хакерство",
@@ -1714,7 +1987,8 @@
     // Данные персонажа (состояние)
     let charData = {
       name: "", gender: "", age: "", race: "", culture: "", cultureText: "",
-      origin: "", residence: "", occupation: "", income: "", talents: [],
+      socialClass: "", jobCategory: "", jobTitle: "", occupation: "",
+      origin: "", residence: "", talents: [],
       height: "", weight: "", faceType: "", bodyType: [], hair: [], eyes: [],
       eyewear: [], skin: [], marks: [], disability: [], clothingStyle: [],
       sliders: defaultSliders(), tone: "",
@@ -1728,9 +2002,9 @@
     let currentStep = 0;
 
     // Состояние навигатора качеств
-    let activeTraitTab = 'pos'; // 'pos' | 'neg'
+    let activeTraitTab = 'pos';
     let traitSearchQuery = '';
-    const openTraitCats = new Set(['pos_emo', 'neg_unstable']); // первые гармошки приоткрыты для наглядности
+    const openTraitCats = new Set(['pos_emo', 'neg_unstable']);
 
     function loadDraft() {
       try {
@@ -1751,6 +2025,99 @@
       try {
         localStorage.setItem('jaikit_draft', JSON.stringify(charData));
       } catch (e) {}
+    }
+
+    // ============================================================
+    // ЛОГИКА СЕЛЕКТОРОВ ПРОФЕССИЙ И ПОЯСНЕНИЙ
+    // ============================================================
+    function initJobsUI() {
+      const catSel = document.getElementById('selJobCategory');
+      if (!catSel) return;
+
+      catSel.innerHTML = '<option value="">Выберите сферу...</option>';
+      Object.keys(JOBS_DB).forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `${cat} (${Object.keys(JOBS_DB[cat]).length})`;
+        catSel.appendChild(opt);
+      });
+
+      syncJobsUIFromData();
+    }
+
+    function syncJobsUIFromData() {
+      const catSel = document.getElementById('selJobCategory');
+      const jobSel = document.getElementById('selJobTitle');
+      const expBox = document.getElementById('jobExplanationBox');
+      if (!catSel || !jobSel || !expBox) return;
+
+      const cat = charData.jobCategory || '';
+      catSel.value = cat;
+
+      if (!cat || !JOBS_DB[cat]) {
+        jobSel.innerHTML = '<option value="">Сначала выберите сферу...</option>';
+        jobSel.disabled = true;
+        expBox.textContent = '';
+        expBox.classList.remove('visible');
+        return;
+      }
+
+      jobSel.disabled = false;
+      jobSel.innerHTML = '<option value="">Выберите специализацию...</option>';
+      Object.keys(JOBS_DB[cat]).forEach(job => {
+        const opt = document.createElement('option');
+        opt.value = job;
+        opt.textContent = job;
+        jobSel.appendChild(opt);
+      });
+
+      const title = charData.jobTitle || '';
+      if (title && JOBS_DB[cat][title]) {
+        jobSel.value = title;
+        expBox.textContent = `${title}: ${JOBS_DB[cat][title]}.`;
+        expBox.classList.add('visible');
+      } else {
+        jobSel.value = '';
+        expBox.textContent = '';
+        expBox.classList.remove('visible');
+      }
+    }
+
+    function onJobCategoryChange(cat) {
+      charData.jobCategory = cat;
+      charData.jobTitle = '';
+      syncJobsUIFromData();
+      saveDraft();
+    }
+
+    function onJobTitleChange(job) {
+      charData.jobTitle = job;
+      const expBox = document.getElementById('jobExplanationBox');
+      const desc = (charData.jobCategory && JOBS_DB[charData.jobCategory])
+        ? JOBS_DB[charData.jobCategory][job]
+        : '';
+      if (expBox) {
+        if (job && desc) {
+          expBox.textContent = `${job}: ${desc}.`;
+          expBox.classList.add('visible');
+        } else {
+          expBox.textContent = '';
+          expBox.classList.remove('visible');
+        }
+      }
+      saveDraft();
+    }
+
+    function rollRandomJob() {
+      const cats = Object.keys(JOBS_DB);
+      const randCat = cats[Math.floor(Math.random() * cats.length)];
+      const jobs = Object.keys(JOBS_DB[randCat]);
+      const randJob = jobs[Math.floor(Math.random() * jobs.length)];
+      charData.jobCategory = randCat;
+      charData.jobTitle = randJob;
+      syncJobsUIFromData();
+      saveDraft();
+      showToast(`Профессия: ${randJob} 🎲`);
     }
 
     // ============================================================
@@ -1777,11 +2144,8 @@
     function toggleTraitItem(dataKey, label) {
       if (!Array.isArray(charData[dataKey])) charData[dataKey] = [];
       const idx = charData[dataKey].indexOf(label);
-      if (idx >= 0) {
-        charData[dataKey].splice(idx, 1);
-      } else {
-        charData[dataKey].push(label);
-      }
+      if (idx >= 0) charData[dataKey].splice(idx, 1);
+      else charData[dataKey].push(label);
       saveDraft();
       renderTraitsExplorer();
     }
@@ -1830,7 +2194,6 @@
       const negArr = Array.isArray(charData.negTraits) ? charData.negTraits : [];
       const totalSelected = posArr.length + negArr.length;
 
-      // Верхняя панель выбранных тегов
       const counterEl = document.getElementById('traitsCounterText');
       const clearBtn = document.getElementById('clearTraitsBtn');
       const barEl = document.getElementById('selectedTraitsBar');
@@ -1864,7 +2227,6 @@
         });
       }
 
-      // Счётчики на вкладках (если идёт поиск — показываем число найденных, иначе — число выбранных)
       const q = traitSearchQuery;
       if (q) {
         const posMatches = OPTIONS.posTraits.filter(i => i.toLowerCase().includes(q)).length;
@@ -1876,7 +2238,6 @@
         document.getElementById('negTabCount').textContent = negArr.length;
       }
 
-      // Отрисовка сворачиваемых категорий активной вкладки
       const wrap = document.getElementById('traitCategoriesWrap');
       if (!wrap) return;
       wrap.innerHTML = '';
@@ -1887,7 +2248,6 @@
       const baseGroups = isPos ? POS_TRAIT_GROUPS : NEG_TRAIT_GROUPS;
       const allBaseSet = new Set(isPos ? OPTIONS.posTraits : OPTIONS.negTraits);
 
-      // Пользовательские качества, которых нет в базовом словаре
       const customItems = (isPos ? posArr : negArr).filter(x => !allBaseSet.has(x));
       const groupsToRender = customItems.length
         ? [{ id: activeTraitTab + '_custom', title: '✦ Добавленные вручную', items: customItems }, ...baseGroups]
@@ -1914,7 +2274,7 @@
         details.open = q ? true : openTraitCats.has(grp.id);
 
         details.addEventListener('toggle', () => {
-          if (q) return; // не перезаписываем ручное состояние во время поиска
+          if (q) return;
           if (details.open) openTraitCats.add(grp.id);
           else openTraitCats.delete(grp.id);
         });
@@ -2037,526 +2397,4 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tone-card' + (charData.tone === t.id ? ' active' : '');
-        btn.innerHTML = `
-          <span class="tone-icon">${t.icon}</span>
-          <span class="tone-title">${t.title}</span>
-          <span class="tone-sub">${t.subtitle}</span>
-        `;
-        btn.onclick = () => {
-          charData.tone = (charData.tone === t.id) ? '' : t.id;
-          renderToneGrid();
-          updateLiveCompilerPreview();
-          saveDraft();
-        };
-        grid.appendChild(btn);
-      });
-    }
-
-    function applySliderPreset(presetKey) {
-      const p = ARCHETYPE_PRESETS[presetKey];
-      if (!p) return;
-      charData.sliders = { ...defaultSliders(), ...p.sliders };
-      charData.tone = p.tone;
-      renderBipolarSliders();
-      renderToneGrid();
-      saveDraft();
-      showToast(p.label);
-    }
-
-    function compileSlidersPrompt() {
-      const s = charData.sliders || defaultSliders();
-      const instructions = [];
-
-      BIPOLAR_SLIDERS.forEach(cfg => {
-        const val = Number(s[cfg.id] ?? 50);
-        if (val <= 15) instructions.push(cfg.prompts.strongLeft);
-        else if (val <= 39) instructions.push(cfg.prompts.softLeft);
-        else if (val >= 85) instructions.push(cfg.prompts.strongRight);
-        else if (val >= 61) instructions.push(cfg.prompts.softRight);
-      });
-
-      return instructions.filter(Boolean).join(' ');
-    }
-
-    function compileTonePrompt() {
-      if (!charData.tone) return '';
-      const found = TONE_PRESETS.find(t => t.id === charData.tone);
-      return found ? `${found.title} — ${found.prompt}` : '';
-    }
-
-    function compileSliderVisualHints() {
-      const s = charData.sliders || defaultSliders();
-      const hints = [];
-      BIPOLAR_SLIDERS.forEach(cfg => {
-        if (!cfg.visualHint) return;
-        const val = Number(s[cfg.id] ?? 50);
-        if (val <= 22 && cfg.visualHint.left) hints.push(cfg.visualHint.left);
-        else if (val >= 78 && cfg.visualHint.right) hints.push(cfg.visualHint.right);
-      });
-      return hints.join(', ');
-    }
-
-    function updateLiveCompilerPreview() {
-      const box = document.getElementById('liveCompilerOut');
-      if (!box) return;
-      const core = compileSlidersPrompt();
-      const tone = compileTonePrompt();
-      const lines = [];
-      if (core) lines.push(`Поведенческий профиль: ${core}`);
-      if (tone) lines.push(`Тон подачи: ${tone}`);
-      box.textContent = lines.length
-        ? lines.join('\n\n')
-        : 'Все ползунки сейчас в нейтральном балансе (40–60%), тон не выбран — лишние строки в анкету добавляться не будут ✦';
-    }
-
-    // Инициализация текстовых полей
-    function syncInputsFromData() {
-      document.querySelectorAll('[data-bind]').forEach(el => {
-        const key = el.dataset.bind;
-        el.value = charData[key] || '';
-        el.oninput = () => {
-          charData[key] = el.value;
-          saveDraft();
-        };
-      });
-    }
-
-    // Отрисовка остальных пулов плашек
-    function renderAllPools() {
-      document.querySelectorAll('[data-single]').forEach(pool => {
-        const key = pool.dataset.single;
-        const descId = pool.dataset.descTarget;
-        pool.innerHTML = '';
-
-        (OPTIONS[key] || []).forEach(item => {
-          const label = typeof item === 'string' ? item : item.label;
-          const desc = typeof item === 'object' ? item.desc : '';
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'chip' + (charData[key] === label ? ' selected' : '');
-          chip.textContent = label;
-          chip.onclick = () => {
-            charData[key] = (charData[key] === label) ? '' : label;
-            if (descId) {
-              const box = document.getElementById(descId);
-              if (box) {
-                if (charData[key] && desc) {
-                  box.textContent = desc;
-                  box.classList.add('visible');
-                } else {
-                  box.classList.remove('visible');
-                }
-              }
-            }
-            renderAllPools();
-            saveDraft();
-          };
-          pool.appendChild(chip);
-
-          if (charData[key] === label && descId && desc) {
-            const box = document.getElementById(descId);
-            if (box) {
-              box.textContent = desc;
-              box.classList.add('visible');
-            }
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-multi]').forEach(pool => {
-        const key = pool.dataset.multi;
-        const descId = pool.dataset.descTarget;
-        const selectedArr = Array.isArray(charData[key]) ? charData[key] : [];
-        pool.innerHTML = '';
-
-        const baseLabels = (OPTIONS[key] || []).map(i => typeof i === 'string' ? i : i.label);
-        const customOnly = selectedArr.filter(val => !baseLabels.includes(val));
-        const allItems = [...(OPTIONS[key] || []), ...customOnly];
-
-        allItems.forEach(item => {
-          const label = typeof item === 'string' ? item : item.label;
-          const desc = typeof item === 'object' ? item.desc : '';
-          const isSel = selectedArr.includes(label);
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'chip' + (isSel ? ' selected' : '');
-          chip.textContent = label;
-          chip.onclick = () => {
-            if (isSel) {
-              charData[key] = selectedArr.filter(v => v !== label);
-            } else {
-              charData[key] = [...selectedArr, label];
-            }
-            if (descId && desc) {
-              const box = document.getElementById(descId);
-              if (box) {
-                if (!isSel) {
-                  box.textContent = `${label}: ${desc}`;
-                  box.classList.add('visible');
-                } else {
-                  box.classList.remove('visible');
-                }
-              }
-            }
-            renderAllPools();
-            saveDraft();
-          };
-          pool.appendChild(chip);
-        });
-      });
-    }
-
-    // Добавление своего тега по Enter или кнопке "+"
-    function pushCustomTag(inputEl, key) {
-      if (!inputEl) return;
-      const val = inputEl.value.trim();
-      if (!val) return;
-      if (!Array.isArray(charData[key])) charData[key] = [];
-      if (!charData[key].includes(val)) {
-        charData[key].push(val);
-        saveDraft();
-        renderAllPools();
-      }
-      inputEl.value = '';
-    }
-
-    function addCustomTag(event, key) {
-      if (event.key !== 'Enter') return;
-      event.preventDefault();
-      pushCustomTag(event.target, key);
-    }
-
-    function addCustomTagBtn(btnEl, key) {
-      const inputEl = btnEl.parentElement.querySelector('input');
-      pushCustomTag(inputEl, key);
-    }
-
-    // Переключение шагов
-    function goToStep(stepIdx) {
-      currentStep = Math.max(0, Math.min(5, stepIdx));
-      document.querySelectorAll('.step-tab').forEach((tab, i) => {
-        tab.classList.toggle('active', i === currentStep);
-      });
-      document.querySelectorAll('.step-section').forEach((sec, i) => {
-        sec.classList.toggle('active', i === currentStep);
-      });
-      document.getElementById('stepIndicator').textContent = `Шаг ${currentStep + 1} из 6`;
-      document.getElementById('prevBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-      document.getElementById('nextBtn').style.display = currentStep === 5 ? 'none' : 'inline-flex';
-
-      if (currentStep === 5) buildExports();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function changeStep(delta) {
-      goToStep(currentStep + delta);
-    }
-
-    document.getElementById('stepsBar').addEventListener('click', (e) => {
-      const tab = e.target.closest('.step-tab');
-      if (tab) goToStep(Number(tab.dataset.step));
-    });
-
-    // Подтягивание ОПИСАНИЙ вместо названий плашек (для типа лица и телосложения)
-    function resolveSingleDesc(optKey, val) {
-      if (!val) return '';
-      const found = (OPTIONS[optKey] || []).find(i => (typeof i === 'object' ? i.label : i) === val);
-      return (found && typeof found === 'object' && found.desc) ? found.desc : val;
-    }
-
-    function resolveMultiDesc(optKey, arr) {
-      if (!Array.isArray(arr) || !arr.length) return '';
-      const list = OPTIONS[optKey] || [];
-      return arr.map(val => {
-        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
-        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
-        return /[.!?]$/.test(text) ? text : text + '.';
-      }).join(' ');
-    }
-
-    function resolveMultiDescInline(optKey, arr) {
-      if (!Array.isArray(arr) || !arr.length) return '';
-      const list = OPTIONS[optKey] || [];
-      return arr.map(val => {
-        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
-        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
-        return text.replace(/\.$/, '');
-      }).join('; ');
-    }
-
-    // Сборка чистой компактной анкеты + промпта внешности
-    function buildExports() {
-      const join = arr => (Array.isArray(arr) && arr.length) ? arr.join(', ') : '';
-      const cultureCombined = [charData.culture, charData.cultureText].filter(Boolean).join(', ');
-
-      const faceFullDesc = resolveSingleDesc('faceType', charData.faceType);
-      const bodyFullDesc = resolveMultiDesc('bodyType', charData.bodyType);
-      const slidersBehavior = compileSlidersPrompt();
-      const toneStyle = compileTonePrompt();
-
-      const groups = [
-        [
-          charData.name && `Имя: ${charData.name}`,
-          charData.gender && `Пол: ${charData.gender}`,
-          charData.age && `Возраст: ${charData.age}`,
-          charData.race && `Раса: ${charData.race}`,
-          cultureCombined && `Национальность / Культура: ${cultureCombined}`,
-          charData.origin && `Родной город / Происхождение: ${charData.origin}`,
-          charData.residence && `Место жительства: ${charData.residence}`,
-          charData.occupation && `Род занятий: ${charData.occupation}`,
-          charData.income && `Доход: ${charData.income}`,
-          join(charData.talents) && `Таланты и навыки: ${join(charData.talents)}`
-        ],
-        [
-          (charData.height || charData.weight) && `Рост и вес: ${[charData.height, charData.weight].filter(Boolean).join(', ')}`,
-          faceFullDesc && `Тип лица: ${faceFullDesc}`,
-          bodyFullDesc && `Телосложение: ${bodyFullDesc}`,
-          join(charData.hair) && `Волосы: ${join(charData.hair)}`,
-          join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
-          join(charData.eyewear) && `Очки / линзы: ${join(charData.eyewear)}`,
-          join(charData.skin) && `Кожа: ${join(charData.skin)}`,
-          join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
-          join(charData.disability) && `Физические особенности: ${join(charData.disability)}`,
-          join(charData.clothingStyle) && `Стиль одежды: ${join(charData.clothingStyle)}`
-        ],
-        [
-          charData.mbti && `Тип личности: ${charData.mbti}`,
-          join(charData.posTraits) && `Положительные качества: ${join(charData.posTraits)}`,
-          join(charData.negTraits) && `Отрицательные качества: ${join(charData.negTraits)}`,
-          slidersBehavior && `Поведенческий профиль: ${slidersBehavior}`,
-          join(charData.mentalHealth) && `Психическое состояние: ${join(charData.mentalHealth)}`,
-          charData.shortGoals && `Краткосрочные цели: ${charData.shortGoals}`,
-          join(charData.longGoals) && `Долгосрочные цели: ${join(charData.longGoals)}`
-        ],
-        [
-          join(charData.badHabits) && `Вредные привычки: ${join(charData.badHabits)}`,
-          join(charData.hobbies) && `Хобби: ${join(charData.hobbies)}`,
-          join(charData.commStyle) && `Стиль общения: ${join(charData.commStyle)}`,
-          charData.speech && `Особенности речи: ${charData.speech}`,
-          toneStyle && `Тон подачи и стиль отыгрыша: ${toneStyle}`,
-          charData.selfView && `Каким видит себя: ${charData.selfView}`,
-          charData.othersView && `Как воспринимают окружающие: ${charData.othersView}`,
-          charData.embarrassment && `Что больше всего смущает: ${charData.embarrassment}`,
-          charData.conflicts && `Реакция на конфликты: ${charData.conflicts}`,
-          charData.religion && `Отношение к религии: ${charData.religion}`
-        ],
-        [
-          charData.siblings && `Братья и сестры: ${charData.siblings}`,
-          charData.partner && `Партнёр / супруг(а): ${charData.partner}`,
-          charData.children && `Дети: ${charData.children}`,
-          charData.grandparents && `Бабушка и дедушка: ${charData.grandparents}`,
-          charData.grandchildren && `Внуки: ${charData.grandchildren}`,
-          charData.closePeople && `Близкие люди: ${charData.closePeople}`
-        ],
-        [
-          charData.bio && `Биография: ${charData.bio}`,
-          charData.secret && `Тайна: ${charData.secret}`
-        ]
-      ];
-
-      const rawBody = groups
-        .map(g => g.filter(Boolean).join('\n'))
-        .filter(Boolean)
-        .join('\n\n');
-
-      const isPlaceholder = !rawBody;
-      const cleanedSheet = rawBody || 'Заполните хотя бы несколько полей на предыдущих шагах ✦';
-      document.getElementById('fullSheetOut').textContent = cleanedSheet;
-
-      const badge = document.getElementById('tokenBadge');
-      if (badge) {
-        if (isPlaceholder) {
-          badge.textContent = '0 слов · ~0 токенов';
-        } else {
-          const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
-          const approxTokens = Math.ceil(rawBody.length / 2.8);
-          badge.textContent = `${words} слов · ~${approxTokens} токенов`;
-        }
-      }
-
-      const faceInline = faceFullDesc.replace(/\.$/, '');
-      const bodyInline = resolveMultiDescInline('bodyType', charData.bodyType);
-      const demeanorHint = compileSliderVisualHints();
-
-      const visualParts = [
-        charData.gender && `Пол: ${charData.gender}`,
-        charData.age && `Возраст: ${charData.age}`,
-        charData.race && `Раса: ${charData.race}`,
-        charData.height && `Рост: ${charData.height}`,
-        faceInline && `Лицо: ${faceInline}`,
-        bodyInline && `Телосложение: ${bodyInline}`,
-        join(charData.hair) && `Волосы: ${join(charData.hair)}`,
-        join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
-        join(charData.skin) && `Кожа: ${join(charData.skin)}`,
-        join(charData.eyewear) && `Очки/линзы: ${join(charData.eyewear)}`,
-        join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
-        join(charData.clothingStyle) && `Одежда и стиль: ${join(charData.clothingStyle)}`,
-        demeanorHint && `Выражение и поза: ${demeanorHint}`
-      ].filter(Boolean);
-
-      document.getElementById('visualPromptOut').textContent = visualParts.length
-        ? visualParts.join(', ')
-        : 'Укажите параметры внешности на Шаге 2, чтобы собрать описание образа ✦';
-    }
-
-    // Генератор случайного персонажа
-    function randomizeAll() {
-      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-      const pickLabel = arr => {
-        const item = pick(arr);
-        return typeof item === 'string' ? item : item.label;
-      };
-      const pickMany = (arr, n) => {
-        const copy = [...arr].sort(() => 0.5 - Math.random());
-        return copy.slice(0, n).map(i => typeof i === 'string' ? i : i.label);
-      };
-
-      const sampleNames = ["Кассиан Вернер", "Аурелия Блэквуд", "Люциан Кроу", "Селеста Моретти", "Дамиан Рейвен", "Изольда Винтер", "Сорен Эйгер", "Мирабель Лоран"];
-      const sampleAges = ["22 года", "26 лет", "29 лет", "34 года", "41 год"];
-      const sampleRaces = ["Человек", "Полуэльф", "Тифлинг", "Эльф"];
-      const sampleJobs = ["Частный детектив", "Реставратор редких книг", "Наёмник", "Хирург", "Владелец ночного клуба", "Алхимик"];
-
-      charData.name = pick(sampleNames);
-      charData.gender = pick(OPTIONS.gender.slice(0, 2));
-      charData.age = pick(sampleAges);
-      charData.race = pick(sampleRaces);
-      charData.culture = pick(OPTIONS.culture);
-      charData.occupation = pick(sampleJobs);
-      charData.talents = pickMany(OPTIONS.talents, 3);
-      charData.height = (165 + Math.floor(Math.random() * 28)) + " см";
-      charData.weight = (54 + Math.floor(Math.random() * 32)) + " кг";
-      charData.faceType = pickLabel(OPTIONS.faceType);
-      charData.bodyType = pickMany(OPTIONS.bodyType.slice(0, 12), 2);
-      charData.hair = pickMany(OPTIONS.hair, 2);
-      charData.eyes = [pickLabel(OPTIONS.eyes)];
-      charData.eyewear = [pickLabel(OPTIONS.eyewear)];
-      charData.skin = [pickLabel(OPTIONS.skin.slice(0, 7))];
-      charData.marks = pickMany(OPTIONS.marks.slice(0, 8), 2);
-      charData.clothingStyle = pickMany(OPTIONS.clothingStyle, 2);
-
-      const randPole = () => pick([12, 26, 50, 50, 74, 90]);
-      charData.sliders = {
-        confidence: randPole(),
-        playfulness: randPole(),
-        edge: randPole(),
-        emotionality: randPole(),
-        boldness: randPole(),
-        dominance: randPole()
-      };
-      charData.tone = pick(TONE_PRESETS).id;
-
-      charData.mbti = pickLabel(OPTIONS.mbti);
-      charData.posTraits = pickMany(OPTIONS.posTraits, 3);
-      charData.negTraits = pickMany(OPTIONS.negTraits, 3);
-      charData.mentalHealth = [pickLabel(OPTIONS.mentalHealth)];
-      charData.longGoals = pickMany(OPTIONS.longGoals, 2);
-      charData.badHabits = [pickLabel(OPTIONS.badHabits)];
-      charData.hobbies = pickMany(OPTIONS.hobbies, 2);
-      charData.commStyle = pickMany(OPTIONS.commStyle, 2);
-
-      saveDraft();
-      syncInputsFromData();
-      renderAllPools();
-      renderTraitsExplorer();
-      renderBipolarSliders();
-      renderToneGrid();
-      goToStep(5);
-      showToast('Случайный персонаж собран 🎲');
-    }
-
-    // Сохранение в общий список «Мои персонажи»
-    function saveCharacter() {
-      buildExports();
-      const sheetText = document.getElementById('fullSheetOut').textContent;
-      const visualText = document.getElementById('visualPromptOut').textContent;
-
-      if (!charData.name && sheetText.startsWith('Заполните')) {
-        return showToast('Сначала заполните хотя бы имя или пару полей ✦');
-      }
-
-      try {
-        const list = JSON.parse(localStorage.getItem('jaikit_characters') || '[]');
-        const entry = {
-          id: Date.now(),
-          updatedAt: new Date().toLocaleDateString('ru-RU'),
-          data: JSON.parse(JSON.stringify(charData)),
-          sheetText,
-          visualText
-        };
-        list.unshift(entry);
-        localStorage.setItem('jaikit_characters', JSON.stringify(list));
-        showToast('Сохранено в «Мои персонажи» ♡');
-      } catch (e) {
-        showToast('Не удалось сохранить в память браузера');
-      }
-    }
-
-    function resetForm() {
-      if (!confirm('Очистить все поля текущего черновика?')) return;
-      try { localStorage.removeItem('jaikit_draft'); } catch (e) {}
-      Object.keys(charData).forEach(k => {
-        if (k === 'sliders') charData.sliders = defaultSliders();
-        else charData[k] = Array.isArray(charData[k]) ? [] : '';
-      });
-      document.querySelectorAll('.chip-desc-box').forEach(b => b.classList.remove('visible'));
-      syncInputsFromData();
-      renderAllPools();
-      renderTraitsExplorer();
-      renderBipolarSliders();
-      renderToneGrid();
-      goToStep(0);
-      showToast('Черновик очищен');
-    }
-
-    function copyBox(elId) {
-      const text = document.getElementById(elId).textContent;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('Скопировано в буфер обмена ✦'))
-          .catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Скопировано в буфер обмена ✦');
-      } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    let toastTimer = null;
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    // Старт страницы
-    loadDraft();
-    syncInputsFromData();
-    renderAllPools();
-    renderTraitsExplorer();
-    renderBipolarSliders();
-    renderToneGrid();
-
-    // Если пришли по ссылке ?random=1 с главной
-    if (new URLSearchParams(window.location.search).get('random') === '1') {
-      randomizeAll();
-    }
-  </script>
-</body>
-</html>
+        btn
