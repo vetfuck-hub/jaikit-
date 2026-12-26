@@ -708,13 +708,22 @@
 
         <!-- Блок ползунков и тона подачи (Noxie-механика) -->
         <div class="noxie-panel">
-          <div class="preset-bar">
+                    <div class="preset-bar">
             <span class="preset-caption">⚡ Быстрые архетипы:</span>
-            <button class="preset-btn" type="button" onclick="applySliderPreset('tsundere')">Цундэрэ</button>
-            <button class="preset-btn" type="button" onclick="applySliderPreset('retriever')">Золотистый ретривер</button>
-            <button class="preset-btn" type="button" onclick="applySliderPreset('boss')">Властный босс</button>
-            <button class="preset-btn" type="button" onclick="applySliderPreset('banter')">Друг с подколами</button>
-            <button class="preset-btn" type="button" onclick="applySliderPreset('reset')">↺ В баланс</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('daddy')">🖤 Папочка</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('sweetheart')">🍓 Сладкая булочка</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('redflag')">🚩 Красный флаг</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('iceduke')">❄️ Холодный герцог</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('yandere')">🔪 Яндере</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('rival')">⚔️ Соперник</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('seducer')">💋 Искуситель</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('noir')">🥃 Усталый циник</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('shy')">🥺 Тихоня</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('tsundere')">⚡ Цундэрэ</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('retriever')">🐕 Золотистый ретривер</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('boss')">🔥 Властный босс</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('banter')">✨ Друг с подколами</button>
+            <button class="preset-btn" type="button" onclick="applySliderPreset('reset')" style="border-style: dashed; opacity: 0.85;">↺ В баланс</button>
           </div>
 
           <!-- 6 биполярных ползунков -->
@@ -1140,12 +1149,77 @@
       }
     ];
 
-    const ARCHETYPE_PRESETS = {
-      tsundere:  { sliders: { confidence: 68, playfulness: 38, edge: 84, emotionality: 76, boldness: 24, dominance: 64 }, tone: "anime", label: "Архетип «Цундэрэ» применён ⚡" },
-      retriever: { sliders: { confidence: 72, playfulness: 76, edge: 14, emotionality: 74, boldness: 55, dominance: 28 }, tone: "warm", label: "Архетип «Золотистый ретривер» применён 🤍" },
-      boss:      { sliders: { confidence: 92, playfulness: 30, edge: 78, emotionality: 18, boldness: 76, dominance: 94 }, tone: "dominant", label: "Архетип «Властный босс» применён 🔥" },
-      banter:    { sliders: { confidence: 76, playfulness: 88, edge: 72, emotionality: 62, boldness: 52, dominance: 50 }, tone: "playful", label: "Архетип «Друг с подколами» применён ✨" },
-      reset:     { sliders: { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 }, tone: "", label: "Ползунки сброшены в нейтральный баланс" }
+        const ARCHETYPE_PRESETS = {
+      daddy: {
+        sliders: { confidence: 92, playfulness: 36, edge: 38, emotionality: 18, boldness: 82, dominance: 90 },
+        tone: "dominant",
+        label: "Архетип «Папочка» применён 🖤"
+      },
+      sweetheart: {
+        sliders: { confidence: 26, playfulness: 66, edge: 10, emotionality: 72, boldness: 28, dominance: 14 },
+        tone: "warm",
+        label: "Архетип «Сладкая булочка» применён 🍓"
+      },
+      redflag: {
+        sliders: { confidence: 94, playfulness: 78, edge: 92, emotionality: 66, boldness: 94, dominance: 88 },
+        tone: "flirt",
+        label: "Архетип «Красный флаг» применён 🚩"
+      },
+      iceduke: {
+        sliders: { confidence: 88, playfulness: 10, edge: 62, emotionality: 8, boldness: 26, dominance: 78 },
+        tone: "cinema",
+        label: "Архетип «Холодный герцог» применён ❄️"
+      },
+      yandere: {
+        sliders: { confidence: 78, playfulness: 32, edge: 72, emotionality: 94, boldness: 82, dominance: 90 },
+        tone: "chaos",
+        label: "Архетип «Яндере» применён 🔪"
+      },
+      rival: {
+        sliders: { confidence: 86, playfulness: 64, edge: 88, emotionality: 70, boldness: 64, dominance: 74 },
+        tone: "cinema",
+        label: "Архетип «Соперник (Enemies to Lovers)» применён ⚔️"
+      },
+      seducer: {
+        sliders: { confidence: 90, playfulness: 84, edge: 64, emotionality: 46, boldness: 96, dominance: 72 },
+        tone: "flirt",
+        label: "Архетип «Искуситель» применён 💋"
+      },
+      noir: {
+        sliders: { confidence: 76, playfulness: 18, edge: 70, emotionality: 20, boldness: 54, dominance: 64 },
+        tone: "realism",
+        label: "Архетип «Усталый циник» применён 🥃"
+      },
+      shy: {
+        sliders: { confidence: 10, playfulness: 28, edge: 14, emotionality: 68, boldness: 12, dominance: 12 },
+        tone: "melancholy",
+        label: "Архетип «Тихоня» применён 🥺"
+      },
+      tsundere: {
+        sliders: { confidence: 68, playfulness: 38, edge: 84, emotionality: 76, boldness: 24, dominance: 64 },
+        tone: "anime",
+        label: "Архетип «Цундэрэ» применён ⚡"
+      },
+      retriever: {
+        sliders: { confidence: 72, playfulness: 76, edge: 12, emotionality: 74, boldness: 55, dominance: 26 },
+        tone: "warm",
+        label: "Архетип «Золотистый ретривер» применён 🐕"
+      },
+      boss: {
+        sliders: { confidence: 94, playfulness: 26, edge: 80, emotionality: 14, boldness: 78, dominance: 96 },
+        tone: "dominant",
+        label: "Архетип «Властный босс» применён 🔥"
+      },
+      banter: {
+        sliders: { confidence: 76, playfulness: 90, edge: 72, emotionality: 62, boldness: 52, dominance: 50 },
+        tone: "playful",
+        label: "Архетип «Друг с подколами» применён ✨"
+      },
+      reset: {
+        sliders: { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 },
+        tone: "",
+        label: "Ползунки сброшены в нейтральный баланс"
+      }
     };
 
     // Мини-база живых деталей для виджета «Шкатулка деталей»
