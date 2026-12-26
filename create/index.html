@@ -171,7 +171,7 @@
       box-shadow: 0 0 12px rgba(255, 158, 226, 0.4);
     }
 
-    .custom-tag-row { display: flex; gap: 8px; margin-top: 8px; max-width: 360px; }
+    .custom-tag-row { display: flex; gap: 8px; margin-top: 8px; max-width: 380px; }
     .custom-tag-row input { padding: 7px 11px; font-size: 12.5px; }
 
     /* Подсказка описания выбранной плашки */
@@ -183,7 +183,7 @@
     .chip-desc-box.visible { display: block; }
 
     /* ============================================================
-       БИПОЛЯРНЫЕ ПОЛЗУНКИ ХАРАКТЕРА + СЕТКА 3×3 «ТОН ПОДАЧИ» (Noxie-style)
+       БИПОЛЯРНЫЕ ПОЛЗУНКИ ХАРАКТЕРА + СЕТКА 3×3 «ТОН ПОДАЧИ»
        ============================================================ */
     .noxie-panel {
       background: rgba(13, 7, 28, 0.62);
@@ -209,6 +209,8 @@
       letter-spacing: 0.12em;
       color: var(--text-muted);
       margin-right: 4px;
+      width: 100%;
+      margin-bottom: 2px;
     }
     .preset-btn {
       padding: 5px 11px;
@@ -271,9 +273,7 @@
       background: rgba(255, 255, 255, 0.1);
       outline: none;
       cursor: pointer;
-      transition: box-shadow 0.2s ease;
     }
-
     .bipolar-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -300,7 +300,6 @@
       cursor: pointer;
     }
 
-    /* Заголовок с линиями «Тон подачи» */
     .tone-divider {
       display: flex;
       align-items: center;
@@ -319,7 +318,6 @@
       background: linear-gradient(90deg, transparent, rgba(255, 175, 230, 0.28), transparent);
     }
 
-    /* Сетка 3×3 карточек тона */
     .tone-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -356,7 +354,6 @@
     .tone-card.active .tone-title { color: #e5caff; }
     .tone-sub { font-size: 11px; color: var(--text-muted); line-height: 1.25; }
 
-    /* Сворачиваемое живое превью скомпилированного поведения */
     details.live-compiler {
       margin-top: 16px;
       background: rgba(10, 5, 22, 0.55);
@@ -384,6 +381,198 @@
       line-height: 1.55;
       color: #f3e2fc;
       white-space: pre-wrap;
+    }
+
+    /* ============================================================
+       НАВИГАТОР ПО КАЧЕСТВАМ ХАРАКТЕРА (СВОРАЧИВАЕМЫЕ КАТЕГОРИИ)
+       ============================================================ */
+    .traits-explorer {
+      background: rgba(14, 7, 30, 0.55);
+      border: 1px solid rgba(255, 175, 230, 0.28);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .traits-selected-bar {
+      background: rgba(25, 12, 52, 0.65);
+      border: 1px dashed rgba(255, 175, 230, 0.3);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .traits-selected-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .traits-selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .picked-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .picked-tag:hover { opacity: 0.85; transform: translateY(-1px); }
+    .picked-tag.pos {
+      background: linear-gradient(135deg, rgba(226, 108, 198, 0.42), rgba(116, 185, 255, 0.28));
+      border: 1px solid rgba(255, 198, 238, 0.7);
+    }
+    .picked-tag.neg {
+      background: linear-gradient(135deg, rgba(168, 74, 148, 0.48), rgba(115, 62, 198, 0.48));
+      border: 1px solid rgba(210, 150, 255, 0.65);
+    }
+    .picked-tag .x { font-weight: 700; opacity: 0.8; }
+
+    .traits-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .traits-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .trait-tab-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(22, 11, 44, 0.75);
+      border: 1px solid rgba(255, 175, 230, 0.26);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .trait-tab-btn:hover { color: #fff; border-color: rgba(255, 185, 235, 0.65); }
+    .trait-tab-btn.active-pos {
+      background: linear-gradient(135deg, rgba(226, 108, 198, 0.45), rgba(124, 77, 214, 0.45));
+      border-color: #ffd6f4;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 158, 226, 0.35);
+    }
+    .trait-tab-btn.active-neg {
+      background: linear-gradient(135deg, rgba(168, 68, 160, 0.48), rgba(98, 56, 190, 0.52));
+      border-color: #d6b0ff;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(175, 115, 255, 0.35);
+    }
+    .tab-count-pill {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .traits-search-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      min-width: 230px;
+      justify-content: flex-end;
+    }
+    .traits-search-wrap input {
+      max-width: 280px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .trait-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    details.trait-cat {
+      background: rgba(22, 11, 46, 0.62);
+      border: 1px solid rgba(255, 175, 230, 0.2);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    details.trait-cat[open] {
+      border-color: rgba(255, 185, 235, 0.52);
+      background: rgba(28, 14, 58, 0.72);
+    }
+    details.trait-cat summary {
+      padding: 10px 14px;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f6e9fc;
+    }
+    details.trait-cat summary::-webkit-details-marker { display: none; }
+    details.trait-cat summary:hover { background: rgba(255, 165, 225, 0.08); }
+
+    .cat-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cat-picked-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 158, 226, 0.22);
+      border: 1px solid rgba(255, 185, 235, 0.55);
+      color: #ffe3f8;
+      font-weight: 600;
+    }
+    .cat-total {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .cat-chevron {
+      font-size: 12px;
+      color: var(--pink-accent);
+      transition: transform 0.2s ease;
+    }
+    details.trait-cat[open] .cat-chevron {
+      transform: rotate(180deg);
+    }
+    .trait-cat-body {
+      padding: 4px 14px 13px;
+      border-top: 1px solid rgba(255, 175, 230, 0.12);
+    }
+    .traits-empty-search {
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     /* Виджет «Случайная изюминка» */
@@ -482,9 +671,8 @@
       .steps-bar { grid-template-columns: repeat(3, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
       .tone-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 480px) {
-      .tone-grid { grid-template-columns: 1fr 1fr; }
+      .traits-search-wrap { justify-content: stretch; }
+      .traits-search-wrap input { max-width: none; flex: 1; }
     }
   </style>
 </head>
@@ -701,15 +889,15 @@
         </div>
       </section>
 
-      <!-- ШАГ 3: Характер, ползунки + тон подачи и психика -->
+      <!-- ШАГ 3: Характер, ползунки + тон подачи, сворачиваемые качества и психика -->
       <section class="step-section" data-step-panel="2">
         <h2 class="step-title">3. Характер и тон подачи</h2>
         <p class="section-sub">Ползунки + тон подачи — то, как ведёт себя и говорит персонаж (центр 40–60% = баланс без лишних токенов)</p>
 
-        <!-- Блок ползунков и тона подачи (Noxie-механика) -->
+        <!-- Блок ползунков и тона подачи -->
         <div class="noxie-panel">
-                    <div class="preset-bar">
-            <span class="preset-caption">⚡ Быстрые архетипы:</span>
+          <div class="preset-bar">
+            <span class="preset-caption">⚡ Популярные архетипы в 1 клик:</span>
             <button class="preset-btn" type="button" onclick="applySliderPreset('daddy')">🖤 Папочка</button>
             <button class="preset-btn" type="button" onclick="applySliderPreset('sweetheart')">🍓 Сладкая булочка</button>
             <button class="preset-btn" type="button" onclick="applySliderPreset('redflag')">🚩 Красный флаг</button>
@@ -726,16 +914,12 @@
             <button class="preset-btn" type="button" onclick="applySliderPreset('reset')" style="border-style: dashed; opacity: 0.85;">↺ В баланс</button>
           </div>
 
-          <!-- 6 биполярных ползунков -->
           <div class="bipolar-list" id="bipolarSliders"></div>
 
-          <!-- Разделитель «Тон подачи» -->
           <div class="tone-divider">Тон подачи</div>
 
-          <!-- Сетка 3×3 карточек тона -->
           <div class="tone-grid" id="toneGrid"></div>
 
-          <!-- Живое превью компилятора -->
           <details class="live-compiler">
             <summary>
               <span>✦ Посмотреть, во что ползунки и тон превратятся в анкете</span>
@@ -754,27 +938,48 @@
           <div class="chip-desc-box" id="mbtiDesc"></div>
         </div>
 
+        <!-- БОЛЬШАЯ СВОРАЧИВАЕМАЯ БАЗА КАЧЕСТВ ХАРАКТЕРА -->
         <div class="field">
           <span class="field-label">
-            Положительные черты
-            <span class="hint-inline">множественный выбор</span>
+            Качества и черты характера
+            <span class="hint-inline">нейтральные формулировки (подходят для любого пола)</span>
           </span>
-          <div class="chip-pool" data-multi="posTraits"></div>
-          <div class="custom-tag-row">
-            <input type="text" placeholder="Добавить черту..." onkeydown="addCustomTag(event, 'posTraits')" />
-            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'posTraits')">+</button>
-          </div>
-        </div>
 
-        <div class="field">
-          <span class="field-label">
-            Отрицательные черты
-            <span class="hint-inline">множественный выбор</span>
-          </span>
-          <div class="chip-pool" data-multi="negTraits"></div>
-          <div class="custom-tag-row">
-            <input type="text" placeholder="Добавить черту..." onkeydown="addCustomTag(event, 'negTraits')" />
-            <button class="btn-ghost" type="button" onclick="addCustomTagBtn(this, 'negTraits')">+</button>
+          <div class="traits-explorer">
+            <!-- Выбранные сейчас качества -->
+            <div class="traits-selected-bar">
+              <div class="traits-selected-head">
+                <span id="traitsCounterText">Выбрано: 0 (оптимально для памяти бота: 4–8 качеств)</span>
+                <button class="btn-ghost btn-sm" id="clearTraitsBtn" type="button" onclick="clearAllTraits()" style="display:none;">Очистить черты</button>
+              </div>
+              <div class="traits-selected-tags" id="selectedTraitsBar"></div>
+            </div>
+
+            <!-- Вкладки Позитивные / Негативные + Поиск -->
+            <div class="traits-toolbar">
+              <div class="traits-tabs">
+                <button class="trait-tab-btn active-pos" id="tabPosBtn" type="button" onclick="switchTraitTab('pos')">
+                  🌈 Позитивные <span class="tab-count-pill" id="posTabCount">0</span>
+                </button>
+                <button class="trait-tab-btn" id="tabNegBtn" type="button" onclick="switchTraitTab('neg')">
+                  ⚠️ Негативные <span class="tab-count-pill" id="negTabCount">0</span>
+                </button>
+              </div>
+
+              <div class="traits-search-wrap">
+                <input type="text" id="traitSearchInp" placeholder="🔍 Найти качество..." oninput="onTraitSearch(this.value)" />
+                <button class="btn-ghost btn-sm" type="button" onclick="toggleAllTraitCats()" id="toggleCatsBtn">Развернуть все</button>
+              </div>
+            </div>
+
+            <!-- Сворачиваемые категории -->
+            <div class="trait-categories" id="traitCategoriesWrap"></div>
+
+            <!-- Добавление своего качества в активную вкладку -->
+            <div class="custom-tag-row" style="margin-top: 12px;">
+              <input type="text" id="customTraitInp" placeholder="Добавить своё позитивное качество..." onkeydown="addCustomTraitKey(event)" />
+              <button class="btn-ghost" type="button" onclick="addCustomTraitFromInput()">+</button>
+            </div>
           </div>
         </div>
 
@@ -907,7 +1112,6 @@
 
         <div class="section-divider">✦ Биография и живые детали</div>
 
-        <!-- Мини-виджет «Случайная изюминка» -->
         <div class="quirk-widget">
           <div class="quirk-top">
             <span class="quirk-label">🎲 Шкатулка деталей — случайный штрих к образу</span>
@@ -993,8 +1197,7 @@
     }
 
     // ============================================================
-    // КОНФИГ БИПОЛЯРНЫХ ПОЛЗУНКОВ И КАРТОЧЕК ТОНА (Noxie-архитектура)
-    // Пороги: 0–15 strongLeft | 16–39 softLeft | 40–60 neutral | 61–84 softRight | 85–100 strongRight
+    // БИПОЛЯРНЫЕ ПОЛЗУНКИ И КАРТОЧКИ ТОНА (Noxie-архитектура)
     // ============================================================
     const BIPOLAR_SLIDERS = [
       {
@@ -1085,142 +1288,251 @@
 
     const TONE_PRESETS = [
       {
-        id: "cinema",
-        icon: "🎬",
-        title: "Кино",
-        subtitle: "Кадр, пауза, образ",
+        id: "cinema", icon: "🎬", title: "Кино", subtitle: "Кадр, пауза, образ",
         prompt: "Кинематографичная подача: акцент на языке тела, свете, деталях окружения и многозначительных паузах вместо длинных внутренних монологов."
       },
       {
-        id: "flirt",
-        icon: "😏",
-        title: "Флирт",
-        subtitle: "Намёки, недосказанность",
+        id: "flirt", icon: "😏", title: "Флирт", subtitle: "Намёки, недосказанность",
         prompt: "Флирт и полутона: зрительный контакт, сокращение дистанции, подтекст в репликах и тягучее романтическое напряжение."
       },
       {
-        id: "anime",
-        icon: "🌸",
-        title: "Аниме",
-        subtitle: "Эмоции вслух",
+        id: "anime", icon: "🌸", title: "Аниме", subtitle: "Эмоции вслух",
         prompt: "Выразительная аниме-динамика: яркие эмоциональные реакции, живая мимика, контрастные перепады от смущения к пафосу."
       },
       {
-        id: "realism",
-        icon: "🪞",
-        title: "Реализм",
-        subtitle: "Честно, без прикрас",
+        id: "realism", icon: "🪞", title: "Реализм", subtitle: "Честно, без прикрас",
         prompt: "Приземлённый реализм: естественная живая речь без театральности, правдоподобные реакции и бытовые человеческие детали."
       },
       {
-        id: "melancholy",
-        icon: "🌧️",
-        title: "Меланхолия",
-        subtitle: "Тихая грусть, образы",
+        id: "melancholy", icon: "🌧️", title: "Меланхолия", subtitle: "Тихая грусть, образы",
         prompt: "Меланхоличный тон: приглушённые эмоции, поэтичные детали, задумчивые паузы и оттенок светлой или горькой тоски."
       },
       {
-        id: "playful",
-        icon: "✨",
-        title: "Игривый",
-        subtitle: "Юмор, сюрпризы",
+        id: "playful", icon: "✨", title: "Игривый", subtitle: "Юмор, сюрпризы",
         prompt: "Лёгкий игривый тон: быстрая пикировка в диалоге, живой юмор, азарт и неожиданные выходки."
       },
       {
-        id: "dominant",
-        icon: "🔥",
-        title: "Доминант",
-        subtitle: "Власть, контроль",
+        id: "dominant", icon: "🔥", title: "Доминант", subtitle: "Власть, контроль",
         prompt: "Напряжённая властная подача: контроль дистанции, низкий уверенный тон, давление харизмой и внимание к малейшим реакциям собеседника."
       },
       {
-        id: "warm",
-        icon: "🤍",
-        title: "Тёплый",
-        subtitle: "Тепло и забота",
+        id: "warm", icon: "🤍", title: "Тёплый", subtitle: "Тепло и забота",
         prompt: "Тёплая обволакивающая подача: бережное внимание к состоянию собеседника, мягкий голос, тактильный уют и эмоциональная поддержка."
       },
       {
-        id: "chaos",
-        icon: "⚡",
-        title: "Хаос",
-        subtitle: "Вихрь эмоций",
+        id: "chaos", icon: "⚡", title: "Хаос", subtitle: "Вихрь эмоций",
         prompt: "Непредсказуемый электрический тон: резкие смены темпа, дерзкие импульсивные решения и накал страстей."
       }
     ];
 
-        const ARCHETYPE_PRESETS = {
-      daddy: {
-        sliders: { confidence: 92, playfulness: 36, edge: 38, emotionality: 18, boldness: 82, dominance: 90 },
-        tone: "dominant",
-        label: "Архетип «Папочка» применён 🖤"
-      },
-      sweetheart: {
-        sliders: { confidence: 26, playfulness: 66, edge: 10, emotionality: 72, boldness: 28, dominance: 14 },
-        tone: "warm",
-        label: "Архетип «Сладкая булочка» применён 🍓"
-      },
-      redflag: {
-        sliders: { confidence: 94, playfulness: 78, edge: 92, emotionality: 66, boldness: 94, dominance: 88 },
-        tone: "flirt",
-        label: "Архетип «Красный флаг» применён 🚩"
-      },
-      iceduke: {
-        sliders: { confidence: 88, playfulness: 10, edge: 62, emotionality: 8, boldness: 26, dominance: 78 },
-        tone: "cinema",
-        label: "Архетип «Холодный герцог» применён ❄️"
-      },
-      yandere: {
-        sliders: { confidence: 78, playfulness: 32, edge: 72, emotionality: 94, boldness: 82, dominance: 90 },
-        tone: "chaos",
-        label: "Архетип «Яндере» применён 🔪"
-      },
-      rival: {
-        sliders: { confidence: 86, playfulness: 64, edge: 88, emotionality: 70, boldness: 64, dominance: 74 },
-        tone: "cinema",
-        label: "Архетип «Соперник (Enemies to Lovers)» применён ⚔️"
-      },
-      seducer: {
-        sliders: { confidence: 90, playfulness: 84, edge: 64, emotionality: 46, boldness: 96, dominance: 72 },
-        tone: "flirt",
-        label: "Архетип «Искуситель» применён 💋"
-      },
-      noir: {
-        sliders: { confidence: 76, playfulness: 18, edge: 70, emotionality: 20, boldness: 54, dominance: 64 },
-        tone: "realism",
-        label: "Архетип «Усталый циник» применён 🥃"
-      },
-      shy: {
-        sliders: { confidence: 10, playfulness: 28, edge: 14, emotionality: 68, boldness: 12, dominance: 12 },
-        tone: "melancholy",
-        label: "Архетип «Тихоня» применён 🥺"
-      },
-      tsundere: {
-        sliders: { confidence: 68, playfulness: 38, edge: 84, emotionality: 76, boldness: 24, dominance: 64 },
-        tone: "anime",
-        label: "Архетип «Цундэрэ» применён ⚡"
-      },
-      retriever: {
-        sliders: { confidence: 72, playfulness: 76, edge: 12, emotionality: 74, boldness: 55, dominance: 26 },
-        tone: "warm",
-        label: "Архетип «Золотистый ретривер» применён 🐕"
-      },
-      boss: {
-        sliders: { confidence: 94, playfulness: 26, edge: 80, emotionality: 14, boldness: 78, dominance: 96 },
-        tone: "dominant",
-        label: "Архетип «Властный босс» применён 🔥"
-      },
-      banter: {
-        sliders: { confidence: 76, playfulness: 90, edge: 72, emotionality: 62, boldness: 52, dominance: 50 },
-        tone: "playful",
-        label: "Архетип «Друг с подколами» применён ✨"
-      },
-      reset: {
-        sliders: { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 },
-        tone: "",
-        label: "Ползунки сброшены в нейтральный баланс"
-      }
+    const ARCHETYPE_PRESETS = {
+      daddy:      { sliders: { confidence: 92, playfulness: 36, edge: 38, emotionality: 18, boldness: 82, dominance: 90 }, tone: "dominant",   label: "Архетип «Папочка» применён 🖤" },
+      sweetheart: { sliders: { confidence: 26, playfulness: 66, edge: 10, emotionality: 72, boldness: 28, dominance: 14 }, tone: "warm",       label: "Архетип «Сладкая булочка» применён 🍓" },
+      redflag:    { sliders: { confidence: 94, playfulness: 78, edge: 92, emotionality: 66, boldness: 94, dominance: 88 }, tone: "flirt",      label: "Архетип «Красный флаг» применён 🚩" },
+      iceduke:    { sliders: { confidence: 88, playfulness: 10, edge: 62, emotionality: 8,  boldness: 26, dominance: 78 }, tone: "cinema",     label: "Архетип «Холодный герцог» применён ❄️" },
+      yandere:    { sliders: { confidence: 78, playfulness: 32, edge: 72, emotionality: 94, boldness: 82, dominance: 90 }, tone: "chaos",      label: "Архетип «Яндере» применён 🔪" },
+      rival:      { sliders: { confidence: 86, playfulness: 64, edge: 88, emotionality: 70, boldness: 64, dominance: 74 }, tone: "cinema",     label: "Архетип «Соперник (Enemies to Lovers)» применён ⚔️" },
+      seducer:    { sliders: { confidence: 90, playfulness: 84, edge: 64, emotionality: 46, boldness: 96, dominance: 72 }, tone: "flirt",      label: "Архетип «Искуситель» применён 💋" },
+      noir:       { sliders: { confidence: 76, playfulness: 18, edge: 70, emotionality: 20, boldness: 54, dominance: 64 }, tone: "realism",    label: "Архетип «Усталый циник» применён 🥃" },
+      shy:        { sliders: { confidence: 10, playfulness: 28, edge: 14, emotionality: 68, boldness: 12, dominance: 12 }, tone: "melancholy", label: "Архетип «Тихоня» применён 🥺" },
+      tsundere:   { sliders: { confidence: 68, playfulness: 38, edge: 84, emotionality: 76, boldness: 24, dominance: 64 }, tone: "anime",      label: "Архетип «Цундэрэ» применён ⚡" },
+      retriever:  { sliders: { confidence: 72, playfulness: 76, edge: 12, emotionality: 74, boldness: 55, dominance: 26 }, tone: "warm",       label: "Архетип «Золотистый ретривер» применён 🐕" },
+      boss:       { sliders: { confidence: 94, playfulness: 26, edge: 80, emotionality: 14, boldness: 78, dominance: 96 }, tone: "dominant",   label: "Архетип «Властный босс» применён 🔥" },
+      banter:     { sliders: { confidence: 76, playfulness: 90, edge: 72, emotionality: 62, boldness: 52, dominance: 50 }, tone: "playful",    label: "Архетип «Друг с подколами» применён ✨" },
+      reset:      { sliders: { confidence: 50, playfulness: 50, edge: 50, emotionality: 50, boldness: 50, dominance: 50 }, tone: "",           label: "Ползунки сброшены в нейтральный баланс" }
     };
+
+    // ============================================================
+    // КАТЕГОРИЗИРОВАННАЯ БАЗА КАЧЕСТВ (ВАРИАНТ А — НЕЙТРАЛЬНЫЕ СУЩЕСТВИТЕЛЬНЫЕ)
+    // ============================================================
+    const POS_TRAIT_GROUPS = [
+      {
+        id: "pos_emo",
+        title: "💖 Эмоциональная теплота и эмпатия",
+        items: [
+          "Принятие других", "Ласковость", "Заботливость", "Сострадание", "Эмпатия",
+          "Жизнелюбие", "Любвеобильность", "Чуткость", "Добросердечие", "Искренность",
+          "Бескорыстие", "Душевная теплота"
+        ]
+      },
+      {
+        id: "pos_intel",
+        title: "🧠 Интеллект и эрудиция",
+        items: [
+          "Аналитический ум", "Красноречие", "Острота ума", "Любознательность",
+          "Образованность", "Богатое воображение", "Изобретательность", "Пытливость",
+          "Эрудиция", "Логичность", "Наблюдательность", "Склонность к рефлексии",
+          "Академичность", "Вдумчивость", "Начитанность", "Остроумие"
+        ]
+      },
+      {
+        id: "pos_social",
+        title: "🤝 Общительность и обаяние",
+        items: [
+          "Дружелюбие", "Приветливость", "Открытость в общении", "Обаяние",
+          "Коммуникабельность", "Внимательность к людям", "Умение сотрудничать",
+          "Милосердие", "Гостеприимство", "Чувство юмора", "Дипломатичность",
+          "Общительность", "Умение поддержать", "Отзывчивость"
+        ]
+      },
+      {
+        id: "pos_ethics",
+        title: "⚖️ Честь и принципы",
+        items: [
+          "Этичность", "Справедливость", "Верность", "Подлинность", "Честность",
+          "Благородство", "Принципиальность", "Уважение к другим", "Ответственность",
+          "Праведность", "Правдивость", "Беспристрастность"
+        ]
+      },
+      {
+        id: "pos_energy",
+        title: "⚡ Энергия и авантюризм",
+        items: [
+          "Активность", "Авантюризм", "Амбициозность", "Смелость", "Динамичность",
+          "Целеустремлённость", "Энергичность", "Энтузиазм", "Экспрессивность",
+          "Бесстрашие", "Жизнерадостность", "Яркость натуры", "Любовь к веселью"
+        ]
+      },
+      {
+        id: "pos_grit",
+        title: "🛡️ Стойкость и сила духа",
+        items: [
+          "Храбрость", "Мужество", "Решительность", "Твёрдость характера",
+          "Трудолюбие", "Настойчивость", "Непоколебимость", "Сила воли",
+          "Упорство", "Выдержка"
+        ]
+      },
+      {
+        id: "pos_lead",
+        title: "👑 Лидерство и мастерство",
+        items: [
+          "Уверенность в себе", "Влиятельность", "Лидерские качества", "Мотивированность",
+          "Прогрессивность", "Стратегическое мышление", "Компетентность",
+          "Методичность", "Организованность", "Продуктивность", "Профессионализм"
+        ]
+      },
+      {
+        id: "pos_creative",
+        title: "🎨 Творчество и выразительность",
+        items: [
+          "Искусность", "Креативность", "Творческое начало", "Выразительность",
+          "Образность мышления", "Игривость", "Незаурядность", "Чувство стиля"
+        ]
+      },
+      {
+        id: "pos_reliable",
+        title: "🔒 Надёжность и дисциплина",
+        items: [
+          "Надёжность", "Самодисциплина", "Преданность делу", "Пунктуальность",
+          "Стабильность", "Верность слову"
+        ]
+      },
+      {
+        id: "pos_harmony",
+        title: "🌿 Гармония, скромность и широта взглядов",
+        items: [
+          "Непринуждённость", "Добродушие", "Приземлённость", "Скромность",
+          "Идеализм", "Умение вдохновлять", "Оптимизм", "Терпеливость",
+          "Миролюбие", "Духовность", "Спокойствие", "Понимание",
+          "Адаптивность", "Широта взглядов", "Гибкость ума", "Стремление к росту",
+          "Толерантность", "Внутренний баланс"
+        ]
+      }
+    ];
+
+    const NEG_TRAIT_GROUPS = [
+      {
+        id: "neg_unstable",
+        title: "🌀 Тревожность и нестабильность",
+        items: [
+          "Взволнованность", "Тревожность", "Драматизм", "Повышенная возбудимость",
+          "Неистовость", "Пугливость", "Истеричность", "Нервозность",
+          "Эмоциональная неустойчивость", "Меланхоличность", "Капризность",
+          "Сверхчувствительность", "Паранойя", "Внутреннее напряжение",
+          "Ранимость", "Мнительность"
+        ]
+      },
+      {
+        id: "neg_ego",
+        title: "👑 Высокомерие и эгоцентризм",
+        items: [
+          "Высокомерие", "Хвастовство", "Тщеславие", "Надменность", "Всезнайство",
+          "Нарциссизм", "Покровительственный тон", "Претенциозность", "Самодовольство",
+          "Эгоцентризм", "Гедонизм", "Эгоизм", "Склонность к саморазрушению", "Поверхностность"
+        ]
+      },
+      {
+        id: "neg_deceit",
+        title: "🕳️ Нечестность и коварство",
+        items: [
+          "Коварство", "Лживость", "Неискренность", "Двуличие", "Изворотливость",
+          "Подлость", "Ненадёжность", "Фальшивость", "Беспринципность"
+        ]
+      },
+      {
+        id: "neg_aggro",
+        title: "👊 Жестокость, агрессия и контроль",
+        items: [
+          "Агрессивность", "Отстранённость", "Асоциальность", "Воинственность",
+          "Жестокость", "Язвительность", "Склонность к криминалу", "Разрушительность",
+          "Враждебность", "Ревность", "Злонамеренность", "Склонность к манипуляциям",
+          "Безжалостность", "Садизм", "Властность", "Деспотичность",
+          "Мстительность", "Пассивная агрессия", "Жёсткость"
+        ]
+      },
+      {
+        id: "neg_rude",
+        title: "🚫 Грубость и чёрствость",
+        items: [
+          "Резкость", "Беспощадная прямолинейность", "Чёрствость", "Пренебрежительность",
+          "Неуважение к другим", "Бесчувственность", "Грубость", "Бестактность",
+          "Равнодушие", "Недружелюбие", "Раздражительность", "Неблагодарность", "Злобность"
+        ]
+      },
+      {
+        id: "neg_dogma",
+        title: "🔨 Фанатизм и узколобость",
+        items: [
+          "Фанатизм", "Догматичность", "Нетерпимость", "Склонность осуждать",
+          "Узколобость", "Ксенофобия", "Аморальность", "Слепое рвение"
+        ]
+      },
+      {
+        id: "neg_gloom",
+        title: "☁️ Цинизм, мрачность и неуверенность",
+        items: [
+          "Озлобленность", "Цинизм", "Пессимизм", "Обидчивость", "Угрюмость",
+          "Мрачность", "Завистливость", "Склонность к жалобам",
+          "Трусость", "Неуверенность в себе", "Робость", "Слабохарактерность"
+        ]
+      },
+      {
+        id: "neg_impulse",
+        title: "⚡ Импульсивность и упрямство",
+        items: [
+          "Компульсивность", "Нетерпеливость", "Порывистость", "Импульсивность",
+          "Безрассудство", "Несдержанность", "Упрямство", "Непостоянство",
+          "Непоследовательность", "Непредсказуемость"
+        ]
+      },
+      {
+        id: "neg_sloth",
+        title: "😴 Апатия, лень и хаос",
+        items: [
+          "Апатия", "Лень", "Безответственность", "Прокрастинация",
+          "Недисциплинированность", "Дезорганизованность", "Рассеянность", "Безынициативность"
+        ]
+      },
+      {
+        id: "neg_quirk",
+        title: "🎈 Инфантильность и чудачества",
+        items: [
+          "Легкомыслие", "Незрелость", "Инфантильность", "Нелепость", "Невежество",
+          "Неуклюжесть", "Жадность", "Мелочность", "Озорство",
+          "Странность", "Эксцентричность", "Чудаковатость", "Недостаток воображения"
+        ]
+      }
+    ];
 
     // Мини-база живых деталей для виджета «Шкатулка деталей»
     const QUIRKS = [
@@ -1261,7 +1573,7 @@
       showToast(fieldKey === 'bio' ? 'Деталь добавлена в БИО ✦' : 'Деталь добавлена в Тайну ✦');
     }
 
-    // Справочники для плашек
+    // Справочники для остальных плашек
     const OPTIONS = {
       gender: ["Мужской", "Женский", "Небинарный"],
       culture: [
@@ -1365,16 +1677,8 @@
         { label: "ESTP (Делец)", desc: "Дерзкий, импульсивный, любит риск и адреналин." },
         { label: "ESFP (Артист)", desc: "Жизнерадостный, спонтанный, душа компании." }
       ],
-      posTraits: [
-        "Верный", "Смелый", "Заботливый", "Остроумный", "Хладнокровный", "Честный",
-        "Проницательный", "Щедрый", "Трудолюбивый", "Терпеливый", "Харизматичный",
-        "Защитник", "Спокойный", "Изобретательный", "Благородный", "Чувственный"
-      ],
-      negTraits: [
-        "Циничный", "Упрямый", "Вспыльчивый", "Закрытый", "Саркастичный", "Высокомерный",
-        "Ревнивый", "Мстительный", "Тревожный", "Импульсивный", "Манипулятивный",
-        "Эгоистичный", "Подозрительный", "Жестокий", "Безответственный", "Склонный к саморазрушению"
-      ],
+      posTraits: POS_TRAIT_GROUPS.flatMap(g => g.items),
+      negTraits: NEG_TRAIT_GROUPS.flatMap(g => g.items),
       mentalHealth: [
         "Стабильное", "Хроническая усталость / Выгорание", "Тревожность", "Бессонница",
         "ПТСР / Травмы прошлого", "Депрессивные эпизоды", "Паранойя", "Эмоциональное онемение",
@@ -1423,7 +1727,11 @@
 
     let currentStep = 0;
 
-    // Загрузка черновика из localStorage (включая имя из /names/)
+    // Состояние навигатора качеств
+    let activeTraitTab = 'pos'; // 'pos' | 'neg'
+    let traitSearchQuery = '';
+    const openTraitCats = new Set(['pos_emo', 'neg_unstable']); // первые гармошки приоткрыты для наглядности
+
     function loadDraft() {
       try {
         const saved = JSON.parse(localStorage.getItem('jaikit_draft') || '{}');
@@ -1431,7 +1739,9 @@
           charData = {
             ...charData,
             ...saved,
-            sliders: { ...defaultSliders(), ...(saved.sliders || {}) }
+            sliders: { ...defaultSliders(), ...(saved.sliders || {}) },
+            posTraits: Array.isArray(saved.posTraits) ? saved.posTraits : [],
+            negTraits: Array.isArray(saved.negTraits) ? saved.negTraits : []
           };
         }
       } catch (e) {}
@@ -1441,6 +1751,211 @@
       try {
         localStorage.setItem('jaikit_draft', JSON.stringify(charData));
       } catch (e) {}
+    }
+
+    // ============================================================
+    // НАВИГАТОР СВОРАЧИВАЕМЫХ КАЧЕСТВ ХАРАКТЕРА
+    // ============================================================
+    function switchTraitTab(tab) {
+      activeTraitTab = tab;
+      document.getElementById('tabPosBtn').className = 'trait-tab-btn' + (tab === 'pos' ? ' active-pos' : '');
+      document.getElementById('tabNegBtn').className = 'trait-tab-btn' + (tab === 'neg' ? ' active-neg' : '');
+      const inp = document.getElementById('customTraitInp');
+      if (inp) {
+        inp.placeholder = tab === 'pos'
+          ? 'Добавить своё позитивное качество...'
+          : 'Добавить своё негативное качество...';
+      }
+      renderTraitsExplorer();
+    }
+
+    function onTraitSearch(val) {
+      traitSearchQuery = val.trim().toLowerCase();
+      renderTraitsExplorer();
+    }
+
+    function toggleTraitItem(dataKey, label) {
+      if (!Array.isArray(charData[dataKey])) charData[dataKey] = [];
+      const idx = charData[dataKey].indexOf(label);
+      if (idx >= 0) {
+        charData[dataKey].splice(idx, 1);
+      } else {
+        charData[dataKey].push(label);
+      }
+      saveDraft();
+      renderTraitsExplorer();
+    }
+
+    function clearAllTraits() {
+      charData.posTraits = [];
+      charData.negTraits = [];
+      saveDraft();
+      renderTraitsExplorer();
+    }
+
+    function addCustomTraitFromInput() {
+      const inp = document.getElementById('customTraitInp');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      const key = activeTraitTab === 'pos' ? 'posTraits' : 'negTraits';
+      if (!Array.isArray(charData[key])) charData[key] = [];
+      if (!charData[key].includes(val)) {
+        charData[key].push(val);
+        openTraitCats.add(activeTraitTab + '_custom');
+        saveDraft();
+        renderTraitsExplorer();
+      }
+      inp.value = '';
+    }
+
+    function addCustomTraitKey(e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      addCustomTraitFromInput();
+    }
+
+    function toggleAllTraitCats() {
+      const groups = activeTraitTab === 'pos' ? POS_TRAIT_GROUPS : NEG_TRAIT_GROUPS;
+      const allOpen = groups.every(g => openTraitCats.has(g.id));
+      groups.forEach(g => {
+        if (allOpen) openTraitCats.delete(g.id);
+        else openTraitCats.add(g.id);
+      });
+      renderTraitsExplorer();
+    }
+
+    function renderTraitsExplorer() {
+      const posArr = Array.isArray(charData.posTraits) ? charData.posTraits : [];
+      const negArr = Array.isArray(charData.negTraits) ? charData.negTraits : [];
+      const totalSelected = posArr.length + negArr.length;
+
+      // Верхняя панель выбранных тегов
+      const counterEl = document.getElementById('traitsCounterText');
+      const clearBtn = document.getElementById('clearTraitsBtn');
+      const barEl = document.getElementById('selectedTraitsBar');
+
+      if (counterEl) {
+        counterEl.textContent = totalSelected
+          ? `Выбрано качеств: ${totalSelected} (позитивных: ${posArr.length}, негативных: ${negArr.length})`
+          : 'Пока ничего не выбрано (оптимально для памяти бота: 4–8 качеств)';
+      }
+      if (clearBtn) clearBtn.style.display = totalSelected ? 'inline-flex' : 'none';
+
+      if (barEl) {
+        barEl.innerHTML = '';
+        posArr.forEach(t => {
+          const tag = document.createElement('button');
+          tag.type = 'button';
+          tag.className = 'picked-tag pos';
+          tag.title = 'Убрать качество';
+          tag.innerHTML = `<span>+ ${t}</span><span class="x">×</span>`;
+          tag.onclick = () => toggleTraitItem('posTraits', t);
+          barEl.appendChild(tag);
+        });
+        negArr.forEach(t => {
+          const tag = document.createElement('button');
+          tag.type = 'button';
+          tag.className = 'picked-tag neg';
+          tag.title = 'Убрать качество';
+          tag.innerHTML = `<span>− ${t}</span><span class="x">×</span>`;
+          tag.onclick = () => toggleTraitItem('negTraits', t);
+          barEl.appendChild(tag);
+        });
+      }
+
+      // Счётчики на вкладках (если идёт поиск — показываем число найденных, иначе — число выбранных)
+      const q = traitSearchQuery;
+      if (q) {
+        const posMatches = OPTIONS.posTraits.filter(i => i.toLowerCase().includes(q)).length;
+        const negMatches = OPTIONS.negTraits.filter(i => i.toLowerCase().includes(q)).length;
+        document.getElementById('posTabCount').textContent = `найдено: ${posMatches}`;
+        document.getElementById('negTabCount').textContent = `найдено: ${negMatches}`;
+      } else {
+        document.getElementById('posTabCount').textContent = posArr.length;
+        document.getElementById('negTabCount').textContent = negArr.length;
+      }
+
+      // Отрисовка сворачиваемых категорий активной вкладки
+      const wrap = document.getElementById('traitCategoriesWrap');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      const isPos = activeTraitTab === 'pos';
+      const dataKey = isPos ? 'posTraits' : 'negTraits';
+      const selectedSet = new Set(isPos ? posArr : negArr);
+      const baseGroups = isPos ? POS_TRAIT_GROUPS : NEG_TRAIT_GROUPS;
+      const allBaseSet = new Set(isPos ? OPTIONS.posTraits : OPTIONS.negTraits);
+
+      // Пользовательские качества, которых нет в базовом словаре
+      const customItems = (isPos ? posArr : negArr).filter(x => !allBaseSet.has(x));
+      const groupsToRender = customItems.length
+        ? [{ id: activeTraitTab + '_custom', title: '✦ Добавленные вручную', items: customItems }, ...baseGroups]
+        : baseGroups;
+
+      const allCurrentlyOpen = baseGroups.every(g => openTraitCats.has(g.id));
+      const toggleBtn = document.getElementById('toggleCatsBtn');
+      if (toggleBtn) toggleBtn.textContent = allCurrentlyOpen ? 'Свернуть все' : 'Развернуть все';
+
+      let renderedCount = 0;
+
+      groupsToRender.forEach(grp => {
+        const visibleItems = q
+          ? grp.items.filter(item => item.toLowerCase().includes(q))
+          : grp.items;
+
+        if (!visibleItems.length) return;
+        renderedCount++;
+
+        const pickedInGroup = grp.items.filter(item => selectedSet.has(item)).length;
+
+        const details = document.createElement('details');
+        details.className = 'trait-cat';
+        details.open = q ? true : openTraitCats.has(grp.id);
+
+        details.addEventListener('toggle', () => {
+          if (q) return; // не перезаписываем ручное состояние во время поиска
+          if (details.open) openTraitCats.add(grp.id);
+          else openTraitCats.delete(grp.id);
+        });
+
+        const summary = document.createElement('summary');
+        summary.innerHTML = `
+          <span>${grp.title}</span>
+          <span class="cat-meta">
+            ${pickedInGroup ? `<span class="cat-picked-badge">выбрано: ${pickedInGroup}</span>` : ''}
+            <span class="cat-total">${visibleItems.length}</span>
+            <span class="cat-chevron">▾</span>
+          </span>
+        `;
+
+        const body = document.createElement('div');
+        body.className = 'trait-cat-body';
+
+        const pool = document.createElement('div');
+        pool.className = 'chip-pool';
+
+        visibleItems.forEach(label => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip' + (selectedSet.has(label) ? ' selected' : '');
+          chip.textContent = label;
+          chip.onclick = () => toggleTraitItem(dataKey, label);
+          pool.appendChild(chip);
+        });
+
+        body.appendChild(pool);
+        details.appendChild(summary);
+        details.appendChild(body);
+        wrap.appendChild(details);
+      });
+
+      if (!renderedCount) {
+        const empty = document.createElement('div');
+        empty.className = 'traits-empty-search';
+        empty.textContent = 'В этой вкладке ничего не нашлось — попробуйте переключить вкладку «Позитивные / Негативные» или добавьте качество вручную ниже ✦';
+        wrap.appendChild(empty);
+      }
     }
 
     // ============================================================
@@ -1548,7 +2063,6 @@
       showToast(p.label);
     }
 
-    // Компилятор ползунков по 5 порогам (0–15, 16–39, 40–60, 61–84, 85–100)
     function compileSlidersPrompt() {
       const s = charData.sliders || defaultSliders();
       const instructions = [];
@@ -1607,7 +2121,7 @@
       });
     }
 
-    // Отрисовка всех пулов плашек
+    // Отрисовка остальных пулов плашек
     function renderAllPools() {
       document.querySelectorAll('[data-single]').forEach(pool => {
         const key = pool.dataset.single;
@@ -1771,7 +2285,6 @@
     }
 
     // Сборка чистой компактной анкеты + промпта внешности
-    // Приоритет: ползунки ложатся в [Ядро характера], а карточка тона — ниже в [Стиль подачи]
     function buildExports() {
       const join = arr => (Array.isArray(arr) && arr.length) ? arr.join(', ') : '';
       const cultureCombined = [charData.culture, charData.cultureText].filter(Boolean).join(', ');
@@ -1808,8 +2321,8 @@
         ],
         [
           charData.mbti && `Тип личности: ${charData.mbti}`,
-          join(charData.posTraits) && `Положительные черты: ${join(charData.posTraits)}`,
-          join(charData.negTraits) && `Отрицательные черты: ${join(charData.negTraits)}`,
+          join(charData.posTraits) && `Положительные качества: ${join(charData.posTraits)}`,
+          join(charData.negTraits) && `Отрицательные качества: ${join(charData.negTraits)}`,
           slidersBehavior && `Поведенческий профиль: ${slidersBehavior}`,
           join(charData.mentalHealth) && `Психическое состояние: ${join(charData.mentalHealth)}`,
           charData.shortGoals && `Краткосрочные цели: ${charData.shortGoals}`,
@@ -1861,7 +2374,6 @@
         }
       }
 
-      // Отдельный промпт внешности (+ мимика/осанка из крайних положений ползунков)
       const faceInline = faceFullDesc.replace(/\.$/, '');
       const bodyInline = resolveMultiDescInline('bodyType', charData.bodyType);
       const demeanorHint = compileSliderVisualHints();
@@ -1887,7 +2399,7 @@
         : 'Укажите параметры внешности на Шаге 2, чтобы собрать описание образа ✦';
     }
 
-    // Генератор случайного персонажа (теперь крутит ещё и ползунки + тон!)
+    // Генератор случайного персонажа
     function randomizeAll() {
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
       const pickLabel = arr => {
@@ -1922,7 +2434,6 @@
       charData.marks = pickMany(OPTIONS.marks.slice(0, 8), 2);
       charData.clothingStyle = pickMany(OPTIONS.clothingStyle, 2);
 
-      // Контрастные случайные ползунки (часть оставляем в балансе, 3–4 уводим в полюса)
       const randPole = () => pick([12, 26, 50, 50, 74, 90]);
       charData.sliders = {
         confidence: randPole(),
@@ -1946,6 +2457,7 @@
       saveDraft();
       syncInputsFromData();
       renderAllPools();
+      renderTraitsExplorer();
       renderBipolarSliders();
       renderToneGrid();
       goToStep(5);
@@ -1989,6 +2501,7 @@
       document.querySelectorAll('.chip-desc-box').forEach(b => b.classList.remove('visible'));
       syncInputsFromData();
       renderAllPools();
+      renderTraitsExplorer();
       renderBipolarSliders();
       renderToneGrid();
       goToStep(0);
@@ -2036,6 +2549,7 @@
     loadDraft();
     syncInputsFromData();
     renderAllPools();
+    renderTraitsExplorer();
     renderBipolarSliders();
     renderToneGrid();
 
