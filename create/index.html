@@ -2393,8 +2393,561 @@
       if (!grid) return;
       grid.innerHTML = '';
 
-      TONE_PRESETS.forEach(t => {
+            TONE_PRESETS.forEach(t => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tone-card' + (charData.tone === t.id ? ' active' : '');
-        btn
+        btn.innerHTML = `
+          <span class="tone-icon">${t.icon}</span>
+          <span class="tone-title">${t.title}</span>
+          <span class="tone-sub">${t.subtitle}</span>
+        `;
+        btn.onclick = () => {
+          charData.tone = (charData.tone === t.id) ? '' : t.id;
+          renderToneGrid();
+          updateLiveCompilerPreview();
+          saveDraft();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function applySliderPreset(presetKey) {
+      const p = ARCHETYPE_PRESETS[presetKey];
+      if (!p) return;
+      charData.sliders = { ...defaultSliders(), ...p.sliders };
+      charData.tone = p.tone;
+      renderBipolarSliders();
+      renderToneGrid();
+      saveDraft();
+      showToast(p.label);
+    }
+
+    function compileSlidersPrompt() {
+      const s = charData.sliders || defaultSliders();
+      const instructions = [];
+
+      BIPOLAR_SLIDERS.forEach(cfg => {
+        const val = Number(s[cfg.id] ?? 50);
+        if (val <= 15) instructions.push(cfg.prompts.strongLeft);
+        else if (val <= 39) instructions.push(cfg.prompts.softLeft);
+        else if (val >= 85) instructions.push(cfg.prompts.strongRight);
+        else if (val >= 61) instructions.push(cfg.prompts.softRight);
+      });
+
+      return instructions.filter(Boolean).join(' ');
+    }
+
+    function compileTonePrompt() {
+      if (!charData.tone) return '';
+      const found = TONE_PRESETS.find(t => t.id === charData.tone);
+      return found ? `${found.title} — ${found.prompt}` : '';
+    }
+
+    function compileSliderVisualHints() {
+      const s = charData.sliders || defaultSliders();
+      const hints = [];
+      BIPOLAR_SLIDERS.forEach(cfg => {
+        if (!cfg.visualHint) return;
+        const val = Number(s[cfg.id] ?? 50);
+        if (val <= 22 && cfg.visualHint.left) hints.push(cfg.visualHint.left);
+        else if (val >= 78 && cfg.visualHint.right) hints.push(cfg.visualHint.right);
+      });
+      return hints.join(', ');
+    }
+
+    function updateLiveCompilerPreview() {
+      const box = document.getElementById('liveCompilerOut');
+      if (!box) return;
+      const core = compileSlidersPrompt();
+      const tone = compileTonePrompt();
+      const lines = [];
+      if (core) lines.push(`Поведенческий профиль: ${core}`);
+      if (tone) lines.push(`Тон подачи: ${tone}`);
+      box.textContent = lines.length
+        ? lines.join('\n\n')
+        : 'Все ползунки сейчас в нейтральном балансе (40–60%), тон не выбран — лишние строки в анкету добавляться не будут ✦';
+    }
+
+    // Инициализация текстовых полей
+    function syncInputsFromData() {
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.dataset.bind;
+        el.value = charData[key] || '';
+        el.oninput = () => {
+          charData[key] = el.value;
+          saveDraft();
+        };
+      });
+    }
+
+    // Отрисовка остальных пулов плашек
+    function renderAllPools() {
+      document.querySelectorAll('[data-single]').forEach(pool => {
+        const key = pool.dataset.single;
+        const descId = pool.dataset.descTarget;
+        pool.innerHTML = '';
+
+        (OPTIONS[key] || []).forEach(item => {
+          const label = typeof item === 'string' ? item : item.label;
+          const desc = typeof item === 'object' ? item.desc : '';
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip' + (charData[key] === label ? ' selected' : '');
+          chip.textContent = label;
+          chip.onclick = () => {
+            charData[key] = (charData[key] === label) ? '' : label;
+            if (descId) {
+              const box = document.getElementById(descId);
+              if (box) {
+                if (charData[key] && desc) {
+                  box.textContent = desc;
+                  box.classList.add('visible');
+                } else {
+                  box.classList.remove('visible');
+                }
+              }
+            }
+            renderAllPools();
+            saveDraft();
+          };
+          pool.appendChild(chip);
+
+          if (charData[key] === label && descId && desc) {
+            const box = document.getElementById(descId);
+            if (box) {
+              box.textContent = desc;
+              box.classList.add('visible');
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-multi]').forEach(pool => {
+        const key = pool.dataset.multi;
+        const descId = pool.dataset.descTarget;
+        const selectedArr = Array.isArray(charData[key]) ? charData[key] : [];
+        pool.innerHTML = '';
+
+        const baseLabels = (OPTIONS[key] || []).map(i => typeof i === 'string' ? i : i.label);
+        const customOnly = selectedArr.filter(val => !baseLabels.includes(val));
+        const allItems = [...(OPTIONS[key] || []), ...customOnly];
+
+        allItems.forEach(item => {
+          const label = typeof item === 'string' ? item : item.label;
+          const desc = typeof item === 'object' ? item.desc : '';
+          const isSel = selectedArr.includes(label);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip' + (isSel ? ' selected' : '');
+          chip.textContent = label;
+          chip.onclick = () => {
+            if (isSel) {
+              charData[key] = selectedArr.filter(v => v !== label);
+            } else {
+              charData[key] = [...selectedArr, label];
+            }
+            if (descId && desc) {
+              const box = document.getElementById(descId);
+              if (box) {
+                if (!isSel) {
+                  box.textContent = `${label}: ${desc}`;
+                  box.classList.add('visible');
+                } else {
+                  box.classList.remove('visible');
+                }
+              }
+            }
+            renderAllPools();
+            saveDraft();
+          };
+          pool.appendChild(chip);
+        });
+      });
+    }
+
+    // Добавление своего тега по Enter или кнопке "+"
+    function pushCustomTag(inputEl, key) {
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) return;
+      if (!Array.isArray(charData[key])) charData[key] = [];
+      if (!charData[key].includes(val)) {
+        charData[key].push(val);
+        saveDraft();
+        renderAllPools();
+      }
+      inputEl.value = '';
+    }
+
+    function addCustomTag(event, key) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      pushCustomTag(event.target, key);
+    }
+
+    function addCustomTagBtn(btnEl, key) {
+      const inputEl = btnEl.parentElement.querySelector('input');
+      pushCustomTag(inputEl, key);
+    }
+
+    // Переключение шагов
+    function goToStep(stepIdx) {
+      currentStep = Math.max(0, Math.min(5, stepIdx));
+      document.querySelectorAll('.step-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === currentStep);
+      });
+      document.querySelectorAll('.step-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === currentStep);
+      });
+      document.getElementById('stepIndicator').textContent = `Шаг ${currentStep + 1} из 6`;
+      document.getElementById('prevBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').style.display = currentStep === 5 ? 'none' : 'inline-flex';
+
+      if (currentStep === 5) buildExports();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      goToStep(currentStep + delta);
+    }
+
+    document.getElementById('stepsBar').addEventListener('click', (e) => {
+      const tab = e.target.closest('.step-tab');
+      if (tab) goToStep(Number(tab.dataset.step));
+    });
+
+    // Подтягивание ОПИСАНИЙ вместо названий плашек (для типа лица и телосложения)
+    function resolveSingleDesc(optKey, val) {
+      if (!val) return '';
+      const found = (OPTIONS[optKey] || []).find(i => (typeof i === 'object' ? i.label : i) === val);
+      return (found && typeof found === 'object' && found.desc) ? found.desc : val;
+    }
+
+    function resolveMultiDesc(optKey, arr) {
+      if (!Array.isArray(arr) || !arr.length) return '';
+      const list = OPTIONS[optKey] || [];
+      return arr.map(val => {
+        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
+        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
+        return /[.!?]$/.test(text) ? text : text + '.';
+      }).join(' ');
+    }
+
+    function resolveMultiDescInline(optKey, arr) {
+      if (!Array.isArray(arr) || !arr.length) return '';
+      const list = OPTIONS[optKey] || [];
+      return arr.map(val => {
+        const found = list.find(i => (typeof i === 'object' ? i.label : i) === val);
+        const text = (found && typeof found === 'object' && found.desc) ? found.desc : val;
+        return text.replace(/\.$/, '');
+      }).join('; ');
+    }
+
+    // Сборка строки профессии (сфера + специализация с пояснением + ручное уточнение)
+    function compileOccupationLine() {
+      const parts = [];
+      const cat = charData.jobCategory || '';
+      const title = charData.jobTitle || '';
+      const custom = (charData.occupation || '').trim();
+
+      if (title) {
+        const desc = (cat && JOBS_DB[cat]) ? JOBS_DB[cat][title] : '';
+        parts.push(desc ? `${title} (${desc.toLowerCase()})` : title);
+      } else if (cat && !custom) {
+        parts.push(`Сфера: ${cat}`);
+      }
+
+      if (custom) {
+        parts.push(custom);
+      }
+
+      return parts.join('; ');
+    }
+
+    // Сборка чистой компактной анкеты + промпта внешности
+    function buildExports() {
+      const join = arr => (Array.isArray(arr) && arr.length) ? arr.join(', ') : '';
+      const cultureCombined = [charData.culture, charData.cultureText].filter(Boolean).join(', ');
+
+      const faceFullDesc = resolveSingleDesc('faceType', charData.faceType);
+      const bodyFullDesc = resolveMultiDesc('bodyType', charData.bodyType);
+      const occupationFull = compileOccupationLine();
+      const slidersBehavior = compileSlidersPrompt();
+      const toneStyle = compileTonePrompt();
+
+      const groups = [
+        [
+          charData.name && `Имя: ${charData.name}`,
+          charData.gender && `Пол: ${charData.gender}`,
+          charData.age && `Возраст: ${charData.age}`,
+          charData.race && `Раса: ${charData.race}`,
+          cultureCombined && `Национальность / Культура: ${cultureCombined}`,
+          charData.socialClass && `Социальный статус: ${charData.socialClass}`,
+          occupationFull && `Род занятий: ${occupationFull}`,
+          charData.origin && `Родной город / Происхождение: ${charData.origin}`,
+          charData.residence && `Место жительства: ${charData.residence}`,
+          join(charData.talents) && `Таланты и навыки: ${join(charData.talents)}`
+        ],
+        [
+          (charData.height || charData.weight) && `Рост и вес: ${[charData.height, charData.weight].filter(Boolean).join(', ')}`,
+          faceFullDesc && `Тип лица: ${faceFullDesc}`,
+          bodyFullDesc && `Телосложение: ${bodyFullDesc}`,
+          join(charData.hair) && `Волосы: ${join(charData.hair)}`,
+          join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
+          join(charData.eyewear) && `Очки / линзы: ${join(charData.eyewear)}`,
+          join(charData.skin) && `Кожа: ${join(charData.skin)}`,
+          join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
+          join(charData.disability) && `Физические особенности: ${join(charData.disability)}`,
+          join(charData.clothingStyle) && `Стиль одежды: ${join(charData.clothingStyle)}`
+        ],
+        [
+          charData.mbti && `Тип личности: ${charData.mbti}`,
+          join(charData.posTraits) && `Положительные качества: ${join(charData.posTraits)}`,
+          join(charData.negTraits) && `Отрицательные качества: ${join(charData.negTraits)}`,
+          slidersBehavior && `Поведенческий профиль: ${slidersBehavior}`,
+          join(charData.mentalHealth) && `Психическое состояние: ${join(charData.mentalHealth)}`,
+          charData.shortGoals && `Краткосрочные цели: ${charData.shortGoals}`,
+          join(charData.longGoals) && `Долгосрочные цели: ${join(charData.longGoals)}`
+        ],
+        [
+          join(charData.badHabits) && `Вредные привычки: ${join(charData.badHabits)}`,
+          join(charData.hobbies) && `Хобби: ${join(charData.hobbies)}`,
+          join(charData.commStyle) && `Стиль общения: ${join(charData.commStyle)}`,
+          charData.speech && `Особенности речи: ${charData.speech}`,
+          toneStyle && `Тон подачи и стиль отыгрыша: ${toneStyle}`,
+          charData.selfView && `Каким видит себя: ${charData.selfView}`,
+          charData.othersView && `Как воспринимают окружающие: ${charData.othersView}`,
+          charData.embarrassment && `Что больше всего смущает: ${charData.embarrassment}`,
+          charData.conflicts && `Реакция на конфликты: ${charData.conflicts}`,
+          charData.religion && `Отношение к религии: ${charData.religion}`
+        ],
+        [
+          charData.siblings && `Братья и сестры: ${charData.siblings}`,
+          charData.partner && `Партнёр / супруг(а): ${charData.partner}`,
+          charData.children && `Дети: ${charData.children}`,
+          charData.grandparents && `Бабушка и дедушка: ${charData.grandparents}`,
+          charData.grandchildren && `Внуки: ${charData.grandchildren}`,
+          charData.closePeople && `Близкие люди: ${charData.closePeople}`
+        ],
+        [
+          charData.bio && `Биография: ${charData.bio}`,
+          charData.secret && `Тайна: ${charData.secret}`
+        ]
+      ];
+
+      const rawBody = groups
+        .map(g => g.filter(Boolean).join('\n'))
+        .filter(Boolean)
+        .join('\n\n');
+
+      const isPlaceholder = !rawBody;
+      const cleanedSheet = rawBody || 'Заполните хотя бы несколько полей на предыдущих шагах ✦';
+      document.getElementById('fullSheetOut').textContent = cleanedSheet;
+
+      const badge = document.getElementById('tokenBadge');
+      if (badge) {
+        if (isPlaceholder) {
+          badge.textContent = '0 слов · ~0 токенов';
+        } else {
+          const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
+          const approxTokens = Math.ceil(rawBody.length / 2.8);
+          badge.textContent = `${words} слов · ~${approxTokens} токенов`;
+        }
+      }
+
+      const faceInline = faceFullDesc.replace(/\.$/, '');
+      const bodyInline = resolveMultiDescInline('bodyType', charData.bodyType);
+      const demeanorHint = compileSliderVisualHints();
+
+      const visualParts = [
+        charData.gender && `Пол: ${charData.gender}`,
+        charData.age && `Возраст: ${charData.age}`,
+        charData.race && `Раса: ${charData.race}`,
+        charData.height && `Рост: ${charData.height}`,
+        faceInline && `Лицо: ${faceInline}`,
+        bodyInline && `Телосложение: ${bodyInline}`,
+        join(charData.hair) && `Волосы: ${join(charData.hair)}`,
+        join(charData.eyes) && `Глаза: ${join(charData.eyes)}`,
+        join(charData.skin) && `Кожа: ${join(charData.skin)}`,
+        join(charData.eyewear) && `Очки/линзы: ${join(charData.eyewear)}`,
+        join(charData.marks) && `Особые приметы: ${join(charData.marks)}`,
+        join(charData.clothingStyle) && `Одежда и стиль: ${join(charData.clothingStyle)}`,
+        demeanorHint && `Выражение и поза: ${demeanorHint}`
+      ].filter(Boolean);
+
+      document.getElementById('visualPromptOut').textContent = visualParts.length
+        ? visualParts.join(', ')
+        : 'Укажите параметры внешности на Шаге 2, чтобы собрать описание образа ✦';
+    }
+
+    // Генератор случайного персонажа (крутит все поля, включая 550 профессий, ползунки и качества)
+    function randomizeAll() {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const pickLabel = arr => {
+        const item = pick(arr);
+        return typeof item === 'string' ? item : item.label;
+      };
+      const pickMany = (arr, n) => {
+        const copy = [...arr].sort(() => 0.5 - Math.random());
+        return copy.slice(0, n).map(i => typeof i === 'string' ? i : i.label);
+      };
+
+      const sampleNames = ["Кассиан Вернер", "Аурелия Блэквуд", "Люциан Кроу", "Селеста Моретти", "Дамиан Рейвен", "Изольда Винтер", "Сорен Эйгер", "Мирабель Лоран"];
+      const sampleAges = ["22 года", "26 лет", "29 лет", "34 года", "41 год"];
+      const sampleRaces = ["Человек", "Полуэльф", "Тифлинг", "Эльф"];
+
+      const jobCats = Object.keys(JOBS_DB);
+      const randCat = pick(jobCats);
+      const randJob = pick(Object.keys(JOBS_DB[randCat]));
+
+      charData.name = pick(sampleNames);
+      charData.gender = pick(OPTIONS.gender.slice(0, 2));
+      charData.age = pick(sampleAges);
+      charData.race = pick(sampleRaces);
+      charData.culture = pick(OPTIONS.culture);
+      charData.socialClass = pickLabel(OPTIONS.socialClass);
+      charData.jobCategory = randCat;
+      charData.jobTitle = randJob;
+      charData.occupation = "";
+      charData.talents = pickMany(OPTIONS.talents, 3);
+      charData.height = (165 + Math.floor(Math.random() * 28)) + " см";
+      charData.weight = (54 + Math.floor(Math.random() * 32)) + " кг";
+      charData.faceType = pickLabel(OPTIONS.faceType);
+      charData.bodyType = pickMany(OPTIONS.bodyType.slice(0, 12), 2);
+      charData.hair = pickMany(OPTIONS.hair, 2);
+      charData.eyes = [pickLabel(OPTIONS.eyes)];
+      charData.eyewear = [pickLabel(OPTIONS.eyewear)];
+      charData.skin = [pickLabel(OPTIONS.skin.slice(0, 7))];
+      charData.marks = pickMany(OPTIONS.marks.slice(0, 8), 2);
+      charData.clothingStyle = pickMany(OPTIONS.clothingStyle, 2);
+
+      const randPole = () => pick([12, 26, 50, 50, 74, 90]);
+      charData.sliders = {
+        confidence: randPole(),
+        playfulness: randPole(),
+        edge: randPole(),
+        emotionality: randPole(),
+        boldness: randPole(),
+        dominance: randPole()
+      };
+      charData.tone = pick(TONE_PRESETS).id;
+
+      charData.mbti = pickLabel(OPTIONS.mbti);
+      charData.posTraits = pickMany(OPTIONS.posTraits, 3);
+      charData.negTraits = pickMany(OPTIONS.negTraits, 3);
+      charData.mentalHealth = [pickLabel(OPTIONS.mentalHealth)];
+      charData.longGoals = pickMany(OPTIONS.longGoals, 2);
+      charData.badHabits = [pickLabel(OPTIONS.badHabits)];
+      charData.hobbies = pickMany(OPTIONS.hobbies, 2);
+      charData.commStyle = pickMany(OPTIONS.commStyle, 2);
+
+      saveDraft();
+      syncInputsFromData();
+      syncJobsUIFromData();
+      renderAllPools();
+      renderTraitsExplorer();
+      renderBipolarSliders();
+      renderToneGrid();
+      goToStep(5);
+      showToast('Случайный персонаж собран 🎲');
+    }
+
+    // Сохранение в общий список «Мои персонажи»
+    function saveCharacter() {
+      buildExports();
+      const sheetText = document.getElementById('fullSheetOut').textContent;
+      const visualText = document.getElementById('visualPromptOut').textContent;
+
+      if (!charData.name && sheetText.startsWith('Заполните')) {
+        return showToast('Сначала заполните хотя бы имя или пару полей ✦');
+      }
+
+      try {
+        const list = JSON.parse(localStorage.getItem('jaikit_characters') || '[]');
+        const entry = {
+          id: Date.now(),
+          updatedAt: new Date().toLocaleDateString('ru-RU'),
+          data: JSON.parse(JSON.stringify(charData)),
+          sheetText,
+          visualText
+        };
+        list.unshift(entry);
+        localStorage.setItem('jaikit_characters', JSON.stringify(list));
+        showToast('Сохранено в «Мои персонажи» ♡');
+      } catch (e) {
+        showToast('Не удалось сохранить в память браузера');
+      }
+    }
+
+    function resetForm() {
+      if (!confirm('Очистить все поля текущего черновика?')) return;
+      try { localStorage.removeItem('jaikit_draft'); } catch (e) {}
+      Object.keys(charData).forEach(k => {
+        if (k === 'sliders') charData.sliders = defaultSliders();
+        else charData[k] = Array.isArray(charData[k]) ? [] : '';
+      });
+      document.querySelectorAll('.chip-desc-box').forEach(b => b.classList.remove('visible'));
+      syncInputsFromData();
+      syncJobsUIFromData();
+      renderAllPools();
+      renderTraitsExplorer();
+      renderBipolarSliders();
+      renderToneGrid();
+      goToStep(0);
+      showToast('Черновик очищен');
+    }
+
+    function copyBox(elId) {
+      const text = document.getElementById(elId).textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Скопировано в буфер обмена ✦'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Скопировано в буфер обмена ✦');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Старт страницы
+    loadDraft();
+    initJobsUI();
+    syncInputsFromData();
+    renderAllPools();
+    renderTraitsExplorer();
+    renderBipolarSliders();
+    renderToneGrid();
+
+    // Если пришли по ссылке ?random=1 с главной
+    if (new URLSearchParams(window.location.search).get('random') === '1') {
+      randomizeAll();
+    }
+  </script>
+</body>
+</html>
